@@ -199,6 +199,17 @@
           </div>
         </div>
 
+        <!-- Botão Status/Configurar Google Drive -->
+        <button 
+          onclick="toggleDriveModal()" 
+          id="drive-status-btn"
+          class="p-2.5 bg-navy-800 hover:bg-navy-700 active:scale-95 rounded-xl text-navy-100 transition flex items-center gap-1.5 text-xs font-semibold shrink-0 border border-navy-700"
+          title="Configurar envio automático para o Google Drive"
+        >
+          <span id="drive-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
+          <span id="drive-indicator-text">Configurar Drive</span>
+        </button>
+
         <!-- Botão Menu / Ações -->
         <button 
           onclick="toggleToolsModal()" 
@@ -216,6 +227,21 @@
 
   <!-- Container Principal -->
   <main class="main-container max-w-4xl mx-auto px-4 pt-4">
+
+    <!-- Banner de Sincronização Pendente com Google Drive -->
+    <div id="sync-banner" class="no-print hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 mb-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        </svg>
+        <p class="text-xs font-semibold text-amber-900">
+          <span id="pending-sync-count">0</span> foto(s) aguardando envio para o Google Drive.
+        </p>
+      </div>
+      <button onclick="syncAllPendingPhotos()" id="sync-now-btn" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shrink-0 transition">
+        Sincronizar Agora
+      </button>
+    </div>
 
     <!-- Painel de Resumo Financeiro e Progresso -->
     <section class="no-print bg-white rounded-2xl shadow-sm border border-navy-100 p-4 mb-4">
@@ -311,7 +337,8 @@
   <div class="no-print fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-navy-200 p-3 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
     <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
       <div class="text-xs text-navy-600 hidden sm:block">
-        <span class="font-bold text-navy-900" id="footer-photos-count">0 fotos</span> anexadas no dispositivo
+        <span class="font-bold text-navy-900" id="footer-photos-count">0 fotos</span> locais • 
+        <span class="font-bold text-emerald-700" id="footer-drive-count">0 no Drive</span>
       </div>
       <button 
         onclick="prepareAndPrint()" 
@@ -322,6 +349,94 @@
         </svg>
         Gerar Relatório / Salvar PDF
       </button>
+    </div>
+  </div>
+
+  <!-- Modal de Configuração do Google Drive -->
+  <div id="drive-modal" class="no-print fixed inset-0 bg-navy-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy-900">Integração Google Drive</h3>
+        </div>
+        <button onclick="toggleDriveModal()" class="p-1.5 text-navy-400 hover:text-navy-700 rounded-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-navy-600 mb-4 leading-relaxed">
+        Cole abaixo a URL do seu <strong>Google Apps Script (App da Web)</strong>. Sempre que alguém tirar uma foto no site, ela será salva no celular e enviada automaticamente para a sua pasta no Google Drive já renomeada com o número do item.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-bold text-navy-800 block mb-1">URL do Google Apps Script Web App:</label>
+          <input 
+            type="url" 
+            id="drive-script-url-input" 
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3 py-2.5 text-xs bg-navy-50 border border-navy-200 rounded-xl text-navy-900 focus:outline-none focus:bg-white focus:border-navy-600"
+          />
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="saveDriveConfig()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow-xs">
+            Salvar e Conectar
+          </button>
+          <button onclick="testDriveConnection()" id="test-drive-btn" class="py-2.5 px-4 bg-navy-100 hover:bg-navy-200 text-navy-800 font-bold rounded-xl text-xs transition">
+            Testar Conexão
+          </button>
+        </div>
+
+        <!-- Acordeão com Código do Apps Script para Copiar -->
+        <div class="pt-3 border-t border-navy-100">
+          <details class="group">
+            <summary class="text-xs font-bold text-navy-700 cursor-pointer flex items-center justify-between py-1">
+              <span>Ver código do Google Apps Script (para colar no Google)</span>
+              <span class="text-navy-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="mt-2 bg-navy-900 text-navy-100 p-3 rounded-xl text-[11px] font-mono relative">
+              <button onclick="copyAppsScriptCode()" class="absolute top-2 right-2 bg-navy-700 hover:bg-navy-600 text-white px-2.5 py-1 rounded-md text-[10px] font-sans font-bold">
+                Copiar Código
+              </button>
+              <pre id="apps-script-snippet" class="overflow-x-auto pt-5 leading-relaxed">function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    if (data.action === "ping") {
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    var folderName = "Prestacao_de_Contas_Fotos";
+    var folders = DriveApp.getFoldersByName(folderName);
+    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+    
+    var decoded = Utilities.base64Decode(data.base64Data);
+    var blob = Utilities.newBlob(decoded, data.mimeType || "image/jpeg", data.fileName);
+    var file = folder.createFile(blob);
+    
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      fileId: file.getId(),
+      fileUrl: file.getUrl()
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+            </div>
+          </details>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -418,7 +533,14 @@
 
   <script>
     /**
-     * DADOS INICIAIS DO CONTRATO (Total: R$ 95.366,17)
+     * URL PADRÃO DO GOOGLE APPS SCRIPT
+     * Dica: Se você colar sua URL entre as aspas abaixo antes de subir no GitHub,
+     * todos os celulares da equipe já abrirão conectados automaticamente!
+     */
+    const DEFAULT_APPS_SCRIPT_URL = "";
+
+    /**
+     * DADOS INICIAIS DO CONTRATO (20 Itens Consolidados - Total: R$ 95.366,17)
      */
     const CONTRACT_ITEMS = [
       // 1. Materiais e Brindes
@@ -470,7 +592,7 @@
       // 2. Mobiliário e Enxoval
       {
         id: 'item_5',
-        code: '01 (B2)',
+        code: '05',
         category: 'Mobiliário e Enxoval',
         name: 'Mesa do tipo pranchão',
         description: 'Mesa retangular tipo pranchão para apoio/credenciamento/serviços.',
@@ -481,7 +603,7 @@
       },
       {
         id: 'item_6',
-        code: '02 (B2)',
+        code: '06',
         category: 'Mobiliário e Enxoval',
         name: 'Cadeira para auditório',
         description: 'Cadeiras dispostas para acomodação dos participantes no auditório.',
@@ -492,7 +614,7 @@
       },
       {
         id: 'item_7',
-        code: '03 (B2)',
+        code: '07',
         category: 'Mobiliário e Enxoval',
         name: 'Mesa para jantar',
         description: 'Mesas montadas no salão para recepção e jantar institucional.',
@@ -503,7 +625,7 @@
       },
       {
         id: 'item_8',
-        code: '04 (B2)',
+        code: '08',
         category: 'Mobiliário e Enxoval',
         name: 'Sobre toalha (cobre mancha)',
         description: 'Sobre toalha de acabamento para mesas.',
@@ -514,7 +636,7 @@
       },
       {
         id: 'item_9',
-        code: '05 (B2)',
+        code: '09',
         category: 'Mobiliário e Enxoval',
         name: 'Toalha Tipo I',
         description: 'Toalhas de tecido para revestimento das mesas.',
@@ -525,7 +647,7 @@
       },
       {
         id: 'item_10',
-        code: '06 (B2)',
+        code: '10',
         category: 'Mobiliário e Enxoval',
         name: 'Sousplat',
         description: 'Suporte de prato para composição das mesas de jantar.',
@@ -536,7 +658,7 @@
       },
       {
         id: 'item_11',
-        code: '07 (B2)',
+        code: '11',
         category: 'Mobiliário e Enxoval',
         name: 'Guardanapo de pano',
         description: 'Guardanapos em tecido dispostos nos lugares do jantar.',
@@ -549,7 +671,7 @@
       // 3. Alimentação e Equipe
       {
         id: 'item_12',
-        code: '08 (B2)',
+        code: '12',
         category: 'Alimentação e Equipe',
         name: 'Garçom',
         description: 'Equipe de garçons uniformizados em atendimento no evento.',
@@ -560,7 +682,7 @@
       },
       {
         id: 'item_13',
-        code: '09 (B2)',
+        code: '13',
         category: 'Alimentação e Equipe',
         name: 'Jantar Institucional',
         description: 'Serviço completo de jantar servido aos participantes.',
@@ -571,7 +693,7 @@
       },
       {
         id: 'item_14',
-        code: '10 (B2)',
+        code: '14',
         category: 'Alimentação e Equipe',
         name: 'Coffee Break',
         description: 'Mesa de coffee break e lanches servidos nos intervalos.',
@@ -584,7 +706,7 @@
       // 4. Espaço, Cultura e Som
       {
         id: 'item_15',
-        code: '13 (B2)',
+        code: '15',
         category: 'Espaço, Cultura e Som',
         name: 'Salão para jantar',
         description: 'Locação de espaço físico climatizado/estruturado para o jantar.',
@@ -595,7 +717,7 @@
       },
       {
         id: 'item_16',
-        code: '14 (B2)',
+        code: '16',
         category: 'Espaço, Cultura e Som',
         name: 'Apresentações culturais e/ou musicais II',
         description: 'Atração musical/cultural executada durante o evento.',
@@ -606,10 +728,10 @@
       },
       {
         id: 'item_17',
-        code: '15 (B2)',
+        code: '17',
         category: 'Espaço, Cultura e Som',
         name: 'ECAD',
-        description: 'Obs: Registrar foto do comprovante/guia paga ou placa de regularização no local.',
+        description: 'Dica: Registrar foto do comprovante/guia paga ou placa de regularização no local.',
         metric: 'Und',
         qty: 1,
         unitPrice: 2500.00,
@@ -617,7 +739,7 @@
       },
       {
         id: 'item_18',
-        code: '16 (B2)',
+        code: '18',
         category: 'Espaço, Cultura e Som',
         name: 'Sistema de sonorização para auditório',
         description: 'Caixas de som, mesa, microfones e operação técnica no auditório.',
@@ -630,47 +752,25 @@
       // 5. Serviços e Produção
       {
         id: 'item_19',
-        code: '05 (B1)',
+        code: '19',
         category: 'Serviços e Produção',
-        name: 'Assistência de produção (Bloco 1)',
-        description: 'Acompanhamento técnico de produção (Bloco 1 - Materiais/Logística).',
-        metric: 'Und/Hora técnica',
-        qty: 1,
+        name: 'Assistência de produção',
+        description: 'Total consolidado de 05 horas técnicas (01 + 04). Dica: Registrar equipe em atuação.',
+        metric: 'Und/Por hora técnica',
+        qty: 5,
         unitPrice: 1035.00,
-        totalPrice: 1035.00
+        totalPrice: 5175.00
       },
       {
         id: 'item_20',
-        code: '06 (B1)',
+        code: '20',
         category: 'Serviços e Produção',
-        name: 'Participação em reuniões presenciais/online (Bloco 1)',
-        description: 'Registro/print de reuniões de alinhamento (Bloco 1).',
-        metric: 'Und/Hora técnica',
-        qty: 3,
+        name: 'Participação em reuniões presenciais/online',
+        description: 'Total consolidado de 07 horas técnicas (03 + 04). Dica: Registrar prints de tela ou fotos presenciais.',
+        metric: 'Und/Por hora técnica',
+        qty: 7,
         unitPrice: 750.00,
-        totalPrice: 2250.00
-      },
-      {
-        id: 'item_21',
-        code: '11 (B2)',
-        category: 'Serviços e Produção',
-        name: 'Participação em reuniões presenciais/online (Bloco 2)',
-        description: 'Registro/print de reuniões de planejamento e execução (Bloco 2).',
-        metric: 'Por hora técnica',
-        qty: 4,
-        unitPrice: 750.00,
-        totalPrice: 3000.00
-      },
-      {
-        id: 'item_22',
-        code: '12 (B2)',
-        category: 'Serviços e Produção',
-        name: 'Assistência de produção (Bloco 2)',
-        description: 'Coordenação e assistência presencial durante o evento (Bloco 2).',
-        metric: 'Por hora técnica',
-        qty: 4,
-        unitPrice: 1035.00,
-        totalPrice: 4140.00
+        totalPrice: 5250.00
       }
     ];
 
@@ -679,29 +779,72 @@
      */
     let appState = {
       eventTitle: 'Relatório Fotográfico do Evento',
-      // records: { [itemId]: { checked: boolean, note: string, realQty: string, photos: Array<{id: string, dataUrl: string, timestamp: string}> } }
+      // records: { [itemId]: { checked: boolean, note: string, realQty: string, photos: Array<{id, dataUrl, timestamp, driveStatus, driveUrl}> } }
       records: {}
     };
 
-    let currentStatusFilter = 'all'; // 'all' | 'pending' | 'checked'
+    let currentStatusFilter = 'all';
     let currentCategoryFilter = 'Todas';
     let currentSearchQuery = '';
     let db = null;
-
     const DB_NAME = 'PrestacaoContasDB';
-    const DB_VERSION = 1;
     const STORE_NAME = 'appData';
 
     /**
-     * INICIALIZAÇÃO DO INDEXEDDB (Para armazenar dezenas de fotos offline com segurança)
+     * FORMATAÇÃO DE MOEDA E UTILITÁRIOS
+     */
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getRecord(itemId) {
+      if (!appState.records[itemId]) {
+        appState.records[itemId] = {
+          checked: false,
+          note: '',
+          realQty: '',
+          photos: []
+        };
+      }
+      return appState.records[itemId];
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 3000);
+    }
+
+    /**
+     * INDEXEDDB PARA ARMAZENAMENTO OFFLINE SEGURO DE FOTOS
      */
     function initDB() {
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve) => {
         if (!window.indexedDB) {
           resolve(null);
           return;
         }
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        const request = indexedDB.open(DB_NAME, 1);
         request.onupgradeneeded = (e) => {
           const database = e.target.result;
           if (!database.objectStoreNames.contains(STORE_NAME)) {
@@ -712,36 +855,227 @@
           db = e.target.result;
           resolve(db);
         };
-        request.onerror = (e) => {
-          console.warn('IndexedDB indisponível, usando fallback localStorage:', e);
+        request.onerror = () => {
           resolve(null);
         };
       });
     }
 
-    async function loadStateFromStorage() {
-      try {
+    function loadStateFromStorage() {
+      return new Promise((resolve) => {
         if (db) {
-          return new Promise((resolve) => {
-            const tx = db.transaction(STORE_NAME, 'readonly');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.get('main_state');
-            req.onsuccess = () => {
-              if (req.result) {
-                appState = req.result;
-              }
-              resolve();
-            };
-            req.onerror = () => resolve();
-          });
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get('main_state');
+          req.onsuccess = () => {
+            if (req.result) {
+              appState = req.result;
+            }
+            resolve();
+          };
+          req.onerror = () => resolve();
         } else {
-          const saved = localStorage.getItem('prestacao_contas_fallback');
-          if (saved) {
-            appState = JSON.parse(saved);
+          const raw = localStorage.getItem('prestacao_contas_fallback');
+          if (raw) {
+            try {
+              appState = JSON.parse(raw);
+            } catch (e) {}
           }
+          resolve();
+        }
+      });
+    }
+
+    /**
+     * GERENCIAMENTO DA URL DO GOOGLE APPS SCRIPT
+     */
+    function getDriveScriptUrl() {
+      const saved = localStorage.getItem('prestacao_contas_drive_url');
+      return (saved && saved.trim()) ? saved.trim() : DEFAULT_APPS_SCRIPT_URL.trim();
+    }
+
+    function updateDriveHeaderBadge() {
+      const url = getDriveScriptUrl();
+      const dot = document.getElementById('drive-indicator-dot');
+      const text = document.getElementById('drive-indicator-text');
+      const btn = document.getElementById('drive-status-btn');
+
+      if (url) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        text.textContent = 'Drive Conectado';
+        btn.classList.add('border-emerald-500/40');
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-gray-400';
+        text.textContent = 'Configurar Drive';
+        btn.classList.remove('border-emerald-500/40');
+      }
+    }
+
+    function toggleDriveModal() {
+      const modal = document.getElementById('drive-modal');
+      if (modal.classList.contains('hidden')) {
+        document.getElementById('drive-script-url-input').value = getDriveScriptUrl();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveDriveConfig() {
+      const inputVal = document.getElementById('drive-script-url-input').value.trim();
+      localStorage.setItem('prestacao_contas_drive_url', inputVal);
+      updateDriveHeaderBadge();
+      toggleDriveModal();
+      if (inputVal) {
+        showToast('Google Drive conectado! Sincronizando pendentes...');
+        syncAllPendingPhotos();
+      } else {
+        showToast('URL removida. Modo apenas local ativado.');
+      }
+    }
+
+    async function testDriveConnection() {
+      const url = document.getElementById('drive-script-url-input').value.trim();
+      if (!url) {
+        showToast('Cole a URL do Apps Script primeiro.');
+        return;
+      }
+      const btn = document.getElementById('test-drive-btn');
+      btn.textContent = 'Testando...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'ping' })
+        });
+        const data = await res.json();
+        if (data && data.status === 'ok') {
+          showToast('Conexão com Google Drive funcionando perfeitamente!');
+        } else {
+          showToast('Resposta inesperada do script. Verifique as permissões.');
         }
       } catch (err) {
-        console.error('Erro ao carregar dados:', err);
+        console.error(err);
+        showToast('Erro de conexão. Verifique se o acesso está como "Qualquer pessoa".');
+      } finally {
+        btn.textContent = 'Testar Conexão';
+        btn.disabled = false;
+      }
+    }
+
+    function copyAppsScriptCode() {
+      const codeText = document.getElementById('apps-script-snippet').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = codeText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Código do Apps Script copiado!');
+    }
+
+    /**
+     * UPLOAD DE FOTO INDIVIDUAL PARA O GOOGLE DRIVE
+     */
+    function sanitizeFileName(str) {
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9_-]/g, '_')
+        .replace(/_+/g, '_')
+        .substring(0, 40);
+    }
+
+    async function uploadPhotoToDrive(item, photoObj, photoIndex) {
+      const scriptUrl = getDriveScriptUrl();
+      if (!scriptUrl) {
+        photoObj.driveStatus = 'local';
+        return false;
+      }
+
+      photoObj.driveStatus = 'uploading';
+      renderItems();
+
+      try {
+        // Extrai apenas o base64 puro (sem prefixo data:image/jpeg;base64,)
+        const base64Data = photoObj.dataUrl.split(',')[1];
+        const cleanItemName = sanitizeFileName(item.name);
+        const fileName = `Item_${item.code}_${cleanItemName}_Foto${photoIndex + 1}_${Date.now()}.jpg`;
+
+        const payload = {
+          fileName,
+          mimeType: 'image/jpeg',
+          base64Data,
+          itemId: item.id,
+          itemCode: item.code,
+          itemName: item.name,
+          category: item.category,
+          timestamp: photoObj.timestamp
+        };
+
+        const response = await fetch(scriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        if (result && result.status === 'success') {
+          photoObj.driveStatus = 'synced';
+          photoObj.driveUrl = result.fileUrl || '';
+          await saveStateToStorage();
+          updateStats();
+          renderItems();
+          return true;
+        } else {
+          throw new Error(result.message || 'Falha no retorno do Drive');
+        }
+      } catch (err) {
+        console.error('Erro ao enviar foto para o Drive:', err);
+        photoObj.driveStatus = 'error';
+        await saveStateToStorage();
+        updateStats();
+        renderItems();
+        return false;
+      }
+    }
+
+    async function syncAllPendingPhotos() {
+      const scriptUrl = getDriveScriptUrl();
+      if (!scriptUrl) {
+        toggleDriveModal();
+        return;
+      }
+
+      const btn = document.getElementById('sync-now-btn');
+      if (btn) {
+        btn.textContent = 'Enviando...';
+        btn.disabled = true;
+      }
+
+      let successCount = 0;
+      for (const item of CONTRACT_ITEMS) {
+        const rec = getRecord(item.id);
+        for (let i = 0; i < rec.photos.length; i++) {
+          const photo = rec.photos[i];
+          if (photo.driveStatus !== 'synced') {
+            const ok = await uploadPhotoToDrive(item, photo, i);
+            if (ok) successCount++;
+          }
+        }
+      }
+
+      if (btn) {
+        btn.textContent = 'Sincronizar Agora';
+        btn.disabled = false;
+      }
+
+      if (successCount > 0) {
+        showToast(`${successCount} foto(s) salva(s) no Google Drive!`);
       }
     }
 
@@ -761,46 +1095,7 @@
     }
 
     /**
-     * FORMATAÇÃO DE MOEDA (BRL)
-     */
-    function formatBRL(value) {
-      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    /**
-     * EXIBIR TOAST
-     */
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-msg');
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2200);
-    }
-
-    /**
-     * OBTER OU CRIAR REGISTRO DE UM ITEM
-     */
-    function getRecord(itemId) {
-      if (!appState.records[itemId]) {
-        appState.records[itemId] = {
-          checked: false,
-          note: '',
-          realQty: '',
-          photos: []
-        };
-      }
-      return appState.records[itemId];
-    }
-
-    /**
-     * COMPRESSÃO DE IMAGEM VIA CANVAS (Máx 1024px, JPEG 0.75)
+     * COMPRESSÃO DE IMAGEM VIA CANVAS (Máx 1280px, JPEG 0.8)
      */
     function compressImage(file) {
       return new Promise((resolve, reject) => {
@@ -808,8 +1103,8 @@
         reader.onload = (event) => {
           const img = new Image();
           img.onload = () => {
-            const MAX_WIDTH = 1024;
-            const MAX_HEIGHT = 1024;
+            const MAX_WIDTH = 1280;
+            const MAX_HEIGHT = 1280;
             let width = img.width;
             let height = img.height;
 
@@ -832,7 +1127,7 @@
             ctx.drawImage(img, 0, 0, width, height);
 
             // Exporta em JPEG comprimido
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
             resolve(dataUrl);
           };
           img.onerror = reject;
@@ -852,18 +1147,27 @@
 
       showToast('Processando foto...');
       const record = getRecord(itemId);
+      const item = CONTRACT_ITEMS.find(i => i.id === itemId);
+      const hasDrive = Boolean(getDriveScriptUrl());
 
       try {
+        const newlyAdded = [];
+
         for (const file of files) {
           const compressedDataUrl = await compressImage(file);
           const now = new Date();
           const timestamp = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
           
-          record.photos.push({
+          const photoObj = {
             id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
             dataUrl: compressedDataUrl,
-            timestamp
-          });
+            timestamp,
+            driveStatus: hasDrive ? 'uploading' : 'local',
+            driveUrl: ''
+          };
+
+          record.photos.push(photoObj);
+          newlyAdded.push({ photoObj, index: record.photos.length - 1 });
         }
 
         // Marca automaticamente o item como comprovado ao anexar foto
@@ -873,12 +1177,27 @@
 
         await saveStateToStorage();
         renderAll();
-        showToast(files.length > 1 ? `${files.length} fotos anexadas!` : 'Foto anexada com sucesso!');
+
+        if (hasDrive && item) {
+          showToast('Enviando foto(s) para o Google Drive...');
+          let allOk = true;
+          for (const entry of newlyAdded) {
+            const ok = await uploadPhotoToDrive(item, entry.photoObj, entry.index);
+            if (!ok) allOk = false;
+          }
+          if (allOk) {
+            showToast('Foto salva no Google Drive!');
+          } else {
+            showToast('Salva no celular (aguardando sinal para o Drive).');
+          }
+        } else {
+          showToast(files.length > 1 ? `${files.length} fotos salvas no celular!` : 'Foto salva no celular!');
+        }
       } catch (err) {
         console.error('Erro ao processar imagem:', err);
         showToast('Erro ao processar a foto. Tente novamente.');
       } finally {
-        event.target.value = ''; // Permite selecionar a mesma foto novamente se precisar
+        event.target.value = '';
       }
     }
 
@@ -979,11 +1298,17 @@
       let totalMoney = 0;
       let checkedMoney = 0;
       let totalPhotos = 0;
+      let syncedPhotos = 0;
+      let pendingSyncPhotos = 0;
 
       CONTRACT_ITEMS.forEach(item => {
         totalMoney += item.totalPrice;
         const rec = getRecord(item.id);
         totalPhotos += rec.photos.length;
+        rec.photos.forEach(p => {
+          if (p.driveStatus === 'synced') syncedPhotos++;
+          else pendingSyncPhotos++;
+        });
         if (rec.checked) {
           checkedItems++;
           checkedMoney += item.totalPrice;
@@ -1008,23 +1333,34 @@
       document.getElementById('count-checked').textContent = checkedItems;
 
       document.getElementById('footer-photos-count').textContent = `${totalPhotos} ${totalPhotos === 1 ? 'foto' : 'fotos'}`;
+      document.getElementById('footer-drive-count').textContent = `${syncedPhotos} no Drive`;
+
+      // Exibe/oculta banner de fotos pendentes de sincronização se o Drive estiver configurado
+      const syncBanner = document.getElementById('sync-banner');
+      if (getDriveScriptUrl() && pendingSyncPhotos > 0) {
+        document.getElementById('pending-sync-count').textContent = pendingSyncPhotos;
+        syncBanner.classList.remove('hidden');
+      } else {
+        syncBanner.classList.add('hidden');
+      }
     }
 
     /**
-     * RENDERIZAR ABAS DE CATEGORIAS
+     * RENDERIZAÇÃO DAS ABAS DE CATEGORIAS
      */
     function renderCategoryTabs() {
-      const categories = ['Todas', ...new Set(CONTRACT_ITEMS.map(i => i.category))];
       const container = document.getElementById('category-tabs');
-      
+      const categories = ['Todas', ...new Set(CONTRACT_ITEMS.map(i => i.category))];
+
       container.innerHTML = categories.map(cat => {
-        const isActive = cat === currentCategoryFilter;
-        const activeClasses = 'bg-navy-700 text-white border-navy-700 shadow-xs';
-        const inactiveClasses = 'bg-white text-navy-600 border-navy-200 hover:bg-navy-50';
+        const isActive = currentCategoryFilter === cat;
+        const activeClasses = isActive
+          ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
+          : 'bg-white text-navy-700 border-navy-200 hover:bg-navy-50';
         return `
           <button 
             onclick="setCategoryFilter('${cat}')" 
-            class="px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition ${isActive ? activeClasses : inactiveClasses}"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition shrink-0 ${activeClasses}"
           >
             ${cat}
           </button>
@@ -1033,37 +1369,30 @@
     }
 
     /**
-     * RENDERIZAR LISTA DE ITENS AGRUPADOS POR CATEGORIA
+     * RENDERIZAÇÃO DA LISTA DE ITENS
      */
     function renderItems() {
       const container = document.getElementById('items-container');
       const emptyState = document.getElementById('empty-state');
-      const query = currentSearchQuery.toLowerCase().trim();
+      const query = currentSearchQuery.trim().toLowerCase();
 
-      // Filtrar itens
-      const filteredItems = CONTRACT_ITEMS.filter(item => {
+      const filtered = CONTRACT_ITEMS.filter(item => {
         const rec = getRecord(item.id);
-        
-        // Filtro Status
         if (currentStatusFilter === 'checked' && !rec.checked) return false;
         if (currentStatusFilter === 'pending' && rec.checked) return false;
-
-        // Filtro Categoria
         if (currentCategoryFilter !== 'Todas' && item.category !== currentCategoryFilter) return false;
 
-        // Filtro Texto
         if (query) {
           const matchName = item.name.toLowerCase().includes(query);
           const matchDesc = item.description.toLowerCase().includes(query);
+          const matchCode = item.code.includes(query);
           const matchCat = item.category.toLowerCase().includes(query);
-          const matchNote = (rec.note || '').toLowerCase().includes(query);
-          if (!matchName && !matchDesc && !matchCat && !matchNote) return false;
+          if (!matchName && !matchDesc && !matchCode && !matchCat) return false;
         }
-
         return true;
       });
 
-      if (filteredItems.length === 0) {
+      if (filtered.length === 0) {
         container.innerHTML = '';
         emptyState.classList.remove('hidden');
         return;
@@ -1071,9 +1400,9 @@
 
       emptyState.classList.add('hidden');
 
-      // Agrupar por categoria mantendo a ordem original
+      // Agrupar por categoria mantendo a ordem
       const grouped = {};
-      filteredItems.forEach(item => {
+      filtered.forEach(item => {
         if (!grouped[item.category]) grouped[item.category] = [];
         grouped[item.category].push(item);
       });
@@ -1083,129 +1412,134 @@
       for (const [category, items] of Object.entries(grouped)) {
         html += `
           <div>
-            <div class="category-header flex items-center justify-between mb-2.5 px-1">
-              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navy-800 print:text-white">${category}</h2>
-              <span class="no-print text-[11px] font-semibold text-navy-500">${items.length} ${items.length === 1 ? 'item' : 'itens'}</span>
+            <div class="category-header flex items-center justify-between bg-navy-800 text-white px-4 py-2.5 rounded-xl mb-3 shadow-xs">
+              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider">${category}</h2>
+              <span class="text-[11px] font-semibold bg-white/15 px-2 py-0.5 rounded-full">${items.length} ${items.length === 1 ? 'item' : 'itens'}</span>
             </div>
             <div class="space-y-3">
         `;
 
         items.forEach(item => {
           const rec = getRecord(item.id);
-          const isChecked = rec.checked;
-          const cardBorder = isChecked ? 'border-emerald-300 bg-emerald-50/20' : 'border-navy-100 bg-white';
+          const cardBorder = rec.checked ? 'border-emerald-400 bg-emerald-50/15' : 'border-navy-100 bg-white';
 
           html += `
-            <article class="item-card rounded-2xl border ${cardBorder} p-4 shadow-xs transition-all">
-              <!-- Topo do Card: Checkbox + Nome + Valor -->
+            <article class="item-card rounded-2xl border ${cardBorder} p-4 shadow-xs transition">
+              <!-- Cabeçalho do Item -->
               <div class="flex items-start gap-3">
-                <!-- Botão Checkbox Grande (Fácil toque no mobile) -->
+                <!-- Checkbox Customizado Grande para Toque -->
                 <button 
                   onclick="toggleItemCheck('${item.id}')" 
                   aria-label="Marcar item como comprovado"
-                  class="no-print mt-0.5 w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border-2 transition ${isChecked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-navy-300 bg-white hover:border-navy-500'}"
+                  class="no-print mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${rec.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-navy-300 bg-white hover:border-navy-500'}"
                 >
-                  ${isChecked ? `
-                    <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  ${rec.checked ? `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                     </svg>
                   ` : ''}
                 </button>
 
                 <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center justify-between gap-1">
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-navy-100 text-navy-700">
-                      Item ${item.code}
-                    </span>
-                    <span class="text-xs font-bold ${isChecked ? 'text-emerald-700' : 'text-amber-700'}">
-                      ${isChecked ? '✓ Comprovado' : '• Pendente'}
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold text-navy-500 bg-navy-100 px-2 py-0.5 rounded-md">ITEM ${item.code}</span>
+                    <span class="text-xs font-extrabold ${rec.checked ? 'text-emerald-700' : 'text-navy-800'}">
+                      ${rec.checked ? '✓ Comprovado' : 'Pendente'} • ${formatBRL(item.totalPrice)}
                     </span>
                   </div>
 
-                  <h3 class="text-base font-bold text-navy-900 mt-1.5 leading-snug">${item.name}</h3>
-                  <p class="text-xs text-navy-500 mt-1 leading-relaxed">${item.description}</p>
+                  <h3 class="text-base font-extrabold text-navy-900 mt-1.5 leading-snug">${item.name}</h3>
+                  <p class="text-xs text-navy-600 mt-1 leading-relaxed">${item.description}</p>
 
-                  <!-- Grid de Quantidade e Valores -->
-                  <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-navy-100/80 text-xs">
-                    <div>
-                      <span class="text-[10px] text-navy-400 block">Qtd. Contratada</span>
-                      <span class="font-bold text-navy-800">${String(item.qty).padStart(2, '0')} ${item.metric}</span>
-                    </div>
-                    <div>
-                      <span class="text-[10px] text-navy-400 block">Unitário</span>
-                      <span class="font-semibold text-navy-700">${formatBRL(item.unitPrice)}</span>
-                    </div>
-                    <div class="text-right">
-                      <span class="text-[10px] text-navy-400 block">Total Item</span>
-                      <span class="font-extrabold text-navy-900">${formatBRL(item.totalPrice)}</span>
-                    </div>
+                  <!-- Badges de Quantidade e Valores -->
+                  <div class="flex flex-wrap gap-2 mt-2.5 text-[11px] font-semibold">
+                    <span class="bg-navy-50 text-navy-800 px-2.5 py-1 rounded-lg border border-navy-100">
+                      Qtd Contratada: <strong>${String(item.qty).padStart(2, '0')} ${item.metric}</strong>
+                    </span>
+                    <span class="bg-navy-50 text-navy-600 px-2.5 py-1 rounded-lg border border-navy-100">
+                      Unitário: ${formatBRL(item.unitPrice)}
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <!-- Campos de Conferência (Qtd Real + Observação) -->
-              <div class="mt-3 pt-3 border-t border-navy-100/80 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div class="sm:col-span-1">
-                  <label class="text-[10px] font-bold uppercase text-navy-500 block mb-1">Qtd. Conferida</label>
+              <!-- Campos de Conferência e Observação -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3.5 pt-3 border-t border-navy-100">
+                <div>
+                  <label class="text-[10px] font-bold uppercase text-navy-500 block mb-1">Qtd. Conferida no Local</label>
                   <input 
                     type="text" 
-                    value="${rec.realQty || ''}" 
-                    placeholder="Ex: ${item.qty} ok"
+                    value="${escapeHTML(rec.realQty)}" 
+                    placeholder="Ex: ${item.qty} ${item.metric}"
                     onchange="updateItemField('${item.id}', 'realQty', this.value)"
-                    class="w-full px-3 py-2 text-xs bg-navy-50/70 border border-navy-200 rounded-lg text-navy-900 focus:outline-none focus:bg-white focus:border-navy-500"
+                    class="w-full px-3 py-2 text-xs bg-navy-50/70 border border-navy-200 rounded-xl text-navy-900 focus:outline-none focus:bg-white focus:border-navy-600"
                   />
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="text-[10px] font-bold uppercase text-navy-500 block mb-1">Observações para o Relatório</label>
+                  <label class="text-[10px] font-bold uppercase text-navy-500 block mb-1">Observações / Local / Horário</label>
                   <input 
                     type="text" 
-                    value="${rec.note || ''}" 
-                    placeholder="Ex: Entregue conforme especificado..."
+                    value="${escapeHTML(rec.note)}" 
+                    placeholder="Ex: Entregue no credenciamento às 08h30..."
                     onchange="updateItemField('${item.id}', 'note', this.value)"
-                    class="w-full px-3 py-2 text-xs bg-navy-50/70 border border-navy-200 rounded-lg text-navy-900 focus:outline-none focus:bg-white focus:border-navy-500"
+                    class="w-full px-3 py-2 text-xs bg-navy-50/70 border border-navy-200 rounded-xl text-navy-900 focus:outline-none focus:bg-white focus:border-navy-600"
                   />
                 </div>
               </div>
 
               <!-- Área de Fotos -->
-              <div class="mt-3 pt-3 border-t border-navy-100/80">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="text-[11px] font-bold text-navy-600">
+              <div class="mt-3.5 pt-3 border-t border-navy-100">
+                <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs font-bold text-navy-800">
                     Evidências Fotográficas (${rec.photos.length})
                   </span>
+                  <div class="flex gap-2">
+                    <!-- Botão Câmera Direta -->
+                    <label class="cursor-pointer bg-navy-900 hover:bg-navy-800 active:scale-95 text-white text-xs font-bold py-2 px-3.5 rounded-xl flex items-center gap-1.5 shadow-xs transition">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      Tirar Foto
+                      <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload('${item.id}', event)" class="hidden" />
+                    </label>
 
-                  <!-- Botão Tirar / Anexar Foto (Mobile & Desktop) -->
-                  <label class="no-print cursor-pointer bg-navy-800 hover:bg-navy-700 active:scale-95 text-white text-xs font-bold py-2 px-3.5 rounded-xl flex items-center gap-1.5 shadow-xs transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    <span>Tirar / Anexar Foto</span>
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      capture="environment" 
-                      multiple
-                      onchange="handlePhotoUpload('${item.id}', event)" 
-                      class="hidden" 
-                    />
-                  </label>
+                    <!-- Botão Galeria -->
+                    <label class="cursor-pointer bg-navy-100 hover:bg-navy-200 active:scale-95 text-navy-900 text-xs font-bold py-2 px-3 rounded-xl flex items-center gap-1.5 transition">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                      Galeria
+                      <input type="file" accept="image/*" multiple onchange="handlePhotoUpload('${item.id}', event)" class="hidden" />
+                    </label>
+                  </div>
                 </div>
 
                 <!-- Miniaturas das Fotos -->
                 ${rec.photos.length > 0 ? `
                   <div class="print-photo-grid grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2">
-                    ${rec.photos.map((photo, idx) => `
-                      <div 
-                        onclick="openPhotoModal('${item.id}', '${photo.id}')" 
-                        class="print-photo-item relative group aspect-square rounded-xl overflow-hidden border border-navy-200 bg-navy-50 cursor-pointer shadow-xs"
-                      >
-                        <img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
-                        <div class="no-print absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-1.5">
-                          <span class="text-[9px] text-white font-medium block truncate">${photo.timestamp}</span>
+                    ${rec.photos.map((photo, idx) => {
+                      let statusBadge = '';
+                      if (photo.driveStatus === 'synced') {
+                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-emerald-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Drive ✓</span>`;
+                      } else if (photo.driveStatus === 'uploading') {
+                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-blue-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md animate-pulse">Enviando...</span>`;
+                      } else if (photo.driveStatus === 'error') {
+                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-amber-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">Pendente</span>`;
+                      }
+                      return `
+                        <div 
+                          onclick="openPhotoModal('${item.id}', '${photo.id}')" 
+                          class="print-photo-item relative group aspect-square rounded-xl overflow-hidden border border-navy-200 bg-navy-50 cursor-pointer shadow-xs"
+                        >
+                          <img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+                          ${statusBadge}
+                          <div class="no-print absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-1.5">
+                            <span class="text-[9px] text-white font-medium block truncate">${photo.timestamp}</span>
+                          </div>
                         </div>
-                      </div>
-                    `).join('')}
+                      `;
+                    }).join('')}
                   </div>
                 ` : `
                   <p class="text-[11px] text-navy-400 italic">Nenhuma foto anexada a este item.</p>
@@ -1226,37 +1560,33 @@
 
     function renderAll() {
       document.getElementById('event-title-input').value = appState.eventTitle || 'Relatório Fotográfico do Evento';
+      updateDriveHeaderBadge();
       updateStats();
       renderCategoryTabs();
       renderItems();
     }
 
     /**
-     * PREPARAR E IMPRIMIR / SALVAR PDF
+     * IMPRESSÃO / EXPORTAR PDF
      */
     function prepareAndPrint() {
-      // Atualiza cabeçalho de impressão
-      const title = document.getElementById('event-title-input').value || 'Relatório Fotográfico do Evento';
-      document.getElementById('print-event-title').textContent = title;
-      
       const now = new Date();
+      document.getElementById('print-event-title').textContent = appState.eventTitle || 'Relatório Fotográfico do Evento';
       document.getElementById('print-date').textContent = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-      // Totais para impressão
-      let checkedItems = 0;
+      let checkedCount = 0;
       let totalMoney = 0;
       let checkedMoney = 0;
 
       CONTRACT_ITEMS.forEach(item => {
         totalMoney += item.totalPrice;
-        const rec = getRecord(item.id);
-        if (rec.checked) {
-          checkedItems++;
+        if (getRecord(item.id).checked) {
+          checkedCount++;
           checkedMoney += item.totalPrice;
         }
       });
 
-      document.getElementById('print-status-summary').textContent = `${checkedItems} de ${CONTRACT_ITEMS.length} itens comprovados`;
+      document.getElementById('print-status-summary').textContent = `${checkedCount} de ${CONTRACT_ITEMS.length} itens comprovados`;
       document.getElementById('print-total-value').textContent = formatBRL(totalMoney);
       document.getElementById('print-checked-value').textContent = formatBRL(checkedMoney);
       document.getElementById('print-pending-value').textContent = formatBRL(Math.max(0, totalMoney - checkedMoney));
@@ -1265,14 +1595,14 @@
     }
 
     /**
-     * MODAL DE FERRAMENTAS E BACKUP
+     * MODAL DE FERRAMENTAS (BACKUP / RESTAURAR / LIMPAR)
      */
     function toggleToolsModal() {
       const modal = document.getElementById('tools-modal');
       if (modal.classList.contains('hidden')) {
+        cancelResetConfirm();
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-        cancelResetConfirm();
       } else {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
@@ -1280,18 +1610,18 @@
     }
 
     function exportBackup() {
-      const dataStr = JSON.stringify(appState, null, 2);
+      const dataStr = JSON.stringify(appState);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const dateSlug = new Date().toISOString().slice(0, 10);
+      const dateTag = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `backup-prestacao-contas-${dateSlug}.json`;
+      a.download = `backup_prestacao_contas_${dateTag}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Backup baixado com sucesso!');
+      showToast('Arquivo de backup baixado!');
     }
 
     function importBackup(event) {
