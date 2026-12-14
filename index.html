@@ -397,7 +397,7 @@
 
         <!-- Caixa de Diagnóstico em Tempo Real -->
         <div id="drive-debug-box" class="bg-navy-50 border border-navy-200 rounded-xl p-3 text-[11px] font-mono text-navy-800 space-y-1">
-          <div class="font-bold text-navy-900">Status Técnico (v3.0 - Modo Formulário iOS/Android):</div>
+          <div class="font-bold text-navy-900">Status Técnico (v4.0 - GET/POST Direto):</div>
           <div id="debug-url-status" class="break-all text-navy-600">URL ativa: carregando...</div>
           <div id="debug-last-result" class="text-navy-700 font-semibold">Último envio: nenhum teste realizado ainda.</div>
         </div>
@@ -413,14 +413,22 @@
               <button onclick="copyAppsScriptCode()" class="absolute top-2 right-2 bg-navy-700 hover:bg-navy-600 text-white px-2.5 py-1 rounded-md text-[10px] font-sans font-bold">
                 Copiar Código
               </button>
-              <pre id="apps-script-snippet" class="overflow-x-auto pt-5 leading-relaxed">function doPost(e) {
+              <pre id="apps-script-snippet" class="overflow-x-auto pt-5 leading-relaxed">function doGet(e) {
+  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : "status";
+  if (action === "ping") {
+    var folderName = "Prestacao_de_Contas_Fotos";
+    var folders = DriveApp.getFoldersByName(folderName);
+    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok", folder: folder.getName() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput("OK - Servidor Ativo");
+}
+
+function doPost(e) {
   try {
     var raw = (e.parameter && e.parameter.payload) ? e.parameter.payload : e.postData.contents;
     var data = JSON.parse(raw);
-    if (data.action === "ping") {
-      return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
     var folderName = "Prestacao_de_Contas_Fotos";
     var folders = DriveApp.getFoldersByName(folderName);
     var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
@@ -439,10 +447,6 @@
       message: err.toString()
     })).setMimeType(ContentService.MimeType.JSON);
   }
-}
-
-function doGet(e) {
-  return ContentService.createTextOutput("OK - Servidor Ativo");
 }</pre>
             </div>
           </details>
@@ -949,47 +953,18 @@ function doGet(e) {
     }
 
     /**
-     * ENVIO VIA FORMULÁRIO HTML + IFRAME OCULTO (Infalível no Safari/iPhone, Android e PC)
+     * ENVIO DE DADOS PARA O APPS SCRIPT (text/plain evita bloqueio CORS Preflight)
      */
-    function sendPayloadToAppsScript(url, payloadObj) {
-      return new Promise((resolve) => {
-        const iframeName = 'gas_hidden_frame_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-        const iframe = document.createElement('iframe');
-        iframe.name = iframeName;
-        iframe.style.display = 'none';
-        document.body.appendChild(iframe);
-
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = url;
-        form.target = iframeName;
-        form.style.display = 'none';
-
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = 'payload';
-        input.value = JSON.stringify(payloadObj);
-        form.appendChild(input);
-
-        document.body.appendChild(form);
-
-        let finished = false;
-        const cleanup = () => {
-          if (finished) return;
-          finished = true;
-          setTimeout(() => {
-            if (form.parentNode) form.parentNode.removeChild(form);
-            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-          }, 1500);
-          resolve({ ok: true });
-        };
-
-        iframe.onload = cleanup;
-        // Fallback de segurança caso o onload demore em rede móvel
-        setTimeout(cleanup, 4000);
-
-        form.submit();
+    async function sendPayloadToAppsScript(url, payloadObj) {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payloadObj)
       });
+      return { ok: true };
     }
 
     async function testDriveConnection() {
@@ -1008,7 +983,6 @@ function doGet(e) {
         return;
       }
 
-      // Salva automaticamente ao testar para não perder
       localStorage.setItem('prestacao_contas_drive_url', url);
       updateDriveHeaderBadge();
       debugUrl.textContent = 'URL ativa: ' + url;
@@ -1016,15 +990,18 @@ function doGet(e) {
       const btn = document.getElementById('test-drive-btn');
       btn.textContent = 'Testando...';
       btn.disabled = true;
-      debugResult.textContent = 'Enviando requisição POST para o Google...';
+      debugResult.textContent = 'Conectando via GET ?action=ping...';
       debugResult.className = 'text-blue-700 font-semibold';
 
       try {
-        await sendPayloadToAppsScript(url, { action: 'ping', timestamp: new Date().toISOString() });
+        // Chama via GET ?action=ping (que cria a pasta no Drive na hora e aparece no log do Google)
+        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&t=' + Date.now();
+        await fetch(pingUrl, { method: 'GET', mode: 'no-cors' });
+
         const hora = new Date().toLocaleTimeString('pt-BR');
-        debugResult.textContent = `✓ Requisição disparada às ${hora}! Verifique a aba "Execuções" no Apps Script.`;
+        debugResult.textContent = `✓ Ping enviado às ${hora}! Confira a aba "Execuções" no Apps Script e a pasta no Drive.`;
         debugResult.className = 'text-emerald-700 font-bold';
-        showToast('Sinal enviado ao Google Apps Script!');
+        showToast('Ping enviado! Verifique seu Google Drive.');
       } catch (err) {
         console.error(err);
         debugResult.textContent = `✕ Bloqueio de rede/navegador: ${err.message}`;
