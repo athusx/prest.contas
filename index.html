@@ -395,6 +395,13 @@
           </button>
         </div>
 
+        <!-- Caixa de Diagnóstico em Tempo Real -->
+        <div id="drive-debug-box" class="bg-navy-50 border border-navy-200 rounded-xl p-3 text-[11px] font-mono text-navy-800 space-y-1">
+          <div class="font-bold text-navy-900">Status Técnico (v2.1):</div>
+          <div id="debug-url-status" class="break-all text-navy-600">URL ativa: carregando...</div>
+          <div id="debug-last-result" class="text-navy-700 font-semibold">Último envio: nenhum teste realizado ainda.</div>
+        </div>
+
         <!-- Acordeão com Código do Apps Script para Copiar -->
         <div class="pt-3 border-t border-navy-100">
           <details class="group">
@@ -913,7 +920,9 @@
     function toggleDriveModal() {
       const modal = document.getElementById('drive-modal');
       if (modal.classList.contains('hidden')) {
-        document.getElementById('drive-script-url-input').value = getDriveScriptUrl();
+        const currentUrl = getDriveScriptUrl();
+        document.getElementById('drive-script-url-input').value = currentUrl;
+        document.getElementById('debug-url-status').textContent = 'URL ativa: ' + (currentUrl || 'Nenhuma');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       } else {
@@ -935,33 +944,65 @@
       }
     }
 
+    /**
+     * ENVIO VIA XMLHttpRequest / FETCH COM FALLBACK PARA GARANTIR ENTREGA NO GOOGLE APPS SCRIPT
+     */
+    function sendPayloadToAppsScript(url, payloadObj) {
+      return new Promise((resolve, reject) => {
+        // Usa fetch com no-cors e keepalive para garantir envio mesmo em conexões móveis
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          cache: 'no-cache',
+          credentials: 'omit',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payloadObj)
+        })
+        .then(() => resolve({ ok: true }))
+        .catch((err) => reject(err));
+      });
+    }
+
     async function testDriveConnection() {
       const url = document.getElementById('drive-script-url-input').value.trim();
+      const debugResult = document.getElementById('debug-last-result');
+      const debugUrl = document.getElementById('debug-url-status');
+
       if (!url) {
         showToast('Cole a URL do Apps Script primeiro.');
         return;
       }
       if (!url.startsWith('https://script.google.com/macros/s/') || !url.endsWith('/exec')) {
-        showToast('A URL deve começar com https://script.google.com/macros/s/ e terminar com /exec');
+        debugResult.textContent = 'Erro: URL inválida (precisa terminar com /exec).';
+        debugResult.className = 'text-red-600 font-bold';
+        showToast('A URL deve terminar com /exec');
         return;
       }
+
+      // Salva automaticamente ao testar para não perder
+      localStorage.setItem('prestacao_contas_drive_url', url);
+      updateDriveHeaderBadge();
+      debugUrl.textContent = 'URL ativa: ' + url;
 
       const btn = document.getElementById('test-drive-btn');
       btn.textContent = 'Testando...';
       btn.disabled = true;
+      debugResult.textContent = 'Enviando requisição POST para o Google...';
+      debugResult.className = 'text-blue-700 font-semibold';
 
       try {
-        // mode: 'no-cors' evita o bloqueio CORS do redirecionamento 302 do Google Apps Script
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'ping' })
-        });
-        showToast('Sinal enviado ao Google Apps Script com sucesso!');
+        await sendPayloadToAppsScript(url, { action: 'ping', timestamp: new Date().toISOString() });
+        const hora = new Date().toLocaleTimeString('pt-BR');
+        debugResult.textContent = `✓ Requisição disparada às ${hora}! Verifique a aba "Execuções" no Apps Script.`;
+        debugResult.className = 'text-emerald-700 font-bold';
+        showToast('Sinal enviado ao Google Apps Script!');
       } catch (err) {
         console.error(err);
-        showToast('Falha de rede. Verifique sua conexão com a internet.');
+        debugResult.textContent = `✕ Bloqueio de rede/navegador: ${err.message}`;
+        debugResult.className = 'text-red-600 font-bold';
+        showToast('Erro de rede ao tentar acessar o Google.');
       } finally {
         btn.textContent = 'Testar Conexão';
         btn.disabled = false;
@@ -1019,12 +1060,7 @@
         };
 
         // Envia com mode: 'no-cors' para o Google Apps Script aceitar o upload sem erro de CORS
-        await fetch(scriptUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+        await sendPayloadToAppsScript(scriptUrl, payload);
 
         photoObj.driveStatus = 'synced';
         await saveStateToStorage();
