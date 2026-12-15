@@ -38,14 +38,12 @@
   </script>
 
   <style>
-    /* Estilos gerais e mobile */
     body {
       background-color: #f0f4f8;
       color: #102a43;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Ocultar barra de rolagem horizontal mantendo funcionalidade */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -54,7 +52,6 @@
       scrollbar-width: none;
     }
 
-    /* Estilos específicos para Impressão / Gerar PDF */
     @media print {
       @page {
         size: A4 portrait;
@@ -69,24 +66,20 @@
         print-color-adjust: exact !important;
       }
 
-      /* Esconder controles de interface na impressão */
       .no-print {
         display: none !important;
       }
 
-      /* Mostrar cabeçalho institucional de impressão */
       .print-only {
         display: block !important;
       }
 
-      /* Ajustar containers */
       .main-container {
         max-width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
       }
 
-      /* Evitar quebra de página no meio de um item */
       .item-card {
         break-inside: avoid;
         page-break-inside: avoid;
@@ -108,7 +101,6 @@
         border-radius: 6px !important;
       }
 
-      /* Grid de fotos na impressão */
       .print-photo-grid {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
@@ -130,7 +122,6 @@
         object-fit: cover !important;
       }
 
-      /* Inputs parecem texto normal na impressão */
       input[type="text"], textarea {
         border: none !important;
         background: transparent !important;
@@ -157,7 +148,6 @@
       </div>
     </div>
 
-    <!-- Resumo Financeiro no PDF -->
     <div class="grid grid-cols-3 gap-3 mt-4 bg-gray-100 p-3 rounded-lg border border-gray-300">
       <div>
         <span class="text-[10px] uppercase font-bold text-gray-500 block">Valor Total Contratado</span>
@@ -174,15 +164,15 @@
     </div>
   </div>
 
-  <!-- Barra Superior Fixa (App Mobile) -->
+  <!-- Barra Superior Fixa -->
   <header class="no-print bg-navy-900 text-white sticky top-0 z-30 shadow-md">
     <div class="max-w-4xl mx-auto px-4 py-3.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span class="text-[11px] font-semibold uppercase tracking-wider text-navy-200">Prestação de Contas</span>
-            <span id="cloud-sync-badge" class="text-[10px] font-semibold text-navy-300 ml-1"></span>
+            <span id="cloud-sync-badge" class="text-[10px] font-semibold text-navy-300"></span>
           </div>
           <!-- Título Editável -->
           <div class="flex items-center gap-1.5 mt-0.5">
@@ -200,6 +190,19 @@
           </div>
         </div>
 
+        <!-- Botão Recarregar / Sincronizar Todos os Dispositivos -->
+        <button 
+          onclick="manualFullSync()" 
+          id="manual-sync-btn"
+          class="p-2.5 bg-emerald-700 hover:bg-emerald-600 active:scale-95 rounded-xl text-white transition flex items-center gap-1.5 text-xs font-bold shrink-0 border border-emerald-500/50"
+          title="Sincronizar e recarregar dados do Google Drive"
+        >
+          <svg id="sync-icon-svg" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Sincronizar</span>
+        </button>
+
         <!-- Botão Status/Configurar Google Drive -->
         <button 
           onclick="toggleDriveModal()" 
@@ -208,7 +211,7 @@
           title="Configurar envio automático para o Google Drive"
         >
           <span id="drive-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
-          <span id="drive-indicator-text">Configurar Drive</span>
+          <span id="drive-indicator-text" class="hidden md:inline">Drive</span>
         </button>
 
         <!-- Botão Menu / Ações -->
@@ -220,7 +223,6 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
           </svg>
-          <span class="hidden sm:inline">Opções</span>
         </button>
       </div>
     </div>
@@ -240,13 +242,12 @@
         </p>
       </div>
       <button onclick="syncAllPendingPhotos()" id="sync-now-btn" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shrink-0 transition">
-        Sincronizar Agora
+        Enviar Fotos
       </button>
     </div>
 
     <!-- Painel de Resumo Financeiro e Progresso -->
     <section class="no-print bg-white rounded-2xl shadow-sm border border-navy-100 p-4 mb-4">
-      <!-- Barra de Progresso -->
       <div class="flex justify-between items-end mb-1.5">
         <div>
           <span class="text-xs font-semibold text-navy-500 uppercase tracking-wide">Progresso de Comprovação</span>
@@ -261,7 +262,6 @@
         <div id="progress-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- Cards Financeiros -->
       <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-2 border-t border-navy-50">
         <div class="bg-navy-50/70 p-2.5 rounded-xl">
           <span class="text-[10px] sm:text-xs font-semibold text-navy-500 block">Total Contrato</span>
@@ -280,7 +280,6 @@
 
     <!-- Barra de Busca e Filtros -->
     <section class="no-print space-y-3 mb-5">
-      <!-- Busca -->
       <div class="relative">
         <input 
           type="text" 
@@ -298,7 +297,6 @@
         </button>
       </div>
 
-      <!-- Filtro de Status -->
       <div class="flex gap-2">
         <button onclick="setStatusFilter('all')" id="filter-all" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-navy-800 text-white shadow-sm transition">
           Todos (<span id="count-all">20</span>)
@@ -311,16 +309,11 @@
         </button>
       </div>
 
-      <!-- Abas de Categorias (Rolagem Horizontal) -->
-      <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Preenchido via JS -->
-      </div>
+      <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
     <!-- Lista de Itens -->
-    <div id="items-container" class="space-y-6">
-      <!-- Renderizado dinamicamente via JS -->
-    </div>
+    <div id="items-container" class="space-y-6"></div>
 
     <!-- Estado Vazio na Busca -->
     <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-navy-100">
@@ -334,11 +327,11 @@
 
   </main>
 
-  <!-- Barra Inferior Fixa (Botão Principal Gerar PDF) -->
+  <!-- Barra Inferior Fixa -->
   <div class="no-print fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-navy-200 p-3 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
     <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
       <div class="text-xs text-navy-600 hidden sm:block">
-        <span class="font-bold text-navy-900" id="footer-photos-count">0 fotos</span> locais • 
+        <span class="font-bold text-navy-900" id="footer-photos-count">0 fotos</span> • 
         <span class="font-bold text-emerald-700" id="footer-drive-count">0 no Drive</span>
       </div>
       <button 
@@ -373,7 +366,7 @@
       </div>
 
       <p class="text-xs text-navy-600 mb-4 leading-relaxed">
-        Cole abaixo a URL do seu <strong>Google Apps Script (App da Web)</strong>. Marcações, observações, quantidades e fotos são salvas no celular e sincronizadas com a sua pasta no Google Drive.
+        Lembre-se de atualizar o <strong>Código.gs</strong> no Google Apps Script e criar uma <strong>Nova implantação</strong> com acesso para <strong>Qualquer pessoa</strong>.
       </p>
 
       <div class="space-y-3">
@@ -389,119 +382,17 @@
 
         <div class="flex gap-2">
           <button onclick="saveDriveConfig()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow-xs">
-            Salvar e Conectar
+            Salvar e Sincronizar
           </button>
           <button onclick="testDriveConnection()" id="test-drive-btn" class="py-2.5 px-4 bg-navy-100 hover:bg-navy-200 text-navy-800 font-bold rounded-xl text-xs transition">
             Testar Conexão
           </button>
         </div>
 
-        <!-- Caixa de Diagnóstico em Tempo Real -->
         <div id="drive-debug-box" class="bg-navy-50 border border-navy-200 rounded-xl p-3 text-[11px] font-mono text-navy-800 space-y-1">
-          <div class="font-bold text-navy-900">Status Técnico (v4.2 - Sync Rápido + Memória Drive):</div>
+          <div class="font-bold text-navy-900">Diagnóstico:</div>
           <div id="debug-url-status" class="break-all text-navy-600">URL ativa: carregando...</div>
-          <div id="debug-last-result" class="text-navy-700 font-semibold">Último envio: nenhum teste realizado ainda.</div>
-        </div>
-
-        <!-- Acordeão com Código do Apps Script para Copiar -->
-        <div class="pt-3 border-t border-navy-100">
-          <details class="group" open>
-            <summary class="text-xs font-bold text-navy-700 cursor-pointer flex items-center justify-between py-1">
-              <span>Ver código atualizado do Google Apps Script (cole no Google)</span>
-              <span class="text-navy-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <div class="mt-2 bg-navy-900 text-navy-100 p-3 rounded-xl text-[11px] font-mono relative">
-              <button onclick="copyAppsScriptCode()" class="absolute top-2 right-2 bg-navy-700 hover:bg-navy-600 text-white px-2.5 py-1 rounded-md text-[10px] font-sans font-bold">
-                Copiar Código
-              </button>
-              <pre id="apps-script-snippet" class="overflow-x-auto pt-5 leading-relaxed">const FOLDER_NAME = "Prestacao_de_Contas_Fotos";
-const STATE_FILE_NAME = "prestacao_contas_estado.json";
-
-function getOrCreateFolder_() {
-  const folders = DriveApp.getFoldersByName(FOLDER_NAME);
-  return folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
-}
-
-function getStateFile_(folder) {
-  const files = folder.getFilesByName(STATE_FILE_NAME);
-  return files.hasNext() ? files.next() : null;
-}
-
-function doGet(e) {
-  const params = (e && e.parameter) ? e.parameter : {};
-  const action = params.action || "status";
-
-  if (action === "ping") {
-    const folder = getOrCreateFolder_();
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "ok", folder: folder.getName() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-  if (action === "load_state") {
-    try {
-      const folder = getOrCreateFolder_();
-      const file = getStateFile_(folder);
-      if (!file) {
-        return ContentService
-          .createTextOutput(JSON.stringify({ status: "empty", state: null }))
-          .setMimeType(ContentService.MimeType.JSON);
-      }
-      const content = file.getBlob().getDataAsString("UTF-8");
-      const parsed = JSON.parse(content);
-      return ContentService
-        .createTextOutput(JSON.stringify({
-          status: "ok",
-          state: parsed,
-          updatedAt: file.getLastUpdated().toISOString()
-        }))
-        .setMimeType(ContentService.MimeType.JSON);
-    } catch (err) {
-      return ContentService
-        .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-  }
-
-  return ContentService.createTextOutput("OK - Servidor Ativo");
-}
-
-function doPost(e) {
-  try {
-    const raw = (e.parameter && e.parameter.payload) ? e.parameter.payload : e.postData.contents;
-    const data = JSON.parse(raw);
-    const folder = getOrCreateFolder_();
-
-    if (data.action === "save_state") {
-      const jsonString = JSON.stringify(data.state || {});
-      const existingFile = getStateFile_(folder);
-      if (existingFile) {
-        existingFile.setContent(jsonString);
-      } else {
-        folder.createFile(STATE_FILE_NAME, jsonString, MimeType.PLAIN_TEXT);
-      }
-      return ContentService
-        .createTextOutput(JSON.stringify({ status: "success", saved: "state" }))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-
-    const decoded = Utilities.base64Decode(data.base64Data);
-    const blob = Utilities.newBlob(decoded, data.mimeType || "image/jpeg", data.fileName);
-    const file = folder.createFile(blob);
-
-    return ContentService.createTextOutput(JSON.stringify({
-      status: "success",
-      fileId: file.getId()
-    })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({
-      status: "error",
-      message: err.toString()
-    })).setMimeType(ContentService.MimeType.JSON);
-  }
-}</pre>
-            </div>
-          </details>
+          <div id="debug-last-result" class="text-navy-700 font-semibold">Último teste: nenhum realizado ainda.</div>
         </div>
       </div>
     </div>
@@ -530,9 +421,9 @@ function doPost(e) {
     </div>
   </div>
 
-  <!-- Modal de Ferramentas (Backup / Importar / Limpar) -->
+  <!-- Modal de Ferramentas -->
   <div id="tools-modal" class="no-print fixed inset-0 bg-navy-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl animate-slide-up">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
       <div class="flex justify-between items-center mb-4">
         <h3 class="text-lg font-extrabold text-navy-900">Opções e Backup</h3>
         <button onclick="toggleToolsModal()" class="p-1.5 text-navy-400 hover:text-navy-700 rounded-lg">
@@ -542,48 +433,28 @@ function doPost(e) {
         </button>
       </div>
 
-      <p class="text-xs text-navy-600 mb-4 leading-relaxed">
-        Dados e fotos ficam salvos <strong>offline no seu celular</strong> e sincronizam automaticamente com o Google Drive.
-      </p>
-
       <div class="space-y-3">
-        <!-- Exportar JSON -->
         <button onclick="exportBackup()" class="w-full py-3 px-4 bg-navy-50 hover:bg-navy-100 text-navy-900 font-bold rounded-xl text-sm flex items-center justify-between border border-navy-200 transition">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-5 h-5 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Exportar Backup Completo (.json)
-          </span>
+          <span>Exportar Backup Completo (.json)</span>
           <span class="text-xs text-navy-500">Salvar</span>
         </button>
 
-        <!-- Importar JSON -->
         <label class="w-full py-3 px-4 bg-navy-50 hover:bg-navy-100 text-navy-900 font-bold rounded-xl text-sm flex items-center justify-between border border-navy-200 cursor-pointer transition">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-5 h-5 text-navy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            Restaurar Backup (.json)
-          </span>
+          <span>Restaurar Backup (.json)</span>
           <span class="text-xs text-navy-500">Abrir</span>
           <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden" />
         </label>
 
         <hr class="border-navy-100 my-2" />
 
-        <!-- Limpar Tudo -->
         <div id="reset-container">
           <button onclick="showResetConfirm()" class="w-full py-3 px-4 bg-red-50 hover:bg-red-100 text-red-700 font-bold rounded-xl text-sm flex items-center justify-center gap-2 border border-red-200 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
             Apagar Todas as Fotos e Marcações
           </button>
         </div>
 
         <div id="reset-confirm-box" class="hidden bg-red-50 border border-red-300 rounded-xl p-3 text-center">
-          <p class="text-xs font-bold text-red-800 mb-2">Tem certeza? Isso apagará todas as fotos salvas neste navegador.</p>
+          <p class="text-xs font-bold text-red-800 mb-2">Tem certeza? Isso apagará os dados locais e sincronizará a limpeza.</p>
           <div class="flex gap-2">
             <button onclick="cancelResetConfirm()" class="flex-1 py-2 bg-white text-gray-700 font-bold rounded-lg text-xs border border-gray-300">Cancelar</button>
             <button onclick="executeClearAllData()" class="flex-1 py-2 bg-red-600 text-white font-bold rounded-lg text-xs">Sim, Apagar Tudo</button>
@@ -593,7 +464,7 @@ function doPost(e) {
     </div>
   </div>
 
-  <!-- Toast de Notificação -->
+  <!-- Toast -->
   <div id="toast" class="no-print fixed top-20 left-1/2 -translate-x-1/2 bg-navy-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
     <span id="toast-msg">Salvo!</span>
   </div>
@@ -637,7 +508,6 @@ function doPost(e) {
     const DB_NAME = 'PrestacaoContasDB';
     const STORE_NAME = 'appData';
 
-    // Controle de sincronização rápida sem bloqueio
     let driveSaveTimer = null;
     let hasDirtyCloudChanges = false;
     let isSyncingCloud = false;
@@ -681,14 +551,14 @@ function doPost(e) {
       toastTimeout = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 2500);
+      }, 2800);
     }
 
     function setCloudBadge(text, colorClass = 'text-navy-300') {
       const badge = document.getElementById('cloud-sync-badge');
       if (!badge) return;
       badge.textContent = text;
-      badge.className = `text-[10px] font-semibold ml-1 ${colorClass}`;
+      badge.className = `text-[10px] font-semibold ${colorClass}`;
     }
 
     function initDB() {
@@ -747,7 +617,6 @@ function doPost(e) {
     }
 
     function persistLocalOnly() {
-      appState.updatedAt = Date.now();
       try {
         localStorage.setItem('prestacao_contas_fallback', JSON.stringify(appState));
       } catch (e) {}
@@ -774,7 +643,8 @@ function doPost(e) {
             id: p.id,
             timestamp: p.timestamp,
             driveStatus: p.driveStatus || 'local',
-            fileId: p.fileId || ''
+            fileId: p.fileId || '',
+            thumbUrl: p.thumbUrl || (p.fileId ? `https://drive.google.com/thumbnail?id=${p.fileId}&sz=w1000` : '')
           }))
         };
       }
@@ -785,9 +655,9 @@ function doPost(e) {
       };
     }
 
-    function flushDriveStateNow(useBeacon = false) {
+    async function flushDriveStateNow(useBeacon = false) {
       const scriptUrl = getDriveScriptUrl();
-      if (!scriptUrl) return Promise.resolve(false);
+      if (!scriptUrl) return false;
 
       if (driveSaveTimer) {
         clearTimeout(driveSaveTimer);
@@ -804,32 +674,34 @@ function doPost(e) {
           const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
           navigator.sendBeacon(scriptUrl, blob);
           hasDirtyCloudChanges = false;
-          return Promise.resolve(true);
+          return true;
         } catch (e) {}
       }
 
       isSyncingCloud = true;
-      setCloudBadge('• Salvando...', 'text-amber-300');
+      setCloudBadge('• Salvando no Drive...', 'text-amber-300');
 
-      return fetch(scriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: payload
-      }).then(() => {
+      try {
+        // Usa iframe/form ou fetch POST para o Apps Script
+        await fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload
+        });
         hasDirtyCloudChanges = false;
         isSyncingCloud = false;
-        setCloudBadge('• Drive atualizado', 'text-emerald-300');
+        setCloudBadge('• Drive salvo', 'text-emerald-300');
         return true;
-      }).catch((err) => {
+      } catch (err) {
         isSyncingCloud = false;
-        setCloudBadge('• Offline (pendente)', 'text-amber-300');
+        setCloudBadge('• Pendente', 'text-amber-300');
         console.warn('Erro ao salvar estado no Drive:', err);
         return false;
-      });
+      }
     }
 
-    function scheduleDriveStateSave(delayMs = 250) {
+    function scheduleDriveStateSave(delayMs = 200) {
       const scriptUrl = getDriveScriptUrl();
       if (!scriptUrl) return;
       hasDirtyCloudChanges = true;
@@ -841,23 +713,22 @@ function doPost(e) {
     }
 
     async function saveStateToStorage(syncCloud = true) {
+      appState.updatedAt = Date.now();
       persistLocalOnly();
       if (syncCloud) {
-        scheduleDriveStateSave(250);
+        scheduleDriveStateSave(200);
       }
     }
 
-    async function loadStateFromDrive(silent = true) {
+    async function loadStateFromDrive(forceApply = false) {
       const scriptUrl = getDriveScriptUrl();
       if (!scriptUrl) return false;
-
-      // Não sobrescreve alterações locais ainda não enviadas
-      if (hasDirtyCloudChanges || isSyncingCloud) return false;
+      if (!forceApply && (hasDirtyCloudChanges || isSyncingCloud)) return false;
 
       try {
         const url = scriptUrl + (scriptUrl.includes('?') ? '&' : '?') + 'action=load_state&t=' + Date.now();
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
 
         const res = await fetch(url, {
           method: 'GET',
@@ -873,20 +744,23 @@ function doPost(e) {
           const remoteUpdatedAt = Number(json.state.updatedAt || 0);
           const localUpdatedAt = Number(appState.updatedAt || 0);
 
-          // Só aplica se o Drive for mais recente ou igual (para garantir consistência ao recarregar)
-          if (remoteUpdatedAt >= localUpdatedAt || localUpdatedAt === 0) {
+          if (forceApply || remoteUpdatedAt >= localUpdatedAt || localUpdatedAt === 0) {
             const localRecords = appState.records || {};
             const remoteRecords = json.state.records || {};
 
             for (const itemId of Object.keys(remoteRecords)) {
               const remoteRec = remoteRecords[itemId];
               const localRec = localRecords[itemId];
-              if (localRec && Array.isArray(localRec.photos) && Array.isArray(remoteRec.photos)) {
+              if (Array.isArray(remoteRec.photos)) {
                 remoteRec.photos = remoteRec.photos.map(rPhoto => {
-                  const matchLocal = localRec.photos.find(lPhoto => lPhoto.id === rPhoto.id);
+                  const matchLocal = (localRec && Array.isArray(localRec.photos))
+                    ? localRec.photos.find(lPhoto => lPhoto.id === rPhoto.id)
+                    : null;
+                  const thumb = rPhoto.thumbUrl || (rPhoto.fileId ? `https://drive.google.com/thumbnail?id=${rPhoto.fileId}&sz=w1000` : '');
                   return {
                     ...rPhoto,
-                    dataUrl: rPhoto.dataUrl || (matchLocal ? matchLocal.dataUrl : '')
+                    thumbUrl: thumb || (matchLocal ? matchLocal.thumbUrl : ''),
+                    dataUrl: (matchLocal && matchLocal.dataUrl) ? matchLocal.dataUrl : (rPhoto.dataUrl || '')
                   };
                 });
               }
@@ -898,17 +772,43 @@ function doPost(e) {
               records: remoteRecords
             };
 
-            await saveStateToStorage(false);
+            persistLocalOnly();
             renderAll();
-            setCloudBadge('• Sincronizado', 'text-emerald-300');
-            if (!silent) showToast('Atualizado do Google Drive!');
+            setCloudBadge('• Atualizado', 'text-emerald-300');
             return true;
           }
         }
       } catch (err) {
-        if (!silent) console.warn('Sync Drive em segundo plano:', err);
+        console.warn('Falha ao ler do Drive:', err);
+        setCloudBadge('• Modo local', 'text-navy-300');
       }
       return false;
+    }
+
+    // Botão de Sincronização / Recarregar no topo
+    async function manualFullSync() {
+      const btn = document.getElementById('manual-sync-btn');
+      const icon = document.getElementById('sync-icon-svg');
+      if (btn) btn.disabled = true;
+      if (icon) icon.classList.add('animate-spin');
+
+      try {
+        if (hasDirtyCloudChanges) {
+          await flushDriveStateNow(false);
+        }
+        await syncAllPendingPhotos();
+        const ok = await loadStateFromDrive(true);
+        if (ok) {
+          showToast('Sincronizado com o Google Drive!');
+        } else if (getDriveScriptUrl()) {
+          showToast('Verificação concluída.');
+        } else {
+          toggleDriveModal();
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        if (icon) icon.classList.remove('animate-spin');
+      }
     }
 
     function getDriveScriptUrl() {
@@ -924,11 +824,11 @@ function doPost(e) {
 
       if (url) {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        text.textContent = 'Drive Conectado';
+        if (text) text.textContent = 'Drive';
         btn.classList.add('border-emerald-500/40');
       } else {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-gray-400';
-        text.textContent = 'Configurar Drive';
+        if (text) text.textContent = 'Drive';
         btn.classList.remove('border-emerald-500/40');
       }
     }
@@ -953,24 +853,10 @@ function doPost(e) {
       updateDriveHeaderBadge();
       toggleDriveModal();
       if (inputVal) {
-        showToast('Google Drive conectado! Sincronizando...');
-        flushDriveStateNow(false);
-        syncAllPendingPhotos();
+        manualFullSync();
       } else {
         showToast('URL removida. Modo local ativado.');
       }
-    }
-
-    async function sendPayloadToAppsScript(url, payloadObj) {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify(payloadObj)
-      });
-      return { ok: true };
     }
 
     async function testDriveConnection() {
@@ -982,12 +868,6 @@ function doPost(e) {
         showToast('Cole a URL do Apps Script primeiro.');
         return;
       }
-      if (!url.startsWith('https://script.google.com/macros/s/') || !url.endsWith('/exec')) {
-        debugResult.textContent = 'Erro: URL inválida (precisa terminar com /exec).';
-        debugResult.className = 'text-red-600 font-bold';
-        showToast('A URL deve terminar com /exec');
-        return;
-      }
 
       localStorage.setItem('prestacao_contas_drive_url', url);
       updateDriveHeaderBadge();
@@ -996,38 +876,31 @@ function doPost(e) {
       const btn = document.getElementById('test-drive-btn');
       btn.textContent = 'Testando...';
       btn.disabled = true;
-      debugResult.textContent = 'Conectando via GET ?action=ping...';
-      debugResult.className = 'text-blue-700 font-semibold';
+      debugResult.textContent = 'Testando leitura (GET load_state) e escrita (POST)...';
 
       try {
-        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&t=' + Date.now();
-        await fetch(pingUrl, { method: 'GET', mode: 'no-cors' });
         await flushDriveStateNow(false);
+        const readUrl = url + (url.includes('?') ? '&' : '?') + 'action=load_state&t=' + Date.now();
+        const res = await fetch(readUrl, { method: 'GET', cache: 'no-store' });
+        const data = await res.json();
 
         const hora = new Date().toLocaleTimeString('pt-BR');
-        debugResult.textContent = `✓ Conexão e memória testadas às ${hora}!`;
-        debugResult.className = 'text-emerald-700 font-bold';
-        showToast('Teste concluído! Memória enviada ao Drive.');
+        if (data && (data.status === 'ok' || data.status === 'empty')) {
+          debugResult.textContent = `✓ Leitura e escrita OK às ${hora}!`;
+          debugResult.className = 'text-emerald-700 font-bold';
+          showToast('Conexão com Google Drive funcionando!');
+        } else {
+          debugResult.textContent = `⚠ Resposta inesperada: ${JSON.stringify(data)}`;
+          debugResult.className = 'text-amber-700 font-bold';
+        }
       } catch (err) {
-        console.error(err);
-        debugResult.textContent = `✕ Bloqueio de rede/navegador: ${err.message}`;
+        debugResult.textContent = `✕ Erro ao ler do Apps Script: ${err.message}. Verifique se implantou como "Qualquer pessoa".`;
         debugResult.className = 'text-red-600 font-bold';
-        showToast('Erro de rede ao acessar o Google.');
+        showToast('Erro de conexão com o Apps Script.');
       } finally {
         btn.textContent = 'Testar Conexão';
         btn.disabled = false;
       }
-    }
-
-    function copyAppsScriptCode() {
-      const codeText = document.getElementById('apps-script-snippet').textContent;
-      const textarea = document.createElement('textarea');
-      textarea.value = codeText;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      showToast('Código do Apps Script copiado!');
     }
 
     function sanitizeFileName(str) {
@@ -1039,11 +912,77 @@ function doPost(e) {
         .substring(0, 40);
     }
 
+    // Upload de foto usando iframe/form oculto para conseguir ler a resposta JSON (fileId + thumbUrl)
+    function postJsonViaHiddenForm(url, payloadObj) {
+      return new Promise((resolve, reject) => {
+        const frameName = 'drive_upload_frame_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const iframe = document.createElement('iframe');
+        iframe.name = frameName;
+        iframe.style.display = 'none';
+        document.body.appendChild(iframe);
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = url;
+        form.target = frameName;
+        form.style.display = 'none';
+
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'payload';
+        input.value = JSON.stringify(payloadObj);
+        form.appendChild(input);
+
+        document.body.appendChild(form);
+
+        let settled = false;
+        const cleanup = () => {
+          setTimeout(() => {
+            if (form.parentNode) form.parentNode.removeChild(form);
+            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+          }, 500);
+        };
+
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            cleanup();
+            reject(new Error('Tempo limite excedido no upload'));
+          }
+        }, 20000);
+
+        iframe.onload = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try {
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            const txt = (doc && doc.body) ? doc.body.innerText.trim() : '';
+            cleanup();
+            if (txt) {
+              resolve(JSON.parse(txt));
+            } else {
+              resolve({ status: 'ok' });
+            }
+          } catch (e) {
+            cleanup();
+            resolve({ status: 'ok' });
+          }
+        };
+
+        form.submit();
+      });
+    }
+
     async function uploadPhotoToDrive(item, photoObj, photoIndex) {
       const scriptUrl = getDriveScriptUrl();
       if (!scriptUrl) {
         photoObj.driveStatus = 'local';
         return false;
+      }
+
+      if (!photoObj.dataUrl) {
+        return Boolean(photoObj.fileId);
       }
 
       photoObj.driveStatus = 'uploading';
@@ -1058,6 +997,7 @@ function doPost(e) {
           fileName,
           mimeType: 'image/jpeg',
           base64Data,
+          photoId: photoObj.id,
           itemId: item.id,
           itemCode: item.code,
           itemName: item.name,
@@ -1065,17 +1005,25 @@ function doPost(e) {
           timestamp: photoObj.timestamp
         };
 
-        await sendPayloadToAppsScript(scriptUrl, payload);
+        const resp = await postJsonViaHiddenForm(scriptUrl, payload);
 
+        if (resp && resp.fileId) {
+          photoObj.fileId = resp.fileId;
+          photoObj.thumbUrl = resp.thumbUrl || `https://drive.google.com/thumbnail?id=${resp.fileId}&sz=w1000`;
+        }
         photoObj.driveStatus = 'synced';
-        await saveStateToStorage(true);
+
+        appState.updatedAt = Date.now();
+        persistLocalOnly();
+        await flushDriveStateNow(false);
         updateStats();
         renderItems();
         return true;
       } catch (err) {
         console.error('Erro ao enviar foto para o Drive:', err);
         photoObj.driveStatus = 'error';
-        await saveStateToStorage(true);
+        appState.updatedAt = Date.now();
+        persistLocalOnly();
         updateStats();
         renderItems();
         return false;
@@ -1084,10 +1032,7 @@ function doPost(e) {
 
     async function syncAllPendingPhotos() {
       const scriptUrl = getDriveScriptUrl();
-      if (!scriptUrl) {
-        toggleDriveModal();
-        return;
-      }
+      if (!scriptUrl) return;
 
       const btn = document.getElementById('sync-now-btn');
       if (btn) {
@@ -1100,22 +1045,20 @@ function doPost(e) {
         const rec = getRecord(item.id);
         for (let i = 0; i < rec.photos.length; i++) {
           const photo = rec.photos[i];
-          if (photo.driveStatus !== 'synced' && photo.dataUrl) {
+          if ((photo.driveStatus !== 'synced' || !photo.fileId) && photo.dataUrl) {
             const ok = await uploadPhotoToDrive(item, photo, i);
             if (ok) successCount++;
           }
         }
       }
 
-      await flushDriveStateNow(false);
-
       if (btn) {
-        btn.textContent = 'Sincronizar Agora';
+        btn.textContent = 'Enviar Fotos';
         btn.disabled = false;
       }
 
       if (successCount > 0) {
-        showToast(`${successCount} foto(s) salva(s) no Google Drive!`);
+        showToast(`${successCount} foto(s) enviada(s) ao Drive!`);
       }
     }
 
@@ -1148,8 +1091,7 @@ function doPost(e) {
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-            resolve(dataUrl);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
           };
           img.onerror = reject;
           img.src = event.target.result;
@@ -1179,9 +1121,10 @@ function doPost(e) {
           const photoObj = {
             id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
             dataUrl: compressedDataUrl,
+            thumbUrl: '',
+            fileId: '',
             timestamp,
-            driveStatus: hasDrive ? 'uploading' : 'local',
-            driveUrl: ''
+            driveStatus: hasDrive ? 'uploading' : 'local'
           };
 
           record.photos.push(photoObj);
@@ -1192,11 +1135,11 @@ function doPost(e) {
           record.checked = true;
         }
 
-        await saveStateToStorage(true);
+        await saveStateToStorage(false);
         renderAll();
 
         if (hasDrive && item) {
-          showToast('Enviando foto(s) para o Google Drive...');
+          showToast('Enviando foto para o Google Drive...');
           let allOk = true;
           for (const entry of newlyAdded) {
             const ok = await uploadPhotoToDrive(item, entry.photoObj, entry.index);
@@ -1205,17 +1148,21 @@ function doPost(e) {
           if (allOk) {
             showToast('Foto salva no Google Drive!');
           } else {
-            showToast('Salva no celular (aguardando sinal para o Drive).');
+            showToast('Salva localmente (clique em Sincronizar para reenviar).');
           }
         } else {
-          showToast(files.length > 1 ? `${files.length} fotos salvas no celular!` : 'Foto salva no celular!');
+          showToast('Foto salva no dispositivo!');
         }
       } catch (err) {
         console.error('Erro ao processar imagem:', err);
-        showToast('Erro ao processar a foto. Tente novamente.');
+        showToast('Erro ao processar a foto.');
       } finally {
         event.target.value = '';
       }
+    }
+
+    function getPhotoDisplaySrc(photo) {
+      return photo.dataUrl || photo.thumbUrl || (photo.fileId ? `https://drive.google.com/thumbnail?id=${photo.fileId}&sz=w1000` : '');
     }
 
     function openPhotoModal(itemId, photoId) {
@@ -1224,13 +1171,14 @@ function doPost(e) {
       const item = CONTRACT_ITEMS.find(i => i.id === itemId);
       if (!photo || !item) return;
 
-      if (!photo.dataUrl) {
-        showToast('Foto registrada no Drive (sem miniatura local neste aparelho).');
+      const src = getPhotoDisplaySrc(photo);
+      if (!src) {
+        showToast('Imagem indisponível no momento.');
         return;
       }
 
-      document.getElementById('modal-photo-title').textContent = `${item.name} (${photo.timestamp})`;
-      document.getElementById('modal-photo-img').src = photo.dataUrl;
+      document.getElementById('modal-photo-title').textContent = `${item.name} (${photo.timestamp || ''})`;
+      document.getElementById('modal-photo-img').src = src;
       
       const delBtn = document.getElementById('modal-delete-photo-btn');
       delBtn.onclick = () => deletePhoto(itemId, photoId);
@@ -1317,7 +1265,7 @@ function doPost(e) {
         const rec = getRecord(item.id);
         totalPhotos += rec.photos.length;
         rec.photos.forEach(p => {
-          if (p.driveStatus === 'synced') syncedPhotos++;
+          if (p.driveStatus === 'synced' || p.fileId) syncedPhotos++;
           else if (p.dataUrl) pendingSyncPhotos++;
         });
         if (rec.checked) {
@@ -1515,7 +1463,7 @@ function doPost(e) {
                   <div class="print-photo-grid grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2">
                     ${rec.photos.map((photo, idx) => {
                       let statusBadge = '';
-                      if (photo.driveStatus === 'synced') {
+                      if (photo.driveStatus === 'synced' || photo.fileId) {
                         statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-emerald-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Drive ✓</span>`;
                       } else if (photo.driveStatus === 'uploading') {
                         statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-blue-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md animate-pulse">Enviando...</span>`;
@@ -1523,8 +1471,9 @@ function doPost(e) {
                         statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-amber-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">Pendente</span>`;
                       }
 
-                      const imgContent = photo.dataUrl
-                        ? `<img src="${photo.dataUrl}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />`
+                      const imgSrc = getPhotoDisplaySrc(photo);
+                      const imgContent = imgSrc
+                        ? `<img src="${imgSrc}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" loading="lazy" />`
                         : `<div class="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-navy-100 text-navy-700">
                              <span class="text-[10px] font-bold">Foto no Drive</span>
                              <span class="text-[9px] text-navy-500 mt-0.5">${escapeHTML(photo.timestamp || '')}</span>
@@ -1671,11 +1620,11 @@ function doPost(e) {
         updatedAt: Date.now(),
         records: {}
       };
-      await saveStateToStorage(false);
+      persistLocalOnly();
       await flushDriveStateNow(false);
       renderAll();
       toggleToolsModal();
-      showToast('Todos os dados foram apagados.');
+      showToast('Dados limpos e sincronizados.');
     }
 
     window.addEventListener('pagehide', () => {
@@ -1684,19 +1633,9 @@ function doPost(e) {
       }
     });
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden' && hasDirtyCloudChanges) {
-        flushDriveStateNow(true);
-      } else if (document.visibilityState === 'visible' && !hasDirtyCloudChanges) {
-        loadStateFromDrive(true);
-      }
-    });
-
     window.addEventListener('DOMContentLoaded', async () => {
       await initDB();
       await loadStateFromStorage();
-
-      // 1. Renderiza imediatamente do cache local (zero atraso na tela)
       renderAll();
 
       const titleInput = document.getElementById('event-title-input');
@@ -1718,8 +1657,8 @@ function doPost(e) {
         renderItems();
       });
 
-      // 2. Busca atualização do Drive em segundo plano
-      loadStateFromDrive(true);
+      // Ao carregar ou recarregar, puxa a memória mais atual do Drive
+      await loadStateFromDrive(false);
     });
   </script>
 </body>
