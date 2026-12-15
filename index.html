@@ -2,66 +2,1015 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Prestação de Contas - Relatório Fotográfico</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              50: '#f0f4f8',
-              100: '#d9e2ec',
-              200: '#bcccdc',
-              300: '#9fb3c8',
-              400: '#829ab1',
-              500: '#627d98',
-              600: '#486581',
-              700: '#334e68',
-              800: '#243b53',
-              900: '#102a43',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Prestação de Contas - Relatório Fotográfico (v6.0 Universal)</title>
   <style>
-    body {
-      background-color: #f0f4f8;
-      color: #102a43;
+    /* ==========================================================================
+       CSS PURO UNIVERSAL (COMPATÍVEL COM SAFARI iOS, ANDROID, WEBVIEW E DESKTOP)
+       Sem dependências externas pesadas para abrir instantaneamente no 3G/4G
+       ========================================================================== */
+    * {
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f4f8;
+      color: #102a43;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      width: 100%;
     }
 
+    body {
+      padding-bottom: 88px;
+    }
+
+    /* Utilitários gerais */
+    .hidden { display: none !important; }
+    .print-only { display: none; }
+
+    /* Cabeçalho Superior Fixo */
+    .app-header {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: #102a43;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      width: 100%;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-title-wrap {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #9fb3c8;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #38b2ac;
+      display: inline-block;
+    }
+
+    .event-title-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      width: 100%;
+      padding: 4px 6px;
+      margin-left: -6px;
+      margin-top: 2px;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .event-title-input:focus {
+      outline: none;
+      background-color: #243b53;
+      border-color: #486581;
+    }
+
+    .header-actions {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      gap: 6px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      background-color: #243b53;
+      color: #f0f4f8;
+      border: 1px solid #334e68;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+
+    .btn-header:active {
+      background-color: #334e68;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+      display: inline-block;
+    }
+
+    .status-dot.connected {
+      background-color: #10b981;
+    }
+
+    /* Container Principal */
+    .main-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Cartões e Painéis */
+    .card-box {
+      background-color: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(16, 42, 67, 0.05);
+    }
+
+    /* Barra de Sincronização em Nuvem */
+    .sync-bar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sync-info {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sync-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #102a43;
+      margin: 0;
+    }
+
+    .sync-sub {
+      font-size: 11px;
+      color: #486581;
+      margin: 2px 0 0 0;
+    }
+
+    .sync-buttons {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      gap: 8px;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .btn-light {
+      background-color: #d9e2ec;
+      color: #102a43;
+    }
+
+    .btn-emerald {
+      background-color: #059669;
+      color: #ffffff;
+    }
+
+    .btn-navy {
+      background-color: #102a43;
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+
+    /* Painel Financeiro e Progresso */
+    .progress-header {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: end;
+      -webkit-align-items: flex-end;
+      align-items: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #627d98;
+      display: block;
+    }
+
+    .progress-count {
+      font-size: 18px;
+      font-weight: 800;
+      color: #102a43;
+    }
+
+    .progress-count small {
+      font-size: 13px;
+      font-weight: 500;
+      color: #627d98;
+    }
+
+    .percent-pill {
+      background-color: #d9e2ec;
+      color: #102a43;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background-color: #d9e2ec;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #10b981;
+      width: 0%;
+      border-radius: 10px;
+      -webkit-transition: width 0.25s ease;
+      transition: width 0.25s ease;
+    }
+
+    .money-grid {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid #f0f4f8;
+      padding-top: 10px;
+    }
+
+    .money-box {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      background-color: #f0f4f8;
+      border-radius: 12px;
+      padding: 9px 8px;
+      min-width: 0;
+    }
+
+    .money-box.ok {
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .money-box.pending {
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .money-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #486581;
+      text-transform: uppercase;
+    }
+
+    .money-box.ok .money-label { color: #047857; }
+    .money-box.pending .money-label { color: #b45309; }
+
+    .money-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #102a43;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .money-box.ok .money-val { color: #047857; }
+    .money-box.pending .money-val { color: #b45309; }
+
+    /* Busca e Filtros */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 38px 12px 14px;
+      border: 1px solid #bcccdc;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: #102a43;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #334e68;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      -webkit-transform: translateY(-50%);
+      transform: translateY(-50%);
+      background: #d9e2ec;
+      border: none;
+      color: #102a43;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .status-tabs {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .status-tab {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid #bcccdc;
+      background-color: #ffffff;
+      color: #334e68;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .status-tab.active {
+      background-color: #243b53;
+      color: #ffffff;
+      border-color: #243b53;
+    }
+
+    .category-scroll {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .cat-pill {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid #bcccdc;
+      background-color: #ffffff;
+      color: #334e68;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .cat-pill.active {
+      background-color: #102a43;
+      color: #ffffff;
+      border-color: #102a43;
+    }
+
+    /* Cabeçalho de Categoria e Cartões de Itens */
+    .category-banner {
+      background-color: #243b53;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin: 16px 0 10px 0;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .category-banner h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .category-badge {
+      background-color: rgba(255, 255, 255, 0.18);
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .item-card {
+      background-color: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(16, 42, 67, 0.04);
+    }
+
+    .item-card.checked {
+      border-color: #34d399;
+      background-color: #f7fefb;
+    }
+
+    .item-top {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: start;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check-btn {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 9px;
+      border: 2px solid #9fb3c8;
+      background-color: #ffffff;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .check-btn.active {
+      background-color: #10b981;
+      border-color: #10b981;
+    }
+
+    .item-info {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-meta-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-code {
+      background-color: #d9e2ec;
+      color: #334e68;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .item-price-status {
+      font-size: 12px;
+      font-weight: 800;
+      color: #243b53;
+    }
+
+    .item-card.checked .item-price-status {
+      color: #047857;
+    }
+
+    .item-name {
+      margin: 6px 0 4px 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #102a43;
+      word-break: break-word;
+    }
+
+    .item-tags {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag-pill {
+      background-color: #f0f4f8;
+      border: 1px solid #d9e2ec;
+      color: #334e68;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    /* Campos de Conferência */
+    .fields-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e6eef5;
+    }
+
+    .field-col-qty {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 130px;
+      flex: 1 1 130px;
+    }
+
+    .field-col-note {
+      -webkit-box-flex: 2;
+      -webkit-flex: 2 1 220px;
+      flex: 2 1 220px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #627d98;
+      margin-bottom: 4px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #bcccdc;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      color: #102a43;
+      font-family: inherit;
+    }
+
+    .field-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #334e68;
+    }
+
+    /* Seção de Fotos */
+    .photos-section {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e6eef5;
+    }
+
+    .photos-header {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .photos-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #243b53;
+    }
+
+    .photo-btns {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      gap: 8px;
+    }
+
+    .photo-upload-label {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .photo-upload-label.camera {
+      background-color: #102a43;
+      color: #ffffff;
+    }
+
+    .photo-upload-label.gallery {
+      background-color: #d9e2ec;
+      color: #102a43;
+    }
+
+    .photo-grid {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .photo-thumb {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #bcccdc;
+      background-color: #f0f4f8;
+      cursor: pointer;
+    }
+
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .photo-badge.synced { background-color: #059669; }
+    .photo-badge.uploading { background-color: #2563eb; }
+    .photo-badge.error { background-color: #d97706; }
+
+    .photo-time {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-size: 9px;
+      padding: 2px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .no-photos-msg {
+      font-size: 11px;
+      color: #829ab1;
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* Barra Inferior Fixa */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #ffffff;
+      border-top: 1px solid #bcccdc;
+      padding: 10px 14px;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bottom-stats {
+      font-size: 12px;
+      color: #486581;
+    }
+
+    .btn-print {
+      background-color: #102a43;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    /* Modais */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(16, 42, 67, 0.72);
+      z-index: 50;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #102a43;
+    }
+
+    .close-x {
+      background: #f0f4f8;
+      border: none;
+      color: #334e68;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .diag-box {
+      background-color: #f0f4f8;
+      border: 1px solid #bcccdc;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      margin-top: 10px;
+      word-break: break-all;
+    }
+
+    .code-box {
+      background-color: #102a43;
+      color: #f0f4f8;
+      padding: 10px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      overflow-x: auto;
+      margin-top: 8px;
+      max-height: 220px;
+    }
+
+    /* Modal Foto Ampliada */
+    .photo-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.92);
+      z-index: 60;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .photo-modal-body {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .photo-modal-body img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+    }
+
+    /* Toast Flutuante */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      background-color: #102a43;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 70;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .bottom-stats { display: none; }
+      .btn-print { max-width: 100%; }
+    }
+
+    /* ==========================================================================
+       IMPRESSÃO E GERAÇÃO DE PDF (@media print)
+       ========================================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm 12mm 15mm 12mm;
+        margin: 12mm;
       }
 
       body {
         background-color: #ffffff !important;
         color: #000000 !important;
-        font-size: 11pt;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+        padding-bottom: 0 !important;
+        font-size: 10.5pt;
       }
 
       .no-print {
@@ -75,1099 +1024,1430 @@
       .main-container {
         max-width: 100% !important;
         padding: 0 !important;
-        margin: 0 !important;
+      }
+
+      .print-header-box {
+        border-bottom: 2px solid #102a43;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-summary-grid {
+        display: table;
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        margin-top: 10px;
+      }
+
+      .print-summary-cell {
+        display: table-cell;
+        width: 33.33%;
+        padding: 8px;
+        border-right: 1px solid #cbd5e1;
+      }
+
+      .category-banner {
+        background-color: #102a43 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        page-break-after: avoid;
+        break-after: avoid;
       }
 
       .item-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        margin-bottom: 14px !important;
-        padding: 12px !important;
-        background-color: #ffffff !important;
-      }
-
-      .category-header {
-        break-after: avoid;
-        page-break-after: avoid;
-        background-color: #102a43 !important;
-        color: #ffffff !important;
-        padding: 6px 12px !important;
-        margin-top: 16px !important;
-        margin-bottom: 10px !important;
-        border-radius: 6px !important;
-      }
-
-      .print-photo-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 10px !important;
-        margin-top: 10px !important;
-      }
-
-      .print-photo-item {
-        height: 210px !important;
-        width: 100% !important;
         border: 1px solid #94a3b8 !important;
-        border-radius: 6px !important;
-        overflow: hidden !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 12px !important;
       }
 
-      .print-photo-item img {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-      }
-
-      input[type="text"], textarea {
+      .field-input {
         border: none !important;
         background: transparent !important;
         padding: 0 !important;
-        resize: none !important;
-        font-weight: 500;
+        font-weight: 700;
+      }
+
+      .photo-thumb {
+        width: 47% !important;
+        height: 195px !important;
+        border: 1px solid #64748b !important;
+      }
+
+      .print-signature {
+        margin-top: 28px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        display: table;
+        width: 100%;
+      }
+
+      .sig-col {
+        display: table-cell;
+        width: 48%;
+        text-align: center;
+        padding-top: 24px;
+      }
+
+      .sig-line {
+        border-top: 1px solid #000000;
+        margin: 0 20px 4px 20px;
       }
     }
   </style>
 </head>
-<body class="antialiased pb-24">
+<body>
 
-  <!-- Cabeçalho Exclusivo para Impressão (PDF) -->
-  <div class="print-only hidden mb-6 border-b-2 border-navy-900 pb-4">
-    <div class="flex justify-between items-start">
-      <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-navy-600">Relatório Fotográfico e Físico-Financeiro</p>
-        <h1 id="print-event-title" class="text-2xl font-extrabold text-navy-900 mt-1">Prestação de Contas - Evento Institucional</h1>
-        <p id="print-event-subtitle" class="text-sm text-gray-600 mt-0.5">Comprovação de Execução de Itens e Serviços</p>
-      </div>
-      <div class="text-right text-xs text-gray-600">
-        <p><strong>Data de Emissão:</strong> <span id="print-date"></span></p>
-        <p class="mt-1"><strong>Status:</strong> <span id="print-status-summary"></span></p>
-      </div>
+  <!-- Iframe oculto para fallback de envio POST sem CORS em WebViews / Safari antigo -->
+  <iframe name="hidden_drive_iframe" id="hidden_drive_iframe" class="hidden" title="Envio oculto"></iframe>
+
+  <!-- Cabeçalho Exclusivo para Impressão / PDF -->
+  <div class="print-only print-header-box">
+    <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #486581;">Relatório Fotográfico e Físico-Financeiro (v6.0)</div>
+    <h1 id="print-event-title" style="margin: 4px 0; font-size: 18pt; color: #102a43;">Relatório Fotográfico do Evento</h1>
+    <div style="font-size: 10pt; color: #334e68;">
+      <strong>Emissão:</strong> <span id="print-date"></span> &nbsp;|&nbsp;
+      <strong>Status:</strong> <span id="print-status-summary"></span>
     </div>
-
-    <div class="grid grid-cols-3 gap-3 mt-4 bg-gray-100 p-3 rounded-lg border border-gray-300">
-      <div>
-        <span class="text-[10px] uppercase font-bold text-gray-500 block">Valor Total Contratado</span>
-        <span id="print-total-value" class="text-sm font-extrabold text-navy-900">R$ 95.366,17</span>
+    <div class="print-summary-grid">
+      <div class="print-summary-cell">
+        <div style="font-size: 9px; text-transform: uppercase; color: #486581; font-weight: 700;">Total Contratado</div>
+        <div id="print-total-value" style="font-size: 12pt; font-weight: 800;">R$ 95.366,17</div>
       </div>
-      <div>
-        <span class="text-[10px] uppercase font-bold text-gray-500 block">Valor Comprovado</span>
-        <span id="print-checked-value" class="text-sm font-extrabold text-emerald-700">R$ 0,00</span>
+      <div class="print-summary-cell">
+        <div style="font-size: 9px; text-transform: uppercase; color: #047857; font-weight: 700;">Valor Comprovado</div>
+        <div id="print-checked-value" style="font-size: 12pt; font-weight: 800; color: #047857;">R$ 0,00</div>
       </div>
-      <div>
-        <span class="text-[10px] uppercase font-bold text-gray-500 block">Saldo Pendente</span>
-        <span id="print-pending-value" class="text-sm font-extrabold text-amber-700">R$ 95.366,17</span>
+      <div class="print-summary-cell" style="border-right: none;">
+        <div style="font-size: 9px; text-transform: uppercase; color: #b45309; font-weight: 700;">Saldo Pendente</div>
+        <div id="print-pending-value" style="font-size: 12pt; font-weight: 800; color: #b45309;">R$ 95.366,17</div>
       </div>
     </div>
   </div>
 
-  <!-- Barra Superior Fixa -->
-  <header class="no-print bg-navy-900 text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-4xl mx-auto px-4 py-3.5">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-navy-200">Prestação de Contas</span>
-            <span id="cloud-sync-badge" class="text-[10px] font-semibold text-navy-300"></span>
-          </div>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <input 
-              type="text" 
-              id="event-title-input" 
-              value="Relatório Fotográfico do Evento" 
-              aria-label="Título do Evento"
-              class="bg-transparent text-white font-bold text-lg sm:text-xl w-full focus:outline-none focus:bg-navy-800 focus:px-2 rounded transition-all truncate"
-              title="Toque para editar o nome do evento"
-            />
-            <svg class="w-4 h-4 text-navy-300 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-            </svg>
-          </div>
+  <!-- Cabeçalho Fixo do App -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="header-title-wrap">
+        <div class="header-badge">
+          <span class="pulse-dot"></span>
+          <span>Prestação de Contas • v6.0 Universal</span>
         </div>
+        <input
+          type="text"
+          id="event-title-input"
+          class="event-title-input"
+          value="Relatório Fotográfico do Evento"
+          aria-label="Título do Evento"
+        />
+      </div>
 
-        <!-- Botão Sincronizar / Recarregar -->
-        <button 
-          onclick="manualFullSync()" 
-          id="manual-sync-btn"
-          class="p-2.5 bg-emerald-700 hover:bg-emerald-600 active:scale-95 rounded-xl text-white transition flex items-center gap-1.5 text-xs font-bold shrink-0 border border-emerald-500/50"
-          title="Enviar pendentes e recarregar do Google Drive"
-        >
-          <svg id="sync-icon-svg" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span class="hidden sm:inline">Sincronizar</span>
+      <div class="header-actions">
+        <button type="button" onclick="toggleDriveModal()" class="btn-header" id="drive-status-btn">
+          <span class="status-dot" id="drive-indicator-dot"></span>
+          <span id="drive-indicator-text">Conectando...</span>
         </button>
-
-        <!-- Botão Drive -->
-        <button 
-          onclick="toggleDriveModal()" 
-          id="drive-status-btn"
-          class="p-2.5 bg-navy-800 hover:bg-navy-700 active:scale-95 rounded-xl text-navy-100 transition flex items-center gap-1.5 text-xs font-semibold shrink-0 border border-navy-700"
-          title="Configurar Google Drive"
-        >
-          <span id="drive-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
-          <span id="drive-indicator-text" class="hidden md:inline">Drive</span>
-        </button>
-
-        <!-- Botão Opções -->
-        <button 
-          onclick="toggleToolsModal()" 
-          class="p-2.5 bg-navy-800 hover:bg-navy-700 active:scale-95 rounded-xl text-navy-100 transition flex items-center gap-1.5 text-xs font-semibold shrink-0 border border-navy-700"
-          title="Backup e Ferramentas"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-          </svg>
+        <button type="button" onclick="toggleToolsModal()" class="btn-header" title="Opções e Backup">
+          <span>Opções</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="main-container max-w-4xl mx-auto px-4 pt-4">
+  <!-- Conteúdo Principal -->
+  <main class="main-container">
 
-    <!-- Banner de Fotos Pendentes -->
-    <div id="sync-banner" class="no-print hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 mb-4 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-        </svg>
-        <p class="text-xs font-semibold text-amber-900">
-          <span id="pending-sync-count">0</span> foto(s) aguardando envio para o Google Drive.
-        </p>
-      </div>
-      <button onclick="syncAllPendingPhotos()" id="sync-now-btn" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shrink-0 transition">
-        Enviar Fotos
-      </button>
-    </div>
-
-    <!-- Resumo -->
-    <section class="no-print bg-white rounded-2xl shadow-sm border border-navy-100 p-4 mb-4">
-      <div class="flex justify-between items-end mb-1.5">
-        <div>
-          <span class="text-xs font-semibold text-navy-500 uppercase tracking-wide">Progresso de Comprovação</span>
-          <div class="text-lg font-extrabold text-navy-900">
-            <span id="stat-checked-count">0</span> <span class="text-sm font-medium text-navy-500">de <span id="stat-total-count">20</span> itens</span>
-          </div>
+    <!-- Painel de Sincronização Compartilhada -->
+    <section class="card-box no-print">
+      <div class="sync-bar">
+        <div class="sync-info">
+          <p class="sync-title" id="cloud-status-title">Nuvem Compartilhada (estado_relatorio.json)</p>
+          <p class="sync-sub" id="cloud-status-subtitle">Conectando automaticamente ao Google Drive...</p>
         </div>
-        <span id="stat-percent" class="text-sm font-extrabold text-navy-800 bg-navy-100 px-2.5 py-0.5 rounded-full">0%</span>
-      </div>
-
-      <div class="w-full bg-navy-100 rounded-full h-3 overflow-hidden mb-4">
-        <div id="progress-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-2 border-t border-navy-50">
-        <div class="bg-navy-50/70 p-2.5 rounded-xl">
-          <span class="text-[10px] sm:text-xs font-semibold text-navy-500 block">Total Contrato</span>
-          <span id="stat-total-money" class="text-xs sm:text-base font-extrabold text-navy-900 block mt-0.5">R$ 95.366,17</span>
-        </div>
-        <div class="bg-emerald-50/80 p-2.5 rounded-xl border border-emerald-100">
-          <span class="text-[10px] sm:text-xs font-semibold text-emerald-700 block">Comprovado</span>
-          <span id="stat-checked-money" class="text-xs sm:text-base font-extrabold text-emerald-700 block mt-0.5">R$ 0,00</span>
-        </div>
-        <div class="bg-amber-50/80 p-2.5 rounded-xl border border-amber-100">
-          <span class="text-[10px] sm:text-xs font-semibold text-amber-700 block">Pendente</span>
-          <span id="stat-pending-money" class="text-xs sm:text-base font-extrabold text-amber-700 block mt-0.5">R$ 95.366,17</span>
+        <div class="sync-buttons">
+          <button type="button" onclick="pullCloudState(true)" id="pull-cloud-btn" class="btn-sm btn-light">
+            Atualizar Nuvem
+          </button>
+          <button type="button" onclick="syncAllToCloud(true)" id="sync-now-btn" class="btn-sm btn-emerald">
+            Sincronizar Agora
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Filtros -->
-    <section class="no-print space-y-3 mb-5">
-      <div class="relative">
-        <input 
-          type="text" 
-          id="search-input" 
-          placeholder="Buscar item (ex: mochila, jantar, cadeira...)" 
-          class="w-full pl-10 pr-10 py-3 bg-white border border-navy-200 rounded-xl text-sm text-navy-900 placeholder-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-600 shadow-sm"
-        />
-        <svg class="w-5 h-5 text-navy-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-3 text-navy-400 hover:text-navy-700 p-0.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+    <!-- Painel Financeiro e de Progresso -->
+    <section class="card-box no-print">
+      <div class="progress-header">
+        <div>
+          <span class="progress-label">Progresso de Comprovação</span>
+          <span class="progress-count">
+            <span id="stat-checked-count">0</span> <small>de <span id="stat-total-count">22</span> itens</small>
+          </span>
+        </div>
+        <span class="percent-pill" id="stat-percent">0%</span>
       </div>
 
-      <div class="flex gap-2">
-        <button onclick="setStatusFilter('all')" id="filter-all" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-navy-800 text-white shadow-sm transition">
-          Todos (<span id="count-all">20</span>)
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+
+      <div class="money-grid">
+        <div class="money-box">
+          <span class="money-label">Total Contrato</span>
+          <span class="money-val" id="stat-total-money">R$ 95.366,17</span>
+        </div>
+        <div class="money-box ok">
+          <span class="money-label">Comprovado</span>
+          <span class="money-val" id="stat-checked-money">R$ 0,00</span>
+        </div>
+        <div class="money-box pending">
+          <span class="money-label">Pendente</span>
+          <span class="money-val" id="stat-pending-money">R$ 95.366,17</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Busca e Filtros -->
+    <section class="no-print">
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar item (ex: mochila, jantar, cadeira, ecad...)"
+        />
+        <button type="button" id="clear-search-btn" onclick="clearSearch()" class="clear-search hidden">×</button>
+      </div>
+
+      <div class="status-tabs">
+        <button type="button" onclick="setStatusFilter('all')" id="filter-all" class="status-tab active">
+          Todos (<span id="count-all">22</span>)
         </button>
-        <button onclick="setStatusFilter('pending')" id="filter-pending" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-navy-700 border border-navy-200 transition">
-          Pendentes (<span id="count-pending">20</span>)
+        <button type="button" onclick="setStatusFilter('pending')" id="filter-pending" class="status-tab">
+          Pendentes (<span id="count-pending">22</span>)
         </button>
-        <button onclick="setStatusFilter('checked')" id="filter-checked" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-navy-700 border border-navy-200 transition">
+        <button type="button" onclick="setStatusFilter('checked')" id="filter-checked" class="status-tab">
           Comprovados (<span id="count-checked">0</span>)
         </button>
       </div>
 
-      <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="category-tabs" class="category-scroll"></div>
     </section>
 
-    <div id="items-container" class="space-y-6"></div>
+    <!-- Lista de Itens -->
+    <div id="items-container"></div>
 
-    <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-navy-100">
-      <svg class="w-12 h-12 text-navy-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-      <p class="text-navy-700 font-semibold">Nenhum item encontrado</p>
-      <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-navy-800 text-white text-xs font-bold rounded-xl">Mostrar Todos os Itens</button>
+    <!-- Estado Vazio -->
+    <div id="empty-state" class="card-box hidden" style="text-align: center; padding: 30px 16px;">
+      <p style="font-weight: 800; margin: 0 0 6px 0;">Nenhum item encontrado</p>
+      <p style="font-size: 12px; color: #627d98; margin: 0 0 14px 0;">Tente limpar os filtros ou buscar por outro termo.</p>
+      <button type="button" onclick="resetFilters()" class="btn-sm btn-navy">Mostrar Todos os Itens</button>
     </div>
+
+    <!-- Bloco de Assinatura (Visível apenas na Impressão / PDF) -->
+    <div class="print-only print-signature">
+      <div class="sig-col">
+        <div class="sig-line"></div>
+        <div style="font-size: 10pt; font-weight: 700;">Responsável pela Execução</div>
+        <div style="font-size: 9pt; color: #486581;">Nome / Assinatura / Carimbo</div>
+      </div>
+      <div class="sig-col">
+        <div class="sig-line"></div>
+        <div style="font-size: 10pt; font-weight: 700;">Fiscal / Conferência do Evento</div>
+        <div style="font-size: 9pt; color: #486581;">Nome / Assinatura / Carimbo</div>
+      </div>
+    </div>
+
   </main>
 
-  <!-- Rodapé -->
-  <div class="no-print fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-navy-200 p-3 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
-    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-      <div class="text-xs text-navy-600 hidden sm:block">
-        <span class="font-bold text-navy-900" id="footer-photos-count">0 fotos</span> • 
-        <span class="font-bold text-emerald-700" id="footer-drive-count">0 no Drive</span>
+  <!-- Barra Inferior Fixa -->
+  <div class="bottom-bar no-print">
+    <div class="bottom-inner">
+      <div class="bottom-stats">
+        <strong id="footer-photos-count">0 fotos</strong> locais •
+        <strong style="color: #047857;" id="footer-drive-count">0 no Drive</strong>
       </div>
-      <button 
-        onclick="prepareAndPrint()" 
-        class="w-full sm:w-auto flex-1 sm:flex-initial bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-        </svg>
-        Gerar Relatório / Salvar PDF
+      <button type="button" onclick="prepareAndPrint()" class="btn-print">
+        Gerar PDF / Imprimir
       </button>
     </div>
   </div>
 
-  <!-- Modal Drive -->
-  <div id="drive-modal" class="no-print fixed inset-0 bg-navy-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="text-lg font-extrabold text-navy-900">Integração Google Drive</h3>
-        <button onclick="toggleDriveModal()" class="p-1.5 text-navy-400 hover:text-navy-700 rounded-lg">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+  <!-- Modal de Configuração e Código do Google Drive (v6.0) -->
+  <div id="drive-modal" class="modal-overlay no-print hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Integração Google Drive (v6.0)</h3>
+        <button type="button" onclick="toggleDriveModal()" class="close-x">×</button>
+      </div>
+
+      <p style="font-size: 12px; color: #486581; margin: 0 0 10px 0;">
+        A URL abaixo já vem pré-configurada para funcionar automaticamente em qualquer celular. As fotos e o arquivo compartilhado <strong>estado_relatorio.json</strong> são salvos na pasta <strong>Prestacao_de_Contas_Fotos</strong>.
+      </p>
+
+      <label class="field-label">URL do Google Apps Script Web App (/exec):</label>
+      <input
+        type="url"
+        id="drive-script-url-input"
+        class="field-input"
+        placeholder="https://script.google.com/macros/s/.../exec"
+        style="margin-bottom: 10px;"
+      />
+
+      <div style="display: -webkit-box; display: -webkit-flex; display: flex; gap: 8px; -webkit-flex-wrap: wrap; flex-wrap: wrap;">
+        <button type="button" onclick="saveDriveConfig()" class="btn-sm btn-emerald" style="-webkit-box-flex: 1; -webkit-flex: 1; flex: 1;">
+          Salvar e Testar
+        </button>
+        <button type="button" onclick="restoreDefaultUrl()" class="btn-sm btn-light">
+          Restaurar URL Padrão
         </button>
       </div>
 
-      <p class="text-xs text-navy-600 mb-4 leading-relaxed">
-        No Apps Script, implante como <strong>App da Web</strong>, execute como <strong>Eu</strong> e deixe <strong>Quem pode acessar: Qualquer pessoa</strong>.
-      </p>
+      <div class="diag-box">
+        <div style="font-weight: 800; margin-bottom: 4px;">Diagnóstico Universal (v6.0):</div>
+        <div id="debug-url-status" style="color: #486581; margin-bottom: 4px;">URL ativa: carregando...</div>
+        <div id="debug-last-result" style="font-weight: 700; color: #102a43;">Aguardando verificação...</div>
+      </div>
 
-      <div class="space-y-3">
-        <div>
-          <label class="text-xs font-bold text-navy-800 block mb-1">URL do Google Apps Script Web App:</label>
-          <input 
-            type="url" 
-            id="drive-script-url-input" 
-            placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3 py-2.5 text-xs bg-navy-50 border border-navy-200 rounded-xl text-navy-900 focus:outline-none focus:bg-white focus:border-navy-600"
-          />
-        </div>
-
-        <div class="flex gap-2">
-          <button onclick="saveDriveConfig()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
-            Salvar e Sincronizar
-          </button>
-          <button onclick="testDriveConnection()" id="test-drive-btn" class="py-2.5 px-4 bg-navy-100 hover:bg-navy-200 text-navy-800 font-bold rounded-xl text-xs transition">
-            Testar Conexão
+      <div style="margin-top: 12px;">
+        <div style="display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; -webkit-box-align: center; -webkit-align-items: center; align-items: center;">
+          <span style="font-size: 12px; font-weight: 800; color: #102a43;">Código Google Apps Script v6.0:</span>
+          <button type="button" onclick="copyAppsScriptCode()" class="btn-sm btn-navy" style="padding: 5px 10px; min-height: 28px; font-size: 11px;">
+            Copiar Código
           </button>
         </div>
+        <pre id="apps-script-snippet" class="code-box">var FOLDER_NAME = "Prestacao_de_Contas_Fotos";
+var STATE_FILE_NAME = "estado_relatorio.json";
 
-        <div id="drive-debug-box" class="bg-navy-50 border border-navy-200 rounded-xl p-3 text-[11px] font-mono text-navy-800 space-y-1">
-          <div class="font-bold text-navy-900">Diagnóstico:</div>
-          <div id="debug-url-status" class="break-all text-navy-600">URL ativa: carregando...</div>
-          <div id="debug-last-result" class="text-navy-700 font-semibold">Último teste: nenhum realizado ainda.</div>
-        </div>
+function getOrCreateFolder_() {
+  var folders = DriveApp.getFoldersByName(FOLDER_NAME);
+  if (folders.hasNext()) return folders.next();
+  return DriveApp.createFolder(FOLDER_NAME);
+}
+
+function getStateFile_(folder) {
+  var files = folder.getFilesByName(STATE_FILE_NAME);
+  if (files.hasNext()) return files.next();
+  return null;
+}
+
+function saveStateJson_(folder, stateObj) {
+  var jsonStr = JSON.stringify(stateObj);
+  var file = getStateFile_(folder);
+  if (file) {
+    file.setContent(jsonStr);
+  } else {
+    folder.createFile(STATE_FILE_NAME, jsonStr, MimeType.PLAIN_TEXT);
+  }
+}
+
+function loadStateJson_(folder) {
+  var file = getStateFile_(folder);
+  if (!file) return null;
+  try {
+    return JSON.parse(file.getBlob().getDataAsString("UTF-8"));
+  } catch (e) {
+    return null;
+  }
+}
+
+function jsonResponse_(obj, callback) {
+  var raw = JSON.stringify(obj);
+  if (callback) {
+    var safeCb = String(callback).replace(/[^a-zA-Z0-9_$.]/g, "");
+    return ContentService.createTextOutput(safeCb + "(" + raw + ");")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(raw)
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var params = (e && e.parameter) ? e.parameter : {};
+  var action = params.action || "status";
+  var callback = params.callback || "";
+
+  try {
+    var folder = getOrCreateFolder_();
+
+    if (action === "ping") {
+      return jsonResponse_({
+        status: "ok",
+        version: "6.0",
+        folder: folder.getName()
+      }, callback);
+    }
+
+    if (action === "load") {
+      var state = loadStateJson_(folder);
+      return jsonResponse_({
+        status: "ok",
+        state: state
+      }, callback);
+    }
+
+    return jsonResponse_({ status: "ok", version: "6.0" }, callback);
+  } catch (err) {
+    return jsonResponse_({ status: "error", message: err.toString() }, callback);
+  }
+}
+
+function doPost(e) {
+  try {
+    var raw = (e && e.parameter && e.parameter.payload)
+      ? e.parameter.payload
+      : (e && e.postData && e.postData.contents ? e.postData.contents : "{}");
+    var data = JSON.parse(raw);
+    var folder = getOrCreateFolder_();
+
+    if (data.action === "save_state" && data.state) {
+      saveStateJson_(folder, data.state);
+      return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var fileId = "";
+    var fileUrl = "";
+    if (data.base64Data && data.fileName) {
+      var decoded = Utilities.base64Decode(data.base64Data);
+      var blob = Utilities.newBlob(decoded, data.mimeType || "image/jpeg", data.fileName);
+      var file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      fileId = file.getId();
+      fileUrl = "https://drive.google.com/thumbnail?id=" + fileId + "&sz=w1200";
+    }
+
+    if (data.state) {
+      saveStateJson_(folder, data.state);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      fileId: fileId,
+      fileUrl: fileUrl
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
       </div>
     </div>
   </div>
 
-  <!-- Modal Foto -->
-  <div id="photo-modal" class="no-print fixed inset-0 bg-black/90 z-50 hidden flex-col justify-between p-4">
-    <div class="flex justify-between items-center text-white">
-      <span id="modal-photo-title" class="text-sm font-semibold truncate pr-4">Foto do Item</span>
-      <button onclick="closePhotoModal()" class="p-2 bg-white/10 hover:bg-white/20 rounded-full">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+  <!-- Modal de Foto Ampliada -->
+  <div id="photo-modal" class="photo-modal-overlay no-print hidden">
+    <div style="display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; -webkit-box-align: center; -webkit-align-items: center; align-items: center; color: #ffffff;">
+      <span id="modal-photo-title" style="font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 10px;">Foto</span>
+      <button type="button" onclick="closePhotoModal()" class="close-x">×</button>
     </div>
-    <div class="flex-1 flex items-center justify-center my-4 overflow-hidden">
-      <img id="modal-photo-img" src="" alt="Ampliada" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl" />
+    <div class="photo-modal-body">
+      <img id="modal-photo-img" src="" alt="Foto Ampliada" />
     </div>
-    <div class="flex justify-center pb-2">
-      <button id="modal-delete-photo-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-xl text-sm flex items-center gap-2">
+    <div style="text-align: center;">
+      <button type="button" id="modal-delete-photo-btn" class="btn-sm btn-danger" style="padding: 11px 20px;">
         Excluir esta Foto
       </button>
     </div>
   </div>
 
-  <!-- Modal Opções -->
-  <div id="tools-modal" class="no-print fixed inset-0 bg-navy-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-extrabold text-navy-900">Opções e Backup</h3>
-        <button onclick="toggleToolsModal()" class="p-1.5 text-navy-400 hover:text-navy-700 rounded-lg">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- Modal de Ferramentas / Backup -->
+  <div id="tools-modal" class="modal-overlay no-print hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Opções e Backup Local</h3>
+        <button type="button" onclick="toggleToolsModal()" class="close-x">×</button>
       </div>
 
-      <div class="space-y-3">
-        <button onclick="exportBackup()" class="w-full py-3 px-4 bg-navy-50 hover:bg-navy-100 text-navy-900 font-bold rounded-xl text-sm flex items-center justify-between border border-navy-200 transition">
-          <span>Exportar Backup Completo (.json)</span>
-          <span class="text-xs text-navy-500">Salvar</span>
+      <p style="font-size: 12px; color: #486581; margin: 0 0 12px 0;">
+        Os dados são salvos na memória do navegador (com proteção contra abas anônimas/WebViews) e sincronizados automaticamente com o Google Drive.
+      </p>
+
+      <div style="display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -webkit-flex-direction: column; flex-direction: column; gap: 8px;">
+        <button type="button" onclick="exportBackup()" class="btn-sm btn-light" style="text-align: left;">
+          Exportar Backup Completo (.json)
         </button>
 
-        <label class="w-full py-3 px-4 bg-navy-50 hover:bg-navy-100 text-navy-900 font-bold rounded-xl text-sm flex items-center justify-between border border-navy-200 cursor-pointer transition">
-          <span>Restaurar Backup (.json)</span>
-          <span class="text-xs text-navy-500">Abrir</span>
+        <label class="btn-sm btn-light" style="display: block; cursor: pointer;">
+          Restaurar Backup (.json)
           <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden" />
         </label>
 
-        <hr class="border-navy-100 my-2" />
-
-        <div id="reset-container">
-          <button onclick="showResetConfirm()" class="w-full py-3 px-4 bg-red-50 hover:bg-red-100 text-red-700 font-bold rounded-xl text-sm flex items-center justify-center gap-2 border border-red-200 transition">
-            Apagar Todas as Fotos e Marcações
+        <div id="reset-container" style="margin-top: 6px;">
+          <button type="button" onclick="showResetConfirm()" class="btn-sm btn-danger" style="width: 100%;">
+            Limpar Dados Locais deste Aparelho
           </button>
         </div>
 
-        <div id="reset-confirm-box" class="hidden bg-red-50 border border-red-300 rounded-xl p-3 text-center">
-          <p class="text-xs font-bold text-red-800 mb-2">Tem certeza? Isso apagará os dados locais e sincronizará.</p>
-          <div class="flex gap-2">
-            <button onclick="cancelResetConfirm()" class="flex-1 py-2 bg-white text-gray-700 font-bold rounded-lg text-xs border border-gray-300">Cancelar</button>
-            <button onclick="executeClearAllData()" class="flex-1 py-2 bg-red-600 text-white font-bold rounded-lg text-xs">Sim, Apagar Tudo</button>
+        <div id="reset-confirm-box" class="hidden" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 10px; text-align: center;">
+          <p style="font-size: 12px; font-weight: 800; color: #991b1b; margin: 0 0 8px 0;">Apagar marcações e fotos salvas neste celular?</p>
+          <div style="display: -webkit-box; display: -webkit-flex; display: flex; gap: 8px;">
+            <button type="button" onclick="cancelResetConfirm()" class="btn-sm btn-light" style="-webkit-box-flex: 1; -webkit-flex: 1; flex: 1;">Cancelar</button>
+            <button type="button" onclick="executeClearAllData()" class="btn-sm btn-danger" style="-webkit-box-flex: 1; -webkit-flex: 1; flex: 1;">Sim, Limpar</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="no-print fixed top-20 left-1/2 -translate-x-1/2 bg-navy-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
+  <!-- Toast de Notificação -->
+  <div id="toast" class="toast no-print hidden">
     <span id="toast-msg">Salvo!</span>
   </div>
 
   <script>
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxLOLlcQSKYXsCw0b0-Knl85WuaC1I8nlfXoAqmw81I-Nt1LDLnJIWJG-vdl_4HBG6/exec";
+    /* ==========================================================================
+       JAVASCRIPT ES5 / ES6 SEGURO (SEM INDEXEDDB, SEM ?., SEM ??, SEM ASYNC/AWAIT)
+       ========================================================================== */
 
-    const CONTRACT_ITEMS = [
-      { id: 'item_1', code: '01', category: 'Materiais e Brindes', name: 'Crachá em PVC', description: 'Identificação oficial do evento em PVC.', metric: 'Und', qty: 97, unitPrice: 4.50, totalPrice: 436.50 },
-      { id: 'item_2', code: '02', category: 'Materiais e Brindes', name: 'Cordão para crachá na cor azul marinho', description: 'Cordão na cor azul marinho para fixação de crachá.', metric: 'Und', qty: 97, unitPrice: 4.00, totalPrice: 388.00 },
-      { id: 'item_3', code: '03', category: 'Materiais e Brindes', name: 'Mochila VI (Nylon 20L Personalizada)', description: 'Mochila nylon 20 litros com dois compartimentos, bolso raso para notebook 15.6", bolsos laterais telados, 40x29cm, personalização em 1C na cor preta.', metric: 'Und', qty: 97, unitPrice: 98.00, totalPrice: 9506.00 },
-      { id: 'item_4', code: '04', category: 'Materiais e Brindes', name: 'Camiseta IV (Malha Fria Azul Marinho)', description: 'Camiseta em malha fria (65% poliéster e 35% viscose) com arte aplicada em silk, na cor azul marinho.', metric: 'Und', qty: 100, unitPrice: 50.00, totalPrice: 5000.00 },
-      { id: 'item_5', code: '05', category: 'Mobiliário e Enxoval', name: 'Mesa do tipo pranchão', description: 'Mesa retangular tipo pranchão para apoio/credenciamento/serviços.', metric: 'Und', qty: 9, unitPrice: 54.00, totalPrice: 486.00 },
-      { id: 'item_6', code: '06', category: 'Mobiliário e Enxoval', name: 'Cadeira para auditório', description: 'Cadeiras dispostas para acomodação dos participantes no auditório.', metric: 'Und', qty: 212, unitPrice: 10.00, totalPrice: 2120.00 },
-      { id: 'item_7', code: '07', category: 'Mobiliário e Enxoval', name: 'Mesa para jantar', description: 'Mesas montadas no salão para recepção e jantar institucional.', metric: 'Und', qty: 27, unitPrice: 60.00, totalPrice: 1620.00 },
-      { id: 'item_8', code: '08', category: 'Mobiliário e Enxoval', name: 'Sobre toalha (cobre mancha)', description: 'Sobre toalha de acabamento para mesas.', metric: 'Und', qty: 9, unitPrice: 20.00, totalPrice: 180.00 },
-      { id: 'item_9', code: '09', category: 'Mobiliário e Enxoval', name: 'Toalha Tipo I', description: 'Toalhas de tecido para revestimento das mesas.', metric: 'Und', qty: 27, unitPrice: 22.00, totalPrice: 594.00 },
-      { id: 'item_10', code: '10', category: 'Mobiliário e Enxoval', name: 'Sousplat', description: 'Suporte de prato para composição das mesas de jantar.', metric: 'Und', qty: 212, unitPrice: 8.00, totalPrice: 1696.00 },
-      { id: 'item_11', code: '11', category: 'Mobiliário e Enxoval', name: 'Guardanapo de pano', description: 'Guardanapos em tecido dispostos nos lugares do jantar.', metric: 'Und', qty: 212, unitPrice: 2.00, totalPrice: 424.00 },
-      { id: 'item_12', code: '12', category: 'Alimentação e Equipe', name: 'Garçom', description: 'Equipe de garçons uniformizados em atendimento no evento.', metric: 'Diária', qty: 14, unitPrice: 180.00, totalPrice: 2520.00 },
-      { id: 'item_13', code: '13', category: 'Alimentação e Equipe', name: 'Jantar Institucional', description: 'Serviço completo de jantar servido aos participantes.', metric: 'Por Pessoa', qty: 212, unitPrice: 125.00, totalPrice: 26500.00 },
-      { id: 'item_14', code: '14', category: 'Alimentação e Equipe', name: 'Coffee Break', description: 'Mesa de coffee break e lanches servidos nos intervalos.', metric: 'Por Pessoa', qty: 194, unitPrice: 36.00, totalPrice: 6984.00 },
-      { id: 'item_15', code: '15', category: 'Espaço, Cultura e Som', name: 'Salão para jantar', description: 'Locação de espaço físico climatizado/estruturado para o jantar.', metric: 'Diária', qty: 3, unitPrice: 5640.00, totalPrice: 16920.00 },
-      { id: 'item_16', code: '16', category: 'Espaço, Cultura e Som', name: 'Apresentações culturais e/ou musicais II', description: 'Atração musical/cultural executada durante o evento.', metric: 'Por Apresentação', qty: 1, unitPrice: 3466.67, totalPrice: 3466.67 },
-      { id: 'item_17', code: '17', category: 'Espaço, Cultura e Som', name: 'ECAD', description: 'Dica: Registrar foto do comprovante/guia paga ou placa de regularização no local.', metric: 'Und', qty: 1, unitPrice: 2500.00, totalPrice: 2500.00 },
-      { id: 'item_18', code: '18', category: 'Espaço, Cultura e Som', name: 'Sistema de sonorização para auditório', description: 'Caixas de som, mesa, microfones e operação técnica no auditório.', metric: 'Und', qty: 2, unitPrice: 1800.00, totalPrice: 3600.00 },
-      { id: 'item_19', code: '19', category: 'Serviços e Produção', name: 'Assistência de produção', description: 'Total consolidado de 05 horas técnicas (01 + 04). Dica: Registrar equipe em atuação.', metric: 'Und/Por hora técnica', qty: 5, unitPrice: 1035.00, totalPrice: 5175.00 },
-      { id: 'item_20', code: '20', category: 'Serviços e Produção', name: 'Participação em reuniões presenciais/online', description: 'Total consolidado de 07 horas técnicas (03 + 04). Dica: Registrar prints de tela ou fotos presenciais.', metric: 'Und/Por hora técnica', qty: 7, unitPrice: 750.00, totalPrice: 5250.00 }
+    // URL padrão pré-configurada para conexão imediata em qualquer celular
+    var DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxLOLlcQSKYXsCw0b0-Knl85WuaC1I8nlfXoAqmw81I-Nt1LDLnJIWJG-vdl_4HBG6/exec";
+
+    // Lista completa dos 22 itens (Total exato: R$ 95.366,17)
+    var CONTRACT_ITEMS = [
+      { id: "item_1", code: "01", category: "Materiais e Brindes", name: "CRACHÁ EM PVC", metric: "Und", qty: 97, unitPrice: 4.50, totalPrice: 436.50 },
+      { id: "item_2", code: "02", category: "Materiais e Brindes", name: "CORDÃO PARA CRACHÁ NA COR AZUL MARINHO", metric: "Und", qty: 97, unitPrice: 4.00, totalPrice: 388.00 },
+      { id: "item_3", code: "03", category: "Materiais e Brindes", name: "MOCHILA VI: MOCHILA NYLON 20 LITROS COM DOIS COMPARTIMENTOS, SENDO PRINCIPAL COM BOLSO RASO PARA NOTEBOOK 15.6. CONTÉM BOLSOS LATERAIS TELADOS. ALTURA: 40 CM LARGURA: 29 CM PERSONALIZAÇÃO EM 1 C, NA COR PRETA.", metric: "Und", qty: 97, unitPrice: 98.00, totalPrice: 9506.00 },
+      { id: "item_4", code: "04", category: "Materiais e Brindes", name: "CAMISETA IV: CAMISETA EM MALHA FRIA SENDO 65% EM POLIESTER E 35% EM VISCOSE COM ARTE APLICADA EM SILK, NA COR AZUL MARINHO.", metric: "Und", qty: 100, unitPrice: 50.00, totalPrice: 5000.00 },
+      { id: "item_5", code: "05", category: "Serviços e Produção", name: "ASSISTÊNCIA DE PRODUÇÃO (Lote 1)", metric: "Und/Por hora técnica", qty: 1, unitPrice: 1035.00, totalPrice: 1035.00 },
+      { id: "item_6", code: "06", category: "Serviços e Produção", name: "PARTICIPAÇÃO EM REUNIÕES PRESENCIAIS/ONLINE (Lote 1)", metric: "Und/Por hora técnica", qty: 3, unitPrice: 750.00, totalPrice: 2250.00 },
+      { id: "item_7", code: "07", category: "Mobiliário e Enxoval", name: "MESA DO TIPO PRANCHÃO", metric: "Und", qty: 9, unitPrice: 54.00, totalPrice: 486.00 },
+      { id: "item_8", code: "08", category: "Mobiliário e Enxoval", name: "CADEIRA PARA AUDITÓRIO", metric: "Und", qty: 212, unitPrice: 10.00, totalPrice: 2120.00 },
+      { id: "item_9", code: "09", category: "Mobiliário e Enxoval", name: "MESA PARA JANTAR", metric: "Und", qty: 27, unitPrice: 60.00, totalPrice: 1620.00 },
+      { id: "item_10", code: "10", category: "Mobiliário e Enxoval", name: "SOBRE TOALHA (COBRE MANCHA)", metric: "Und", qty: 9, unitPrice: 20.00, totalPrice: 180.00 },
+      { id: "item_11", code: "11", category: "Mobiliário e Enxoval", name: "TOALHA TIPO I", metric: "Und", qty: 27, unitPrice: 22.00, totalPrice: 594.00 },
+      { id: "item_12", code: "12", category: "Mobiliário e Enxoval", name: "SOUSPLAT", metric: "Und", qty: 212, unitPrice: 8.00, totalPrice: 1696.00 },
+      { id: "item_13", code: "13", category: "Mobiliário e Enxoval", name: "GUARDANAPO DE PANO", metric: "Und", qty: 212, unitPrice: 2.00, totalPrice: 424.00 },
+      { id: "item_14", code: "14", category: "Alimentação e Equipe", name: "GARÇOM", metric: "Diária", qty: 14, unitPrice: 180.00, totalPrice: 2520.00 },
+      { id: "item_15", code: "15", category: "Alimentação e Equipe", name: "JANTAR INSTITUCIONAL", metric: "Por Pessoa", qty: 212, unitPrice: 125.00, totalPrice: 26500.00 },
+      { id: "item_16", code: "16", category: "Alimentação e Equipe", name: "COFFEE BREAK", metric: "Por Pessoa", qty: 194, unitPrice: 36.00, totalPrice: 6984.00 },
+      { id: "item_17", code: "17", category: "Serviços e Produção", name: "PARTICIPAÇÃO EM REUNIÕES PRESENCIAIS/ONLINE (Lote 2)", metric: "Por hora técnica", qty: 4, unitPrice: 750.00, totalPrice: 3000.00 },
+      { id: "item_18", code: "18", category: "Serviços e Produção", name: "ASSISTÊNCIA DE PRODUÇÃO (Lote 2)", metric: "Por hora técnica", qty: 4, unitPrice: 1035.00, totalPrice: 4140.00 },
+      { id: "item_19", code: "19", category: "Espaço, Cultura e Som", name: "SALÃO PARA JANTAR", metric: "Diária", qty: 3, unitPrice: 5640.00, totalPrice: 16920.00 },
+      { id: "item_20", code: "20", category: "Espaço, Cultura e Som", name: "APRESENTAÇÕES CULTURAIS E/OU MUSICAIS II", metric: "Por Apresentação", qty: 1, unitPrice: 3466.67, totalPrice: 3466.67 },
+      { id: "item_21", code: "21", category: "Espaço, Cultura e Som", name: "ECAD", metric: "Und", qty: 1, unitPrice: 2500.00, totalPrice: 2500.00 },
+      { id: "item_22", code: "22", category: "Espaço, Cultura e Som", name: "SISTEMA DE SONORIZAÇÃO PARA AUDITÓRIO", metric: "Und", qty: 2, unitPrice: 1800.00, totalPrice: 3600.00 }
     ];
 
-    let appState = {
-      eventTitle: 'Relatório Fotográfico do Evento',
+    // Fallback em memória caso localStorage esteja bloqueado (aba anônima / WebView restrita)
+    var MEMORY_STORAGE = {};
+    var STORAGE_KEY_STATE = "prestacao_contas_v6_state";
+    var STORAGE_KEY_URL = "prestacao_contas_v6_url";
+
+    var appState = {
       updatedAt: 0,
+      eventTitle: "Relatório Fotográfico do Evento",
       records: {}
     };
 
-    let currentStatusFilter = 'all';
-    let currentCategoryFilter = 'Todas';
-    let currentSearchQuery = '';
-    let db = null;
-    const DB_NAME = 'PrestacaoContasDB';
-    const STORE_NAME = 'appData';
+    var currentStatusFilter = "all";
+    var currentCategoryFilter = "Todas";
+    var currentSearchQuery = "";
+    var cloudConnected = false;
+    var toastTimer = null;
 
-    let driveSaveTimer = null;
-    let hasDirtyCloudChanges = false;
-    let isSyncingCloud = false;
-
-    function formatBRL(value) {
-      return Number(value || 0).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      });
+    /* ==========================================================================
+       CAMADA DE ARMAZENAMENTO SEGURA (localStorage + fallback em memória)
+       ========================================================================== */
+    function safeStorageGet(key) {
+      try {
+        var val = window.localStorage.getItem(key);
+        if (val !== null) return val;
+      } catch (e) {}
+      return MEMORY_STORAGE.hasOwnProperty(key) ? MEMORY_STORAGE[key] : null;
     }
 
-    function escapeHTML(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function safeStorageSet(key, val) {
+      MEMORY_STORAGE[key] = val;
+      try {
+        window.localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function loadLocalState() {
+      var raw = safeStorageGet(STORAGE_KEY_STATE);
+      if (raw) {
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            appState.updatedAt = parsed.updatedAt || 0;
+            appState.eventTitle = parsed.eventTitle || "Relatório Fotográfico do Evento";
+            appState.records = parsed.records || {};
+          }
+        } catch (e) {}
+      }
+    }
+
+    function saveLocalState(touchTime) {
+      if (touchTime) {
+        appState.updatedAt = new Date().getTime();
+      }
+      // Tenta salvar completo; se estourar cota de 5MB do localStorage, salva mantendo miniaturas leves
+      var fullStr = JSON.stringify(appState);
+      var ok = safeStorageSet(STORAGE_KEY_STATE, fullStr);
+      if (!ok) {
+        var trimmed = {
+          updatedAt: appState.updatedAt,
+          eventTitle: appState.eventTitle,
+          records: {}
+        };
+        for (var k in appState.records) {
+          if (appState.records.hasOwnProperty(k)) {
+            var r = appState.records[k];
+            var lightPhotos = [];
+            var photos = r.photos || [];
+            for (var i = 0; i < photos.length; i++) {
+              var p = photos[i];
+              lightPhotos.push({
+                id: p.id,
+                timestamp: p.timestamp,
+                driveStatus: p.driveStatus,
+                driveUrl: p.driveUrl || "",
+                dataUrl: p.driveUrl ? "" : (p.thumbUrl || "")
+              });
+            }
+            trimmed.records[k] = {
+              checked: Boolean(r.checked),
+              note: r.note || "",
+              realQty: r.realQty || "",
+              photos: lightPhotos
+            };
+          }
+        }
+        safeStorageSet(STORAGE_KEY_STATE, JSON.stringify(trimmed));
+      }
     }
 
     function getRecord(itemId) {
       if (!appState.records[itemId]) {
         appState.records[itemId] = {
           checked: false,
-          note: '',
-          realQty: '',
+          note: "",
+          realQty: "",
           photos: []
         };
       }
       return appState.records[itemId];
     }
 
-    let toastTimeout = null;
+    /* ==========================================================================
+       UTILITÁRIOS DE FORMATAÇÃO E UI
+       ========================================================================== */
+    function formatBRL(val) {
+      var num = Number(val) || 0;
+      var fixed = num.toFixed(2);
+      var parts = fixed.split(".");
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return "R$ " + intPart + "," + parts[1];
+    }
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
-      toastMsg.textContent = msg;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
+      var el = document.getElementById("toast");
+      var txt = document.getElementById("toast-msg");
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        el.classList.add("hidden");
       }, 3200);
     }
 
-    function setCloudBadge(text, colorClass = 'text-navy-300') {
-      const badge = document.getElementById('cloud-sync-badge');
-      if (!badge) return;
-      badge.textContent = text;
-      badge.className = `text-[10px] font-semibold ${colorClass}`;
+    /* ==========================================================================
+       COMUNICAÇÃO UNIVERSAL COM GOOGLE APPS SCRIPT (JSONP + XHR + FORM FALLBACK)
+       ========================================================================== */
+    function getDriveScriptUrl() {
+      var saved = safeStorageGet(STORAGE_KEY_URL);
+      if (saved && saved.trim()) return saved.trim();
+      return DEFAULT_SCRIPT_URL;
     }
 
-    function initDB() {
-      return new Promise((resolve) => {
-        if (!window.indexedDB) {
-          resolve(null);
-          return;
+    function updateDriveHeaderBadge() {
+      var url = getDriveScriptUrl();
+      var dot = document.getElementById("drive-indicator-dot");
+      var text = document.getElementById("drive-indicator-text");
+      var titleEl = document.getElementById("cloud-status-title");
+      var subEl = document.getElementById("cloud-status-subtitle");
+
+      if (!url) {
+        dot.className = "status-dot";
+        text.textContent = "Configurar Drive";
+        titleEl.textContent = "Nuvem Compartilhada (Sem URL)";
+        subEl.textContent = "Toque em 'Configurar Drive' no topo para vincular o script.";
+        return;
+      }
+
+      if (cloudConnected) {
+        dot.className = "status-dot connected";
+        text.textContent = "Drive Conectado";
+        titleEl.textContent = "Nuvem Compartilhada Ativa (estado_relatorio.json)";
+        var hora = "";
+        if (appState.updatedAt) {
+          var d = new Date(appState.updatedAt);
+          var hh = ("0" + d.getHours()).slice(-2);
+          var mm = ("0" + d.getMinutes()).slice(-2);
+          hora = " • Atualizado às " + hh + ":" + mm;
         }
-        const request = indexedDB.open(DB_NAME, 1);
-        request.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME);
-          }
-        };
-        request.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-        request.onerror = () => resolve(null);
-      });
+        subEl.textContent = "Conectado ao Google Drive" + hora;
+      } else {
+        dot.className = "status-dot";
+        text.textContent = "Drive Pendente";
+        titleEl.textContent = "Sincronizando com Google Drive...";
+        subEl.textContent = "Toque em 'Atualizar Nuvem' se o sinal oscilar.";
+      }
     }
 
-    function loadStateFromStorage() {
-      return new Promise((resolve) => {
-        if (db) {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const req = store.get('main_state');
-          req.onsuccess = () => {
-            if (req.result) {
-              appState = {
-                eventTitle: req.result.eventTitle || 'Relatório Fotográfico do Evento',
-                updatedAt: req.result.updatedAt || 0,
-                records: req.result.records || {}
-              };
-            }
-            resolve();
-          };
-          req.onerror = () => resolve();
-        } else {
-          const raw = localStorage.getItem('prestacao_contas_fallback');
-          if (raw) {
-            try {
-              const parsed = JSON.parse(raw);
-              appState = {
-                eventTitle: parsed.eventTitle || 'Relatório Fotográfico do Evento',
-                updatedAt: parsed.updatedAt || 0,
-                records: parsed.records || {}
-              };
-            } catch (e) {}
-          }
-          resolve();
+    /**
+     * GET Universal: Tenta JSONP (<script>) com timeout de 10s e fallback para XHR GET
+     */
+    function universalGetAppsScript(baseUrl, paramsObj, onSuccess, onError) {
+      var cbName = "cb_drive_v6_" + new Date().getTime() + "_" + Math.floor(Math.random() * 100000);
+      var script = document.createElement("script");
+      var settled = false;
+
+      function cleanup() {
+        if (script && script.parentNode) {
+          script.parentNode.removeChild(script);
         }
-      });
-    }
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      }
 
-    function persistLocalOnly() {
-      try {
-        localStorage.setItem('prestacao_contas_fallback', JSON.stringify(appState));
-      } catch (e) {}
-
-      if (db) {
+      function fallbackXHRGet() {
         try {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          const store = tx.objectStore(STORE_NAME);
-          store.put(appState, 'main_state');
+          var xhr = new XMLHttpRequest();
+          var q = [];
+          for (var k in paramsObj) {
+            if (paramsObj.hasOwnProperty(k)) {
+              q.push(encodeURIComponent(k) + "=" + encodeURIComponent(paramsObj[k]));
+            }
+          }
+          q.push("_t=" + new Date().getTime());
+          var sep = baseUrl.indexOf("?") !== -1 ? "&" : "?";
+          xhr.open("GET", baseUrl + sep + q.join("&"), true);
+          xhr.timeout = 10000;
+          xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4) {
+              if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                  var parsed = JSON.parse(xhr.responseText);
+                  if (onSuccess) onSuccess(parsed);
+                } catch (parseErr) {
+                  // Se o Apps Script retornou texto simples "OK", considera ativo
+                  if (xhr.responseText && xhr.responseText.indexOf("OK") !== -1) {
+                    if (onSuccess) onSuccess({ status: "ok" });
+                  } else if (onError) {
+                    onError("Resposta inválida do servidor.");
+                  }
+                }
+              } else if (onError) {
+                onError("Falha de rede/CORS ao contatar Google Apps Script.");
+              }
+            }
+          };
+          xhr.onerror = function() {
+            if (onError) onError("Erro de conexão com o Google Drive.");
+          };
+          xhr.send();
         } catch (err) {
-          console.error('Erro ao salvar no IndexedDB:', err);
+          if (onError) onError("Navegador bloqueou requisição externa.");
         }
       }
+
+      var timer = setTimeout(function() {
+        if (!settled) {
+          settled = true;
+          cleanup();
+          fallbackXHRGet();
+        }
+      }, 10000);
+
+      window[cbName] = function(data) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          if (onSuccess) onSuccess(data);
+        }
+      };
+
+      var queryParts = [];
+      for (var key in paramsObj) {
+        if (paramsObj.hasOwnProperty(key)) {
+          queryParts.push(encodeURIComponent(key) + "=" + encodeURIComponent(paramsObj[key]));
+        }
+      }
+      queryParts.push("callback=" + encodeURIComponent(cbName));
+      queryParts.push("_t=" + new Date().getTime());
+
+      var separator = baseUrl.indexOf("?") !== -1 ? "&" : "?";
+      script.src = baseUrl + separator + queryParts.join("&");
+      script.async = true;
+      script.onerror = function() {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          fallbackXHRGet();
+        }
+      };
+
+      document.body.appendChild(script);
+    }
+
+    /**
+     * POST Universal: Tenta XHR POST (text/plain) e faz fallback via <form target="hidden_drive_iframe">
+     */
+    function universalPostAppsScript(baseUrl, payloadObj, onDone) {
+      var jsonPayload = JSON.stringify(payloadObj);
+
+      function submitViaHiddenForm() {
+        try {
+          var form = document.createElement("form");
+          form.method = "POST";
+          form.action = baseUrl;
+          form.target = "hidden_drive_iframe";
+          form.style.display = "none";
+
+          var input = document.createElement("input");
+          input.type = "hidden";
+          input.name = "payload";
+          input.value = jsonPayload;
+
+          form.appendChild(input);
+          document.body.appendChild(form);
+          form.submit();
+
+          setTimeout(function() {
+            if (form.parentNode) form.parentNode.removeChild(form);
+            if (onDone) onDone(true);
+          }, 1500);
+        } catch (formErr) {
+          if (onDone) onDone(false);
+        }
+      }
+
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", baseUrl, true);
+        xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+        xhr.timeout = 20000;
+
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status >= 200 && xhr.status < 400) {
+              var parsed = null;
+              try { parsed = JSON.parse(xhr.responseText); } catch (e) {}
+              if (onDone) onDone(true, parsed);
+            } else {
+              // Status 0 ocorre no redirecionamento 302 do Google Apps Script quando o servidor já recebeu o POST
+              submitViaHiddenForm();
+            }
+          }
+        };
+
+        xhr.onerror = function() {
+          submitViaHiddenForm();
+        };
+
+        xhr.ontimeout = function() {
+          submitViaHiddenForm();
+        };
+
+        xhr.send(jsonPayload);
+      } catch (err) {
+        submitViaHiddenForm();
+      }
+    }
+
+    /* ==========================================================================
+       TESTE DE CONEXÃO E SINCRONIZAÇÃO DE ESTADO COMPARTILHADO
+       ========================================================================== */
+    function toggleDriveModal() {
+      var modal = document.getElementById("drive-modal");
+      if (modal.classList.contains("hidden")) {
+        var url = getDriveScriptUrl();
+        document.getElementById("drive-script-url-input").value = url;
+        document.getElementById("debug-url-status").textContent = "URL ativa: " + (url || "Nenhuma");
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function restoreDefaultUrl() {
+      document.getElementById("drive-script-url-input").value = DEFAULT_SCRIPT_URL;
+      safeStorageSet(STORAGE_KEY_URL, DEFAULT_SCRIPT_URL);
+      saveDriveConfig();
+    }
+
+    function saveDriveConfig() {
+      var input = document.getElementById("drive-script-url-input");
+      var url = input.value ? input.value.trim() : "";
+      safeStorageSet(STORAGE_KEY_URL, url);
+      cloudConnected = false;
+      updateDriveHeaderBadge();
+      document.getElementById("debug-url-status").textContent = "URL ativa: " + (url || "Nenhuma");
+
+      if (!url) {
+        document.getElementById("debug-last-result").textContent = "URL removida. Operando em modo local.";
+        return;
+      }
+
+      testDriveConnection(true);
+    }
+
+    function testDriveConnection(showFeedback) {
+      var url = getDriveScriptUrl();
+      var debugRes = document.getElementById("debug-last-result");
+      var debugUrl = document.getElementById("debug-url-status");
+      if (debugUrl) debugUrl.textContent = "URL ativa: " + url;
+      if (debugRes) debugRes.textContent = "Testando conexão universal (JSONP/XHR)...";
+
+      universalGetAppsScript(
+        url,
+        { action: "ping" },
+        function(res) {
+          if (res && res.status === "ok") {
+            cloudConnected = true;
+            updateDriveHeaderBadge();
+            if (debugRes) {
+              debugRes.style.color = "#047857";
+              debugRes.textContent = "✓ Conectado! Pasta '" + (res.folder || "Prestacao_de_Contas_Fotos") + "' pronta no Drive.";
+            }
+            if (showFeedback) showToast("Google Drive conectado!");
+            pullCloudState(false);
+          } else {
+            cloudConnected = false;
+            updateDriveHeaderBadge();
+            if (debugRes) {
+              debugRes.style.color = "#dc2626";
+              debugRes.textContent = "✕ Resposta inesperada. Confira se publicou a Nova Versão v6.0 no Apps Script.";
+            }
+          }
+        },
+        function(errMsg) {
+          cloudConnected = false;
+          updateDriveHeaderBadge();
+          if (debugRes) {
+            debugRes.style.color = "#dc2626";
+            debugRes.textContent = "✕ " + errMsg;
+          }
+          if (showFeedback) showToast("Não foi possível validar o Drive agora.");
+        }
+      );
     }
 
     function buildCloudStateSnapshot() {
-      const cleanRecords = {};
-      for (const [itemId, rec] of Object.entries(appState.records || {})) {
-        cleanRecords[itemId] = {
-          checked: Boolean(rec.checked),
-          note: rec.note || '',
-          realQty: rec.realQty || '',
-          photos: (rec.photos || []).map(p => ({
+      var cleanRecords = {};
+      for (var i = 0; i < CONTRACT_ITEMS.length; i++) {
+        var item = CONTRACT_ITEMS[i];
+        var r = getRecord(item.id);
+        var cleanPhotos = [];
+        for (var j = 0; j < r.photos.length; j++) {
+          var p = r.photos[j];
+          cleanPhotos.push({
             id: p.id,
             timestamp: p.timestamp,
-            driveStatus: (p.fileId || p.driveStatus === 'synced') ? 'synced' : (p.driveStatus || 'local'),
-            fileId: p.fileId || '',
-            thumbUrl: p.thumbUrl || (p.fileId ? `https://drive.google.com/thumbnail?id=${p.fileId}&sz=w1000` : '')
-          }))
+            driveStatus: p.driveStatus || "local",
+            driveUrl: p.driveUrl || "",
+            thumbUrl: (!p.driveUrl && p.thumbUrl) ? p.thumbUrl : ""
+          });
+        }
+        cleanRecords[item.id] = {
+          checked: Boolean(r.checked),
+          note: r.note || "",
+          realQty: r.realQty || "",
+          photos: cleanPhotos
         };
       }
       return {
-        eventTitle: appState.eventTitle || 'Relatório Fotográfico do Evento',
-        updatedAt: appState.updatedAt || Date.now(),
+        updatedAt: appState.updatedAt || new Date().getTime(),
+        eventTitle: appState.eventTitle || "Relatório Fotográfico do Evento",
         records: cleanRecords
       };
     }
 
-    async function postToAppsScript(url, payloadObj) {
-      const response = await fetch(url, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify(payloadObj)
-      });
+    function mergeRemoteState(remote) {
+      if (!remote || typeof remote !== "object" || !remote.records) return;
+      var remoteTime = Number(remote.updatedAt) || 0;
+      var localTime = Number(appState.updatedAt) || 0;
 
-      const text = await response.text();
-      try {
-        return JSON.parse(text);
-      } catch (e) {
-        return { status: 'error', message: 'Resposta não-JSON do Apps Script: ' + text.slice(0, 140) };
-      }
-    }
+      for (var itemId in remote.records) {
+        if (remote.records.hasOwnProperty(itemId)) {
+          var remRec = remote.records[itemId] || {};
+          var locRec = getRecord(itemId);
 
-    async function flushDriveStateNow(useBeacon = false) {
-      const scriptUrl = getDriveScriptUrl();
-      if (!scriptUrl) return false;
+          var mergedPhotos = [];
+          var seen = {};
 
-      if (driveSaveTimer) {
-        clearTimeout(driveSaveTimer);
-        driveSaveTimer = null;
-      }
+          for (var i = 0; i < locRec.photos.length; i++) {
+            var lp = locRec.photos[i];
+            seen[lp.id] = lp;
+            mergedPhotos.push(lp);
+          }
 
-      const payload = JSON.stringify({
-        action: 'save_state',
-        state: buildCloudStateSnapshot()
-      });
-
-      if (useBeacon && navigator.sendBeacon) {
-        try {
-          const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
-          navigator.sendBeacon(scriptUrl, blob);
-          hasDirtyCloudChanges = false;
-          return true;
-        } catch (e) {}
-      }
-
-      isSyncingCloud = true;
-      setCloudBadge('• Salvando...', 'text-amber-300');
-
-      try {
-        const res = await fetch(scriptUrl, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: payload
-        });
-        const txt = await res.text();
-        let data = {};
-        try { data = JSON.parse(txt); } catch (e) {}
-
-        if (data && data.status === 'success') {
-          hasDirtyCloudChanges = false;
-          isSyncingCloud = false;
-          setCloudBadge('• Salvo no Drive', 'text-emerald-300');
-          return true;
-        } else {
-          throw new Error(data.message || 'Falha ao gravar estado');
-        }
-      } catch (err) {
-        isSyncingCloud = false;
-        setCloudBadge('• Falha ao salvar', 'text-red-300');
-        console.error('Erro ao salvar estado no Drive:', err);
-        return false;
-      }
-    }
-
-    function scheduleDriveStateSave(delayMs = 200) {
-      const scriptUrl = getDriveScriptUrl();
-      if (!scriptUrl) return;
-      hasDirtyCloudChanges = true;
-      setCloudBadge('• Sincronizando...', 'text-amber-300');
-      if (driveSaveTimer) clearTimeout(driveSaveTimer);
-      driveSaveTimer = setTimeout(() => {
-        flushDriveStateNow(false);
-      }, delayMs);
-    }
-
-    async function saveStateToStorage(syncCloud = true) {
-      appState.updatedAt = Date.now();
-      persistLocalOnly();
-      if (syncCloud) {
-        scheduleDriveStateSave(200);
-      }
-    }
-
-    async function loadStateFromDrive(forceApply = false) {
-      const scriptUrl = getDriveScriptUrl();
-      if (!scriptUrl) return false;
-      if (!forceApply && (hasDirtyCloudChanges || isSyncingCloud)) return false;
-
-      setCloudBadge('• Atualizando...', 'text-amber-300');
-      try {
-        const url = scriptUrl + (scriptUrl.includes('?') ? '&' : '?') + 'action=load_state&t=' + Date.now();
-        const res = await fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' });
-        const json = await res.json();
-
-        if (json && json.status === 'ok' && json.state && typeof json.state === 'object') {
-          const remoteUpdatedAt = Number(json.state.updatedAt || 0);
-          const localUpdatedAt = Number(appState.updatedAt || 0);
-
-          if (forceApply || remoteUpdatedAt >= localUpdatedAt || localUpdatedAt === 0) {
-            const localRecords = appState.records || {};
-            const remoteRecords = json.state.records || {};
-
-            for (const itemId of Object.keys(remoteRecords)) {
-              const remoteRec = remoteRecords[itemId];
-              const localRec = localRecords[itemId];
-              if (Array.isArray(remoteRec.photos)) {
-                remoteRec.photos = remoteRec.photos.map(rPhoto => {
-                  const matchLocal = (localRec && Array.isArray(localRec.photos))
-                    ? localRec.photos.find(lPhoto => lPhoto.id === rPhoto.id)
-                    : null;
-                  const thumb = rPhoto.thumbUrl || (rPhoto.fileId ? `https://drive.google.com/thumbnail?id=${rPhoto.fileId}&sz=w1000` : '');
-                  return {
-                    ...rPhoto,
-                    driveStatus: (rPhoto.fileId || rPhoto.driveStatus === 'synced') ? 'synced' : (rPhoto.driveStatus || 'local'),
-                    thumbUrl: thumb || (matchLocal ? matchLocal.thumbUrl : ''),
-                    dataUrl: (matchLocal && matchLocal.dataUrl) ? matchLocal.dataUrl : (rPhoto.dataUrl || '')
-                  };
-                });
+          var remPhotos = remRec.photos || [];
+          for (var j = 0; j < remPhotos.length; j++) {
+            var rp = remPhotos[j];
+            if (!seen[rp.id]) {
+              var newPhoto = {
+                id: rp.id,
+                timestamp: rp.timestamp || "",
+                driveStatus: rp.driveUrl ? "synced" : (rp.driveStatus || "synced"),
+                driveUrl: rp.driveUrl || "",
+                dataUrl: rp.driveUrl || rp.thumbUrl || rp.dataUrl || "",
+                thumbUrl: rp.thumbUrl || ""
+              };
+              seen[rp.id] = newPhoto;
+              mergedPhotos.push(newPhoto);
+            } else if (rp.driveUrl) {
+              seen[rp.id].driveUrl = rp.driveUrl;
+              seen[rp.id].driveStatus = "synced";
+              if (!seen[rp.id].dataUrl) {
+                seen[rp.id].dataUrl = rp.driveUrl;
               }
             }
-
-            appState = {
-              eventTitle: json.state.eventTitle || appState.eventTitle || 'Relatório Fotográfico do Evento',
-              updatedAt: remoteUpdatedAt || Date.now(),
-              records: remoteRecords
-            };
-
-            persistLocalOnly();
-            renderAll();
-            setCloudBadge('• Atualizado', 'text-emerald-300');
-            return true;
           }
+
+          if (remoteTime > localTime) {
+            locRec.checked = Boolean(remRec.checked || mergedPhotos.length > 0);
+            if (remRec.note) locRec.note = remRec.note;
+            if (remRec.realQty) locRec.realQty = remRec.realQty;
+          } else {
+            locRec.checked = Boolean(locRec.checked || remRec.checked || mergedPhotos.length > 0);
+            if (!locRec.note && remRec.note) locRec.note = remRec.note;
+            if (!locRec.realQty && remRec.realQty) locRec.realQty = remRec.realQty;
+          }
+
+          locRec.photos = mergedPhotos;
         }
-        setCloudBadge('• Conectado', 'text-emerald-300');
-      } catch (err) {
-        console.error('Erro ao carregar do Drive:', err);
-        setCloudBadge('• Erro Drive', 'text-red-300');
       }
-      return false;
-    }
 
-    async function manualFullSync() {
-      const btn = document.getElementById('manual-sync-btn');
-      const icon = document.getElementById('sync-icon-svg');
-      if (btn) btn.disabled = true;
-      if (icon) icon.classList.add('animate-spin');
-
-      try {
-        if (!getDriveScriptUrl()) {
-          toggleDriveModal();
-          return;
-        }
-        if (hasDirtyCloudChanges) {
-          await flushDriveStateNow(false);
-        }
-        await syncAllPendingPhotos();
-        const ok = await loadStateFromDrive(true);
-        if (ok) {
-          showToast('Tudo sincronizado com o Google Drive!');
-        } else {
-          showToast('Sincronização executada.');
-        }
-      } finally {
-        if (btn) btn.disabled = false;
-        if (icon) icon.classList.remove('animate-spin');
+      if (remoteTime > localTime) {
+        if (remote.eventTitle) appState.eventTitle = remote.eventTitle;
+        appState.updatedAt = remoteTime;
       }
     }
 
-    function getDriveScriptUrl() {
-      const saved = localStorage.getItem('prestacao_contas_drive_url');
-      return (saved && saved.trim()) ? saved.trim() : DEFAULT_APPS_SCRIPT_URL.trim();
-    }
+    function pullCloudState(showFeedback) {
+      var url = getDriveScriptUrl();
+      if (!url) return;
 
-    function updateDriveHeaderBadge() {
-      const url = getDriveScriptUrl();
-      const dot = document.getElementById('drive-indicator-dot');
-      const text = document.getElementById('drive-indicator-text');
-      const btn = document.getElementById('drive-status-btn');
-
-      if (url) {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        if (text) text.textContent = 'Drive';
-        btn.classList.add('border-emerald-500/40');
-      } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-gray-400';
-        if (text) text.textContent = 'Drive';
-        btn.classList.remove('border-emerald-500/40');
-      }
-    }
-
-    function toggleDriveModal() {
-      const modal = document.getElementById('drive-modal');
-      if (modal.classList.contains('hidden')) {
-        const currentUrl = getDriveScriptUrl();
-        document.getElementById('drive-script-url-input').value = currentUrl;
-        document.getElementById('debug-url-status').textContent = 'URL ativa: ' + (currentUrl || 'Nenhuma');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } else {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function saveDriveConfig() {
-      const inputVal = document.getElementById('drive-script-url-input').value.trim();
-      localStorage.setItem('prestacao_contas_drive_url', inputVal);
-      updateDriveHeaderBadge();
-      toggleDriveModal();
-      if (inputVal) {
-        manualFullSync();
-      } else {
-        showToast('URL removida. Modo local ativado.');
-      }
-    }
-
-    async function testDriveConnection() {
-      const url = document.getElementById('drive-script-url-input').value.trim();
-      const debugResult = document.getElementById('debug-last-result');
-      const debugUrl = document.getElementById('debug-url-status');
-
-      if (!url) {
-        showToast('Cole a URL do Apps Script primeiro.');
-        return;
-      }
-
-      localStorage.setItem('prestacao_contas_drive_url', url);
-      updateDriveHeaderBadge();
-      debugUrl.textContent = 'URL ativa: ' + url;
-
-      const btn = document.getElementById('test-drive-btn');
-      btn.textContent = 'Testando...';
-      btn.disabled = true;
-      debugResult.textContent = 'Testando PING, POST e GET...';
-
-      try {
-        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&t=' + Date.now();
-        const pingRes = await fetch(pingUrl, { method: 'GET', cache: 'no-store', redirect: 'follow' });
-        const pingData = await pingRes.json();
-        if (!pingData || pingData.status !== 'ok') {
-          throw new Error('Ping falhou: ' + JSON.stringify(pingData));
-        }
-
-        const savedOk = await flushDriveStateNow(false);
-        if (!savedOk) {
-          throw new Error('Falha ao salvar estado via POST');
-        }
-
-        const hora = new Date().toLocaleTimeString('pt-BR');
-        debugResult.textContent = `✓ Pasta "${pingData.folder}" e estado gravados às ${hora}!`;
-        debugResult.className = 'text-emerald-700 font-bold';
-        showToast('Google Drive conectado e funcionando!');
-      } catch (err) {
-        debugResult.textContent = `✕ Erro: ${err.message}`;
-        debugResult.className = 'text-red-600 font-bold';
-        showToast('Erro: ' + err.message);
-      } finally {
-        btn.textContent = 'Testar Conexão';
-        btn.disabled = false;
-      }
-    }
-
-    function sanitizeFileName(str) {
-      return str
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9_-]/g, '_')
-        .replace(/_+/g, '_')
-        .substring(0, 40);
-    }
-
-    async function uploadPhotoToDrive(item, photoObj, photoIndex) {
-      const scriptUrl = getDriveScriptUrl();
-      if (!scriptUrl) {
-        photoObj.driveStatus = 'local';
-        return false;
-      }
-
-      if (!photoObj.dataUrl) {
-        return Boolean(photoObj.fileId);
-      }
-
-      photoObj.driveStatus = 'uploading';
-      renderItems();
-
-      try {
-        const base64Data = photoObj.dataUrl.split(',')[1];
-        const cleanItemName = sanitizeFileName(item.name);
-        const fileName = `Item_${item.code}_${cleanItemName}_Foto${photoIndex + 1}_${Date.now()}.jpg`;
-
-        const payload = {
-          fileName,
-          mimeType: 'image/jpeg',
-          base64Data,
-          photoId: photoObj.id,
-          itemId: item.id,
-          itemCode: item.code,
-          itemName: item.name,
-          category: item.category,
-          timestamp: photoObj.timestamp
-        };
-
-        const resp = await postToAppsScript(scriptUrl, payload);
-
-        if (resp && resp.status === 'success' && resp.fileId) {
-          photoObj.fileId = resp.fileId;
-          photoObj.thumbUrl = resp.thumbUrl || `https://drive.google.com/thumbnail?id=${resp.fileId}&sz=w1000`;
-          photoObj.driveStatus = 'synced';
-          appState.updatedAt = Date.now();
-          persistLocalOnly();
-          updateStats();
-          renderItems();
-          return true;
-        } else {
-          throw new Error((resp && resp.message) || 'Upload não confirmado pelo Drive');
-        }
-      } catch (err) {
-        console.error('Erro ao enviar foto para o Drive:', err);
-        photoObj.driveStatus = 'error';
-        appState.updatedAt = Date.now();
-        persistLocalOnly();
-        updateStats();
-        renderItems();
-        showToast('Erro no Drive: ' + err.message);
-        return false;
-      }
-    }
-
-    async function syncAllPendingPhotos() {
-      const scriptUrl = getDriveScriptUrl();
-      if (!scriptUrl) return;
-
-      const btn = document.getElementById('sync-now-btn');
+      var btn = document.getElementById("pull-cloud-btn");
       if (btn) {
-        btn.textContent = 'Enviando...';
+        btn.textContent = "Atualizando...";
         btn.disabled = true;
       }
 
-      let successCount = 0;
-      for (const item of CONTRACT_ITEMS) {
-        const rec = getRecord(item.id);
-        for (let i = 0; i < rec.photos.length; i++) {
-          const photo = rec.photos[i];
-          if ((photo.driveStatus !== 'synced' || !photo.fileId) && photo.dataUrl) {
-            const ok = await uploadPhotoToDrive(item, photo, i);
-            if (ok) successCount++;
+      universalGetAppsScript(
+        url,
+        { action: "load" },
+        function(res) {
+          if (btn) {
+            btn.textContent = "Atualizar Nuvem";
+            btn.disabled = false;
           }
-        }
-      }
-
-      if (btn) {
-        btn.textContent = 'Enviar Fotos';
-        btn.disabled = false;
-      }
-
-      if (successCount > 0) {
-        showToast(`${successCount} foto(s) enviada(s) ao Drive!`);
-      }
-    }
-
-    function compressImage(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const img = new Image();
-          img.onload = () => {
-            const MAX_WIDTH = 900;
-            const MAX_HEIGHT = 900;
-            let width = img.width;
-            let height = img.height;
-
-            if (width > height) {
-              if (width > MAX_WIDTH) {
-                height = Math.round((height * MAX_WIDTH) / width);
-                width = MAX_WIDTH;
-              }
+          if (res && res.status === "ok") {
+            cloudConnected = true;
+            if (res.state) {
+              mergeRemoteState(res.state);
+              saveLocalState(false);
+              renderAll();
+              if (showFeedback) showToast("Painel atualizado com dados da equipe!");
             } else {
-              if (height > MAX_HEIGHT) {
-                width = Math.round((width * MAX_HEIGHT) / height);
-                height = MAX_HEIGHT;
-              }
+              updateDriveHeaderBadge();
+              if (showFeedback) showToast("Drive conectado! Nenhum dado anterior na nuvem.");
             }
-
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-
-            resolve(canvas.toDataURL('image/jpeg', 0.65));
-          };
-          img.onerror = reject;
-          img.src = event.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+          }
+        },
+        function() {
+          if (btn) {
+            btn.textContent = "Atualizar Nuvem";
+            btn.disabled = false;
+          }
+          if (showFeedback) showToast("Sem conexão no momento. Operando offline.");
+        }
+      );
     }
 
-    async function handlePhotoUpload(itemId, event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-
-      showToast('Processando foto...');
-      const record = getRecord(itemId);
-      const item = CONTRACT_ITEMS.find(i => i.id === itemId);
-      const hasDrive = Boolean(getDriveScriptUrl());
-
-      try {
-        const newlyAdded = [];
-
-        for (const file of files) {
-          const compressedDataUrl = await compressImage(file);
-          const now = new Date();
-          const timestamp = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-          
-          const photoObj = {
-            id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-            dataUrl: compressedDataUrl,
-            thumbUrl: '',
-            fileId: '',
-            timestamp,
-            driveStatus: hasDrive ? 'uploading' : 'local'
-          };
-
-          record.photos.push(photoObj);
-          newlyAdded.push({ photoObj, index: record.photos.length - 1 });
-        }
-
-        if (!record.checked) {
-          record.checked = true;
-        }
-
-        await saveStateToStorage(false);
-        renderAll();
-
-        if (hasDrive && item) {
-          showToast('Enviando foto para o Google Drive...');
-          let allOk = true;
-          for (const entry of newlyAdded) {
-            const ok = await uploadPhotoToDrive(item, entry.photoObj, entry.index);
-            if (!ok) allOk = false;
-          }
-          if (allOk) {
-            showToast('Foto salva no Google Drive!');
-          }
-        } else {
-          showToast('Foto salva no dispositivo!');
-        }
-      } catch (err) {
-        console.error('Erro ao processar imagem:', err);
-        showToast('Erro ao processar a foto.');
-      } finally {
-        event.target.value = '';
+    function pushStateToCloud(onComplete) {
+      var url = getDriveScriptUrl();
+      if (!url) {
+        if (onComplete) onComplete();
+        return;
       }
+      appState.updatedAt = new Date().getTime();
+      saveLocalState(false);
+
+      universalPostAppsScript(
+        url,
+        {
+          action: "save_state",
+          state: buildCloudStateSnapshot()
+        },
+        function(ok) {
+          if (ok) {
+            cloudConnected = true;
+            updateDriveHeaderBadge();
+          }
+          if (onComplete) onComplete();
+        }
+      );
     }
 
-    function getPhotoDisplaySrc(photo) {
-      return photo.dataUrl || photo.thumbUrl || (photo.fileId ? `https://drive.google.com/thumbnail?id=${photo.fileId}&sz=w1000` : '');
+    function sanitizeFileName(str) {
+      var clean = str;
+      try {
+        clean = str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      } catch (e) {}
+      return clean.replace(/[^a-zA-Z0-9_-]/g, "_").replace(/_+/g, "_").substring(0, 38);
     }
 
-    function openPhotoModal(itemId, photoId) {
-      const record = getRecord(itemId);
-      const photo = record.photos.find(p => p.id === photoId);
-      const item = CONTRACT_ITEMS.find(i => i.id === itemId);
-      if (!photo || !item) return;
-
-      const src = getPhotoDisplaySrc(photo);
-      if (!src) {
-        showToast('Imagem indisponível no momento.');
+    function uploadPhotoToDrive(item, photoObj, photoIndex, onFinished) {
+      var url = getDriveScriptUrl();
+      if (!url) {
+        photoObj.driveStatus = "local";
+        if (onFinished) onFinished(false);
         return;
       }
 
-      document.getElementById('modal-photo-title').textContent = `${item.name} (${photo.timestamp || ''})`;
-      document.getElementById('modal-photo-img').src = src;
-      
-      const delBtn = document.getElementById('modal-delete-photo-btn');
-      delBtn.onclick = () => deletePhoto(itemId, photoId);
+      photoObj.driveStatus = "uploading";
+      renderItems();
 
-      const modal = document.getElementById('photo-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      var base64Part = "";
+      if (photoObj.dataUrl && photoObj.dataUrl.indexOf(",") !== -1) {
+        base64Part = photoObj.dataUrl.split(",")[1];
+      }
+
+      if (!base64Part) {
+        photoObj.driveStatus = "synced";
+        if (onFinished) onFinished(true);
+        return;
+      }
+
+      var fileName = "Item_" + item.code + "_" + sanitizeFileName(item.name) + "_Foto" + (photoIndex + 1) + "_" + new Date().getTime() + ".jpg";
+      appState.updatedAt = new Date().getTime();
+
+      var payload = {
+        fileName: fileName,
+        mimeType: "image/jpeg",
+        base64Data: base64Part,
+        itemId: item.id,
+        itemCode: item.code,
+        itemName: item.name,
+        category: item.category,
+        timestamp: photoObj.timestamp,
+        state: buildCloudStateSnapshot()
+      };
+
+      universalPostAppsScript(url, payload, function(ok, resp) {
+        if (ok) {
+          photoObj.driveStatus = "synced";
+          if (resp && resp.fileUrl) {
+            photoObj.driveUrl = resp.fileUrl;
+          }
+          cloudConnected = true;
+          saveLocalState(false);
+          updateStats();
+          updateDriveHeaderBadge();
+          renderItems();
+          if (onFinished) onFinished(true);
+        } else {
+          photoObj.driveStatus = "error";
+          saveLocalState(false);
+          updateStats();
+          renderItems();
+          if (onFinished) onFinished(false);
+        }
+      });
+    }
+
+    function syncAllToCloud(showFeedback) {
+      var url = getDriveScriptUrl();
+      if (!url) {
+        toggleDriveModal();
+        return;
+      }
+
+      var btn = document.getElementById("sync-now-btn");
+      if (btn) {
+        btn.textContent = "Sincronizando...";
+        btn.disabled = true;
+      }
+
+      var queue = [];
+      for (var i = 0; i < CONTRACT_ITEMS.length; i++) {
+        var item = CONTRACT_ITEMS[i];
+        var rec = getRecord(item.id);
+        for (var j = 0; j < rec.photos.length; j++) {
+          var p = rec.photos[j];
+          if (p.driveStatus !== "synced" && p.dataUrl && p.dataUrl.indexOf("data:image") === 0) {
+            queue.push({ item: item, photo: p, index: j });
+          }
+        }
+      }
+
+      var uploadedCount = 0;
+      function processNext(idx) {
+        if (idx >= queue.length) {
+          pushStateToCloud(function() {
+            if (btn) {
+              btn.textContent = "Sincronizar Agora";
+              btn.disabled = false;
+            }
+            if (showFeedback) {
+              showToast(uploadedCount > 0
+                ? "Sincronizado! " + uploadedCount + " foto(s) enviadas ao Drive."
+                : "Painel sincronizado com o Google Drive!");
+            }
+          });
+          return;
+        }
+
+        var task = queue[idx];
+        uploadPhotoToDrive(task.item, task.photo, task.index, function(ok) {
+          if (ok) uploadedCount++;
+          processNext(idx + 1);
+        });
+      }
+
+      processNext(0);
+    }
+
+    /* ==========================================================================
+       COMPRESSÃO DE IMAGEM VIA CANVAS (MÁX 1024PX, JPEG 0.72 + MINIATURA LEVE)
+       ========================================================================== */
+    function compressImageFile(file, callback) {
+      var reader = new FileReader();
+      reader.onload = function(evt) {
+        var img = new Image();
+        img.onload = function() {
+          var MAX_DIM = 1024;
+          var w = img.width;
+          var h = img.height;
+
+          if (w > h) {
+            if (w > MAX_DIM) {
+              h = Math.round((h * MAX_DIM) / w);
+              w = MAX_DIM;
+            }
+          } else {
+            if (h > MAX_DIM) {
+              w = Math.round((w * MAX_DIM) / h);
+              h = MAX_DIM;
+            }
+          }
+
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          var fullJpeg = canvas.toDataURL("image/jpeg", 0.72);
+
+          // Miniatura leve (320px) para fallback seguro no localStorage
+          var thumbCanvas = document.createElement("canvas");
+          var tw = 320;
+          var th = Math.round((h * tw) / w);
+          thumbCanvas.width = tw;
+          thumbCanvas.height = th;
+          var tctx = thumbCanvas.getContext("2d");
+          tctx.drawImage(img, 0, 0, tw, th);
+          var thumbJpeg = thumbCanvas.toDataURL("image/jpeg", 0.55);
+
+          callback(null, fullJpeg, thumbJpeg);
+        };
+        img.onerror = function() {
+          callback(new Error("Imagem inválida"));
+        };
+        img.src = evt.target.result;
+      };
+      reader.onerror = function() {
+        callback(new Error("Erro ao ler arquivo"));
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePhotoUpload(itemId, event) {
+      var input = event.target;
+      var files = input.files;
+      if (!files || !files.length) return;
+
+      showToast("Processando foto...");
+      var record = getRecord(itemId);
+      var item = null;
+      for (var i = 0; i < CONTRACT_ITEMS.length; i++) {
+        if (CONTRACT_ITEMS[i].id === itemId) {
+          item = CONTRACT_ITEMS[i];
+          break;
+        }
+      }
+
+      var fileList = [];
+      for (var f = 0; f < files.length; f++) {
+        fileList.push(files[f]);
+      }
+
+      var hasDrive = Boolean(getDriveScriptUrl());
+
+      function handleNextFile(idx) {
+        if (idx >= fileList.length) {
+          input.value = "";
+          if (hasDrive) {
+            pushStateToCloud(function() {
+              showToast("Foto enviada e painel atualizado na nuvem!");
+            });
+          } else {
+            showToast("Foto salva no aparelho!");
+          }
+          return;
+        }
+
+        compressImageFile(fileList[idx], function(err, fullJpeg, thumbJpeg) {
+          if (err) {
+            showToast("Erro ao processar uma das fotos.");
+            handleNextFile(idx + 1);
+            return;
+          }
+
+          var now = new Date();
+          var dd = ("0" + now.getDate()).slice(-2);
+          var mm = ("0" + (now.getMonth() + 1)).slice(-2);
+          var yyyy = now.getFullYear();
+          var hh = ("0" + now.getHours()).slice(-2);
+          var min = ("0" + now.getMinutes()).slice(-2);
+          var timestamp = dd + "/" + mm + "/" + yyyy + " " + hh + ":" + min;
+
+          var photoObj = {
+            id: "photo_" + now.getTime() + "_" + Math.floor(Math.random() * 10000),
+            dataUrl: fullJpeg,
+            thumbUrl: thumbJpeg,
+            timestamp: timestamp,
+            driveStatus: hasDrive ? "uploading" : "local",
+            driveUrl: ""
+          };
+
+          record.photos.push(photoObj);
+          if (!record.checked) {
+            record.checked = true;
+          }
+
+          saveLocalState(true);
+          renderAll();
+
+          if (hasDrive && item) {
+            uploadPhotoToDrive(item, photoObj, record.photos.length - 1, function() {
+              handleNextFile(idx + 1);
+            });
+          } else {
+            handleNextFile(idx + 1);
+          }
+        });
+      }
+
+      handleNextFile(0);
+    }
+
+    /* ==========================================================================
+       INTERAÇÕES DE CHECKBOX, CAMPOS, MODAL DE FOTO E FILTROS
+       ========================================================================== */
+    function toggleItemCheck(itemId) {
+      var rec = getRecord(itemId);
+      rec.checked = !rec.checked;
+      saveLocalState(true);
+      renderAll();
+      if (getDriveScriptUrl()) {
+        pushStateToCloud();
+      }
+    }
+
+    function updateItemField(itemId, field, value) {
+      var rec = getRecord(itemId);
+      rec[field] = value;
+      saveLocalState(true);
+      if (getDriveScriptUrl()) {
+        pushStateToCloud();
+      }
+    }
+
+    function openPhotoModal(itemId, photoId) {
+      var rec = getRecord(itemId);
+      var photo = null;
+      for (var i = 0; i < rec.photos.length; i++) {
+        if (rec.photos[i].id === photoId) {
+          photo = rec.photos[i];
+          break;
+        }
+      }
+      var item = null;
+      for (var j = 0; j < CONTRACT_ITEMS.length; j++) {
+        if (CONTRACT_ITEMS[j].id === itemId) {
+          item = CONTRACT_ITEMS[j];
+          break;
+        }
+      }
+      if (!photo || !item) return;
+
+      document.getElementById("modal-photo-title").textContent = item.name + " (" + photo.timestamp + ")";
+      document.getElementById("modal-photo-img").src = photo.dataUrl || photo.driveUrl || photo.thumbUrl || "";
+
+      var delBtn = document.getElementById("modal-delete-photo-btn");
+      delBtn.onclick = function() {
+        deletePhoto(itemId, photoId);
+      };
+
+      document.getElementById("photo-modal").classList.remove("hidden");
     }
 
     function closePhotoModal() {
-      const modal = document.getElementById('photo-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById("photo-modal").classList.add("hidden");
     }
 
-    async function deletePhoto(itemId, photoId) {
-      const record = getRecord(itemId);
-      record.photos = record.photos.filter(p => p.id !== photoId);
-      await saveStateToStorage(true);
+    function deletePhoto(itemId, photoId) {
+      var rec = getRecord(itemId);
+      var filtered = [];
+      for (var i = 0; i < rec.photos.length; i++) {
+        if (rec.photos[i].id !== photoId) {
+          filtered.push(rec.photos[i]);
+        }
+      }
+      rec.photos = filtered;
+      saveLocalState(true);
       closePhotoModal();
       renderAll();
-      showToast('Foto removida.');
-    }
-
-    async function toggleItemCheck(itemId) {
-      const record = getRecord(itemId);
-      record.checked = !record.checked;
-      await saveStateToStorage(true);
-      renderAll();
-    }
-
-    async function updateItemField(itemId, field, value) {
-      const record = getRecord(itemId);
-      if (record[field] === value) return;
-      record[field] = value;
-      await saveStateToStorage(true);
+      if (getDriveScriptUrl()) {
+        pushStateToCloud();
+      }
+      showToast("Foto removida.");
     }
 
     function setStatusFilter(status) {
       currentStatusFilter = status;
-      const filters = ['all', 'pending', 'checked'];
-      filters.forEach(f => {
-        const btn = document.getElementById(`filter-${f}`);
-        if (f === status) {
-          btn.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-navy-800 text-white shadow-sm transition';
-        } else {
-          btn.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white text-navy-700 border border-navy-200 transition';
+      var tabs = ["all", "pending", "checked"];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        var btn = document.getElementById("filter-" + t);
+        if (btn) {
+          btn.className = (t === status) ? "status-tab active" : "status-tab";
         }
-      });
+      }
       renderItems();
     }
 
@@ -1178,427 +2458,380 @@
     }
 
     function clearSearch() {
-      const input = document.getElementById('search-input');
-      input.value = '';
-      currentSearchQuery = '';
-      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById("search-input").value = "";
+      currentSearchQuery = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
       renderItems();
     }
 
     function resetFilters() {
       clearSearch();
-      setStatusFilter('all');
-      setCategoryFilter('Todas');
+      setStatusFilter("all");
+      setCategoryFilter("Todas");
     }
 
+    /* ==========================================================================
+       RENDERIZAÇÃO DA INTERFACE
+       ========================================================================== */
     function updateStats() {
-      const totalItems = CONTRACT_ITEMS.length;
-      let checkedItems = 0;
-      let totalMoney = 0;
-      let checkedMoney = 0;
-      let totalPhotos = 0;
-      let syncedPhotos = 0;
-      let pendingSyncPhotos = 0;
+      var totalItems = CONTRACT_ITEMS.length;
+      var checkedItems = 0;
+      var totalMoney = 0;
+      var checkedMoney = 0;
+      var totalPhotos = 0;
+      var syncedPhotos = 0;
 
-      CONTRACT_ITEMS.forEach(item => {
+      for (var i = 0; i < CONTRACT_ITEMS.length; i++) {
+        var item = CONTRACT_ITEMS[i];
         totalMoney += item.totalPrice;
-        const rec = getRecord(item.id);
+        var rec = getRecord(item.id);
         totalPhotos += rec.photos.length;
-        rec.photos.forEach(p => {
-          if (p.driveStatus === 'synced' || p.fileId) syncedPhotos++;
-          else if (p.dataUrl) pendingSyncPhotos++;
-        });
+        for (var j = 0; j < rec.photos.length; j++) {
+          var p = rec.photos[j];
+          if (p.driveStatus === "synced" || p.driveUrl) {
+            syncedPhotos++;
+          }
+        }
         if (rec.checked) {
           checkedItems++;
           checkedMoney += item.totalPrice;
         }
-      });
-
-      const pendingItems = totalItems - checkedItems;
-      const pendingMoney = Math.max(0, totalMoney - checkedMoney);
-      const percent = Math.round((checkedItems / totalItems) * 100);
-
-      document.getElementById('stat-checked-count').textContent = checkedItems;
-      document.getElementById('stat-total-count').textContent = totalItems;
-      document.getElementById('stat-percent').textContent = `${percent}%`;
-      document.getElementById('progress-bar').style.width = `${percent}%`;
-
-      document.getElementById('stat-total-money').textContent = formatBRL(totalMoney);
-      document.getElementById('stat-checked-money').textContent = formatBRL(checkedMoney);
-      document.getElementById('stat-pending-money').textContent = formatBRL(pendingMoney);
-
-      document.getElementById('count-all').textContent = totalItems;
-      document.getElementById('count-pending').textContent = pendingItems;
-      document.getElementById('count-checked').textContent = checkedItems;
-
-      document.getElementById('footer-photos-count').textContent = `${totalPhotos} ${totalPhotos === 1 ? 'foto' : 'fotos'}`;
-      document.getElementById('footer-drive-count').textContent = `${syncedPhotos} no Drive`;
-
-      const syncBanner = document.getElementById('sync-banner');
-      if (getDriveScriptUrl() && pendingSyncPhotos > 0) {
-        document.getElementById('pending-sync-count').textContent = pendingSyncPhotos;
-        syncBanner.classList.remove('hidden');
-      } else {
-        syncBanner.classList.add('hidden');
       }
+
+      var pendingItems = totalItems - checkedItems;
+      var pendingMoney = Math.max(0, totalMoney - checkedMoney);
+      var percent = Math.round((checkedItems / totalItems) * 100);
+
+      document.getElementById("stat-checked-count").textContent = checkedItems;
+      document.getElementById("stat-total-count").textContent = totalItems;
+      document.getElementById("stat-percent").textContent = percent + "%";
+      document.getElementById("progress-bar").style.width = percent + "%";
+
+      document.getElementById("stat-total-money").textContent = formatBRL(totalMoney);
+      document.getElementById("stat-checked-money").textContent = formatBRL(checkedMoney);
+      document.getElementById("stat-pending-money").textContent = formatBRL(pendingMoney);
+
+      document.getElementById("count-all").textContent = totalItems;
+      document.getElementById("count-pending").textContent = pendingItems;
+      document.getElementById("count-checked").textContent = checkedItems;
+
+      document.getElementById("footer-photos-count").textContent = totalPhotos + (totalPhotos === 1 ? " foto" : " fotos");
+      document.getElementById("footer-drive-count").textContent = syncedPhotos + " no Drive";
     }
 
     function renderCategoryTabs() {
-      const container = document.getElementById('category-tabs');
-      const categories = ['Todas', ...new Set(CONTRACT_ITEMS.map(i => i.category))];
+      var container = document.getElementById("category-tabs");
+      var categories = ["Todas"];
+      var seen = {};
+      for (var i = 0; i < CONTRACT_ITEMS.length; i++) {
+        var cat = CONTRACT_ITEMS[i].category;
+        if (!seen[cat]) {
+          seen[cat] = true;
+          categories.push(cat);
+        }
+      }
 
-      container.innerHTML = categories.map(cat => {
-        const isActive = currentCategoryFilter === cat;
-        const activeClasses = isActive
-          ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
-          : 'bg-white text-navy-700 border-navy-200 hover:bg-navy-50';
-        return `
-          <button 
-            onclick="setCategoryFilter('${cat}')" 
-            class="px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition shrink-0 ${activeClasses}"
-          >
-            ${cat}
-          </button>
-        `;
-      }).join('');
+      var html = "";
+      for (var c = 0; c < categories.length; c++) {
+        var catName = categories[c];
+        var cls = (currentCategoryFilter === catName) ? "cat-pill active" : "cat-pill";
+        html += '<button type="button" onclick="setCategoryFilter(\'' + escapeHTML(catName) + '\')" class="' + cls + '">' + escapeHTML(catName) + '</button>';
+      }
+      container.innerHTML = html;
     }
 
     function renderItems() {
-      const container = document.getElementById('items-container');
-      const emptyState = document.getElementById('empty-state');
-      const query = currentSearchQuery.trim().toLowerCase();
+      var container = document.getElementById("items-container");
+      var emptyState = document.getElementById("empty-state");
+      var query = currentSearchQuery.trim().toLowerCase();
 
-      const filtered = CONTRACT_ITEMS.filter(item => {
-        const rec = getRecord(item.id);
-        if (currentStatusFilter === 'checked' && !rec.checked) return false;
-        if (currentStatusFilter === 'pending' && rec.checked) return false;
-        if (currentCategoryFilter !== 'Todas' && item.category !== currentCategoryFilter) return false;
+      var filtered = [];
+      for (var i = 0; i < CONTRACT_ITEMS.length; i++) {
+        var item = CONTRACT_ITEMS[i];
+        var rec = getRecord(item.id);
+        if (currentStatusFilter === "checked" && !rec.checked) continue;
+        if (currentStatusFilter === "pending" && rec.checked) continue;
+        if (currentCategoryFilter !== "Todas" && item.category !== currentCategoryFilter) continue;
 
         if (query) {
-          const matchName = item.name.toLowerCase().includes(query);
-          const matchDesc = item.description.toLowerCase().includes(query);
-          const matchCode = item.code.includes(query);
-          const matchCat = item.category.toLowerCase().includes(query);
-          if (!matchName && !matchDesc && !matchCode && !matchCat) return false;
+          var matchName = item.name.toLowerCase().indexOf(query) !== -1;
+          var matchCode = item.code.indexOf(query) !== -1;
+          var matchCat = item.category.toLowerCase().indexOf(query) !== -1;
+          if (!matchName && !matchCode && !matchCat) continue;
         }
-        return true;
-      });
+        filtered.push(item);
+      }
 
       if (filtered.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
         return;
       }
 
-      emptyState.classList.add('hidden');
+      emptyState.classList.add("hidden");
 
-      const grouped = {};
-      filtered.forEach(item => {
-        if (!grouped[item.category]) grouped[item.category] = [];
-        grouped[item.category].push(item);
-      });
+      var groupOrder = [];
+      var groups = {};
+      for (var f = 0; f < filtered.length; f++) {
+        var it = filtered[f];
+        if (!groups[it.category]) {
+          groups[it.category] = [];
+          groupOrder.push(it.category);
+        }
+        groups[it.category].push(it);
+      }
 
-      let html = '';
+      var html = "";
+      for (var g = 0; g < groupOrder.length; g++) {
+        var cat = groupOrder[g];
+        var list = groups[cat];
 
-      for (const [category, items] of Object.entries(grouped)) {
-        html += `
-          <div>
-            <div class="category-header flex items-center justify-between bg-navy-800 text-white px-4 py-2.5 rounded-xl mb-3 shadow-xs">
-              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider">${category}</h2>
-              <span class="text-[11px] font-semibold bg-white/15 px-2 py-0.5 rounded-full">${items.length} ${items.length === 1 ? 'item' : 'itens'}</span>
-            </div>
-            <div class="space-y-3">
-        `;
+        html += '<div class="category-banner">';
+        html += '<h2>' + escapeHTML(cat) + '</h2>';
+        html += '<span class="category-badge">' + list.length + (list.length === 1 ? ' item' : ' itens') + '</span>';
+        html += '</div>';
 
-        items.forEach(item => {
-          const rec = getRecord(item.id);
-          const cardBorder = rec.checked ? 'border-emerald-400 bg-emerald-50/15' : 'border-navy-100 bg-white';
+        for (var k = 0; k < list.length; k++) {
+          var curr = list[k];
+          var r = getRecord(curr.id);
+          var cardClass = r.checked ? "item-card checked" : "item-card";
+          var checkClass = r.checked ? "check-btn active" : "check-btn";
+          var qtyPad = ("0" + curr.qty).slice(-2);
 
-          html += `
-            <article class="item-card rounded-2xl border ${cardBorder} p-4 shadow-xs transition">
-              <div class="flex items-start gap-3">
-                <button 
-                  onclick="toggleItemCheck('${item.id}')" 
-                  aria-label="Marcar item como comprovado"
-                  class="no-print mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${rec.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-navy-300 bg-white hover:border-navy-500'}"
-                >
-                  ${rec.checked ? `
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-                    </svg>
-                  ` : ''}
-                </button>
+          html += '<article class="' + cardClass + '">';
+          html += '  <div class="item-top">';
+          html += '    <button type="button" onclick="toggleItemCheck(\'' + curr.id + '\')" class="' + checkClass + ' no-print" aria-label="Marcar item">' + (r.checked ? "✓" : "") + '</button>';
+          html += '    <div class="item-info">';
+          html += '      <div class="item-meta-row">';
+          html += '        <span class="item-code">ITEM ' + curr.code + '</span>';
+          html += '        <span class="item-price-status">' + (r.checked ? "✓ Comprovado" : "Pendente") + ' • ' + formatBRL(curr.totalPrice) + '</span>';
+          html += '      </div>';
+          html += '      <h3 class="item-name">' + escapeHTML(curr.name) + '</h3>';
+          html += '      <div class="item-tags">';
+          html += '        <span class="tag-pill">Qtd: <strong>' + qtyPad + ' ' + escapeHTML(curr.metric) + '</strong></span>';
+          html += '        <span class="tag-pill">Unitário: ' + formatBRL(curr.unitPrice) + '</span>';
+          html += '      </div>';
+          html += '    </div>';
+          html += '  </div>';
 
-                <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-extrabold text-navy-500 bg-navy-100 px-2 py-0.5 rounded-md">ITEM ${item.code}</span>
-                    <span class="text-xs font-extrabold ${rec.checked ? 'text-emerald-700' : 'text-navy-800'}">
-                      ${rec.checked ? '✓ Comprovado' : 'Pendente'} • ${formatBRL(item.totalPrice)}
-                    </span>
-                  </div>
+          html += '  <div class="fields-row">';
+          html += '    <div class="field-col-qty">';
+          html += '      <label class="field-label">Qtd. Conferida</label>';
+          html += '      <input type="text" class="field-input" value="' + escapeHTML(r.realQty) + '" placeholder="Ex: ' + curr.qty + ' ' + escapeHTML(curr.metric) + '" onchange="updateItemField(\'' + curr.id + '\', \'realQty\', this.value)" />';
+          html += '    </div>';
+          html += '    <div class="field-col-note">';
+          html += '      <label class="field-label">Observações / Local</label>';
+          html += '      <input type="text" class="field-input" value="' + escapeHTML(r.note) + '" placeholder="Ex: Conferido no local..." onchange="updateItemField(\'' + curr.id + '\', \'note\', this.value)" />';
+          html += '    </div>';
+          html += '  </div>';
 
-                  <h3 class="text-base font-extrabold text-navy-900 mt-1.5 leading-snug">${item.name}</h3>
-                  <p class="text-xs text-navy-600 mt-1 leading-relaxed">${item.description}</p>
+          html += '  <div class="photos-section">';
+          html += '    <div class="photos-header no-print">';
+          html += '      <span class="photos-title">Fotos (' + r.photos.length + ')</span>';
+          html += '      <div class="photo-btns">';
+          html += '        <label class="photo-upload-label camera">📷 Tirar Foto<input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(\'' + curr.id + '\', event)" class="hidden" /></label>';
+          html += '        <label class="photo-upload-label gallery">🖼️ Galeria<input type="file" accept="image/*" multiple onchange="handlePhotoUpload(\'' + curr.id + '\', event)" class="hidden" /></label>';
+          html += '      </div>';
+          html += '    </div>';
 
-                  <div class="flex flex-wrap gap-2 mt-2.5 text-[11px] font-semibold">
-                    <span class="bg-navy-50 text-navy-800 px-2.5 py-1 rounded-lg border border-navy-100">
-                      Qtd Contratada: <strong>${String(item.qty).padStart(2, '0')} ${item.metric}</strong>
-                    </span>
-                    <span class="bg-navy-50 text-navy-600 px-2.5 py-1 rounded-lg border border-navy-100">
-                      Unitário: ${formatBRL(item.unitPrice)}
-                    </span>
-                  </div>
-                </div>
-              </div>
+          if (r.photos.length > 0) {
+            html += '<div class="photo-grid">';
+            for (var pIdx = 0; pIdx < r.photos.length; pIdx++) {
+              var ph = r.photos[pIdx];
+              var badgeHtml = "";
+              if (ph.driveStatus === "synced" || ph.driveUrl) {
+                badgeHtml = '<span class="photo-badge synced no-print">Drive ✓</span>';
+              } else if (ph.driveStatus === "uploading") {
+                badgeHtml = '<span class="photo-badge uploading no-print">Enviando...</span>';
+              } else if (ph.driveStatus === "error") {
+                badgeHtml = '<span class="photo-badge error no-print">Pendente</span>';
+              }
+              var src = ph.dataUrl || ph.driveUrl || ph.thumbUrl || "";
+              html += '<div class="photo-thumb" onclick="openPhotoModal(\'' + curr.id + '\', \'' + ph.id + '\')">';
+              html += '  <img src="' + src + '" alt="Foto ' + (pIdx + 1) + '" />';
+              html +=    badgeHtml;
+              html += '  <div class="photo-time no-print">' + escapeHTML(ph.timestamp) + '</div>';
+              html += '</div>';
+            }
+            html += '</div>';
+          } else {
+            html += '<p class="no-photos-msg">Nenhuma foto anexada a este item.</p>';
+          }
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3.5 pt-3 border-t border-navy-100">
-                <div>
-                  <label class="text-[10px] font-bold uppercase text-navy-500 block mb-1">Qtd. Conferida no Local</label>
-                  <input 
-                    type="text" 
-                    value="${escapeHTML(rec.realQty)}" 
-                    placeholder="Ex: ${item.qty} ${item.metric}"
-                    onchange="updateItemField('${item.id}', 'realQty', this.value)"
-                    class="w-full px-3 py-2 text-xs bg-navy-50/70 border border-navy-200 rounded-xl text-navy-900 focus:outline-none focus:bg-white focus:border-navy-600"
-                  />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="text-[10px] font-bold uppercase text-navy-500 block mb-1">Observações / Local / Horário</label>
-                  <input 
-                    type="text" 
-                    value="${escapeHTML(rec.note)}" 
-                    placeholder="Ex: Entregue no credenciamento às 08h30..."
-                    onchange="updateItemField('${item.id}', 'note', this.value)"
-                    class="w-full px-3 py-2 text-xs bg-navy-50/70 border border-navy-200 rounded-xl text-navy-900 focus:outline-none focus:bg-white focus:border-navy-600"
-                  />
-                </div>
-              </div>
-
-              <div class="mt-3.5 pt-3 border-t border-navy-100">
-                <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span class="text-xs font-bold text-navy-800">
-                    Evidências Fotográficas (${rec.photos.length})
-                  </span>
-                  <div class="flex gap-2">
-                    <label class="cursor-pointer bg-navy-900 hover:bg-navy-800 active:scale-95 text-white text-xs font-bold py-2 px-3.5 rounded-xl flex items-center gap-1.5 shadow-xs transition">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                      Tirar Foto
-                      <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload('${item.id}', event)" class="hidden" />
-                    </label>
-
-                    <label class="cursor-pointer bg-navy-100 hover:bg-navy-200 active:scale-95 text-navy-900 text-xs font-bold py-2 px-3 rounded-xl flex items-center gap-1.5 transition">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      Galeria
-                      <input type="file" accept="image/*" multiple onchange="handlePhotoUpload('${item.id}', event)" class="hidden" />
-                    </label>
-                  </div>
-                </div>
-
-                ${rec.photos.length > 0 ? `
-                  <div class="print-photo-grid grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2">
-                    ${rec.photos.map((photo, idx) => {
-                      let statusBadge = '';
-                      if (photo.driveStatus === 'synced' || photo.fileId) {
-                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-emerald-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Drive ✓</span>`;
-                      } else if (photo.driveStatus === 'uploading') {
-                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-blue-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md animate-pulse">Enviando...</span>`;
-                      } else if (photo.driveStatus === 'error') {
-                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-red-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">Erro Drive</span>`;
-                      }
-
-                      const imgSrc = getPhotoDisplaySrc(photo);
-                      const imgContent = imgSrc
-                        ? `<img src="${imgSrc}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" loading="lazy" />`
-                        : `<div class="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-navy-100 text-navy-700">
-                             <span class="text-[10px] font-bold">Foto no Drive</span>
-                             <span class="text-[9px] text-navy-500 mt-0.5">${escapeHTML(photo.timestamp || '')}</span>
-                           </div>`;
-
-                      return `
-                        <div 
-                          onclick="openPhotoModal('${item.id}', '${photo.id}')" 
-                          class="print-photo-item relative group aspect-square rounded-xl overflow-hidden border border-navy-200 bg-navy-50 cursor-pointer shadow-xs"
-                        >
-                          ${imgContent}
-                          ${statusBadge}
-                          <div class="no-print absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-1.5">
-                            <span class="text-[9px] text-white font-medium block truncate">${escapeHTML(photo.timestamp || '')}</span>
-                          </div>
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-                ` : `
-                  <p class="text-[11px] text-navy-400 italic">Nenhuma foto anexada a este item.</p>
-                `}
-              </div>
-            </article>
-          `;
-        });
-
-        html += `
-            </div>
-          </div>
-        `;
+          html += '  </div>';
+          html += '</article>';
+        }
       }
 
       container.innerHTML = html;
     }
 
     function renderAll() {
-      const titleInput = document.getElementById('event-title-input');
-      if (titleInput && document.activeElement !== titleInput) {
-        titleInput.value = appState.eventTitle || 'Relatório Fotográfico do Evento';
-      }
+      document.getElementById("event-title-input").value = appState.eventTitle || "Relatório Fotográfico do Evento";
       updateDriveHeaderBadge();
       updateStats();
       renderCategoryTabs();
       renderItems();
     }
 
+    /* ==========================================================================
+       IMPRESSÃO / PDF E FERRAMENTAS DE BACKUP
+       ========================================================================== */
     function prepareAndPrint() {
-      const now = new Date();
-      document.getElementById('print-event-title').textContent = appState.eventTitle || 'Relatório Fotográfico do Evento';
-      document.getElementById('print-date').textContent = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      var now = new Date();
+      var dd = ("0" + now.getDate()).slice(-2);
+      var mm = ("0" + (now.getMonth() + 1)).slice(-2);
+      var yyyy = now.getFullYear();
+      var hh = ("0" + now.getHours()).slice(-2);
+      var min = ("0" + now.getMinutes()).slice(-2);
 
-      let checkedCount = 0;
-      let totalMoney = 0;
-      let checkedMoney = 0;
+      document.getElementById("print-event-title").textContent = appState.eventTitle || "Relatório Fotográfico do Evento";
+      document.getElementById("print-date").textContent = dd + "/" + mm + "/" + yyyy + " às " + hh + ":" + min;
 
-      CONTRACT_ITEMS.forEach(item => {
-        totalMoney += item.totalPrice;
-        if (getRecord(item.id).checked) {
+      var checkedCount = 0;
+      var totalMoney = 0;
+      var checkedMoney = 0;
+
+      for (var i = 0; i < CONTRACT_ITEMS.length; i++) {
+        var it = CONTRACT_ITEMS[i];
+        totalMoney += it.totalPrice;
+        if (getRecord(it.id).checked) {
           checkedCount++;
-          checkedMoney += item.totalPrice;
+          checkedMoney += it.totalPrice;
         }
-      });
+      }
 
-      document.getElementById('print-status-summary').textContent = `${checkedCount} de ${CONTRACT_ITEMS.length} itens comprovados`;
-      document.getElementById('print-total-value').textContent = formatBRL(totalMoney);
-      document.getElementById('print-checked-value').textContent = formatBRL(checkedMoney);
-      document.getElementById('print-pending-value').textContent = formatBRL(Math.max(0, totalMoney - checkedMoney));
+      document.getElementById("print-status-summary").textContent = checkedCount + " de " + CONTRACT_ITEMS.length + " itens comprovados";
+      document.getElementById("print-total-value").textContent = formatBRL(totalMoney);
+      document.getElementById("print-checked-value").textContent = formatBRL(checkedMoney);
+      document.getElementById("print-pending-value").textContent = formatBRL(Math.max(0, totalMoney - checkedMoney));
 
       window.print();
     }
 
+    function copyAppsScriptCode() {
+      var codeText = document.getElementById("apps-script-snippet").textContent;
+      var ta = document.createElement("textarea");
+      ta.value = codeText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Código v6.0 copiado!");
+    }
+
     function toggleToolsModal() {
-      const modal = document.getElementById('tools-modal');
-      if (modal.classList.contains('hidden')) {
+      var modal = document.getElementById("tools-modal");
+      if (modal.classList.contains("hidden")) {
         cancelResetConfirm();
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        modal.classList.remove("hidden");
       } else {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        modal.classList.add("hidden");
       }
     }
 
     function exportBackup() {
-      const dataStr = JSON.stringify(appState);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const dateTag = new Date().toISOString().slice(0, 10);
+      var dataStr = JSON.stringify(appState);
+      var blob = new Blob([dataStr], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
       a.href = url;
-      a.download = `backup_prestacao_contas_${dateTag}.json`;
+      a.download = "backup_prestacao_contas_v6.json";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Arquivo de backup baixado!');
+      showToast("Backup baixado!");
     }
 
     function importBackup(event) {
-      const file = event.target.files?.[0];
+      var file = event.target.files && event.target.files[0];
       if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = async (e) => {
+      var reader = new FileReader();
+      reader.onload = function(e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && typeof parsed === 'object' && parsed.records) {
-            appState = {
-              eventTitle: parsed.eventTitle || 'Relatório Fotográfico do Evento',
-              updatedAt: Date.now(),
-              records: parsed.records
-            };
-            await saveStateToStorage(true);
+          var parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object" && parsed.records) {
+            appState = parsed;
+            saveLocalState(true);
             renderAll();
             toggleToolsModal();
-            showToast('Backup restaurado com sucesso!');
+            showToast("Backup restaurado!");
           } else {
-            showToast('Arquivo de backup inválido.');
+            showToast("Arquivo de backup inválido.");
           }
         } catch (err) {
-          console.error(err);
-          showToast('Erro ao ler arquivo JSON.');
+          showToast("Erro ao ler backup.");
         } finally {
-          event.target.value = '';
+          event.target.value = "";
         }
       };
       reader.readAsText(file);
     }
 
     function showResetConfirm() {
-      document.getElementById('reset-container').classList.add('hidden');
-      document.getElementById('reset-confirm-box').classList.remove('hidden');
+      document.getElementById("reset-container").classList.add("hidden");
+      document.getElementById("reset-confirm-box").classList.remove("hidden");
     }
 
     function cancelResetConfirm() {
-      document.getElementById('reset-container').classList.remove('hidden');
-      document.getElementById('reset-confirm-box').classList.add('hidden');
+      document.getElementById("reset-container").classList.remove("hidden");
+      document.getElementById("reset-confirm-box").classList.add("hidden");
     }
 
-    async function executeClearAllData() {
+    function executeClearAllData() {
       appState = {
-        eventTitle: 'Relatório Fotográfico do Evento',
-        updatedAt: Date.now(),
+        updatedAt: new Date().getTime(),
+        eventTitle: "Relatório Fotográfico do Evento",
         records: {}
       };
-      persistLocalOnly();
-      await flushDriveStateNow(false);
+      saveLocalState(false);
       renderAll();
       toggleToolsModal();
-      showToast('Dados limpos e sincronizados.');
+      showToast("Dados locais limpos.");
     }
 
-    window.addEventListener('pagehide', () => {
-      if (hasDirtyCloudChanges) {
-        flushDriveStateNow(true);
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      await initDB();
-      await loadStateFromStorage();
+    /* ==========================================================================
+       INICIALIZAÇÃO UNIVERSAL
+       ========================================================================== */
+    function initApp() {
+      loadLocalState();
       renderAll();
 
-      const titleInput = document.getElementById('event-title-input');
-      titleInput.addEventListener('change', async (e) => {
-        appState.eventTitle = e.target.value.trim() || 'Relatório Fotográfico do Evento';
-        await saveStateToStorage(true);
-        showToast('Título atualizado!');
-      });
+      var titleInput = document.getElementById("event-title-input");
+      titleInput.onchange = function() {
+        appState.eventTitle = titleInput.value.trim() || "Relatório Fotográfico do Evento";
+        saveLocalState(true);
+        showToast("Título atualizado!");
+        if (getDriveScriptUrl()) {
+          pushStateToCloud();
+        }
+      };
 
-      const searchInput = document.getElementById('search-input');
-      const clearBtn = document.getElementById('clear-search-btn');
-      searchInput.addEventListener('input', (e) => {
-        currentSearchQuery = e.target.value;
+      var searchInput = document.getElementById("search-input");
+      var clearBtn = document.getElementById("clear-search-btn");
+      searchInput.oninput = function() {
+        currentSearchQuery = searchInput.value;
         if (currentSearchQuery.length > 0) {
-          clearBtn.classList.remove('hidden');
+          clearBtn.classList.remove("hidden");
         } else {
-          clearBtn.classList.add('hidden');
+          clearBtn.classList.add("hidden");
         }
         renderItems();
-      });
+      };
 
-      await loadStateFromDrive(false);
-    });
+      // Conecta automaticamente usando DEFAULT_SCRIPT_URL ao abrir em qualquer celular
+      if (getDriveScriptUrl()) {
+        testDriveConnection(false);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
