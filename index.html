@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Prestação de Contas - Relatório Fotográfico</title>
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -174,7 +172,6 @@
             <span class="text-[11px] font-semibold uppercase tracking-wider text-navy-200">Prestação de Contas</span>
             <span id="cloud-sync-badge" class="text-[10px] font-semibold text-navy-300"></span>
           </div>
-          <!-- Título Editável -->
           <div class="flex items-center gap-1.5 mt-0.5">
             <input 
               type="text" 
@@ -190,12 +187,12 @@
           </div>
         </div>
 
-        <!-- Botão Recarregar / Sincronizar Todos os Dispositivos -->
+        <!-- Botão Sincronizar / Recarregar -->
         <button 
           onclick="manualFullSync()" 
           id="manual-sync-btn"
           class="p-2.5 bg-emerald-700 hover:bg-emerald-600 active:scale-95 rounded-xl text-white transition flex items-center gap-1.5 text-xs font-bold shrink-0 border border-emerald-500/50"
-          title="Sincronizar e recarregar dados do Google Drive"
+          title="Enviar pendentes e recarregar do Google Drive"
         >
           <svg id="sync-icon-svg" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -203,18 +200,18 @@
           <span class="hidden sm:inline">Sincronizar</span>
         </button>
 
-        <!-- Botão Status/Configurar Google Drive -->
+        <!-- Botão Drive -->
         <button 
           onclick="toggleDriveModal()" 
           id="drive-status-btn"
           class="p-2.5 bg-navy-800 hover:bg-navy-700 active:scale-95 rounded-xl text-navy-100 transition flex items-center gap-1.5 text-xs font-semibold shrink-0 border border-navy-700"
-          title="Configurar envio automático para o Google Drive"
+          title="Configurar Google Drive"
         >
           <span id="drive-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
           <span id="drive-indicator-text" class="hidden md:inline">Drive</span>
         </button>
 
-        <!-- Botão Menu / Ações -->
+        <!-- Botão Opções -->
         <button 
           onclick="toggleToolsModal()" 
           class="p-2.5 bg-navy-800 hover:bg-navy-700 active:scale-95 rounded-xl text-navy-100 transition flex items-center gap-1.5 text-xs font-semibold shrink-0 border border-navy-700"
@@ -228,10 +225,9 @@
     </div>
   </header>
 
-  <!-- Container Principal -->
   <main class="main-container max-w-4xl mx-auto px-4 pt-4">
 
-    <!-- Banner de Sincronização Pendente com Google Drive -->
+    <!-- Banner de Fotos Pendentes -->
     <div id="sync-banner" class="no-print hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 mb-4 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -246,7 +242,7 @@
       </button>
     </div>
 
-    <!-- Painel de Resumo Financeiro e Progresso -->
+    <!-- Resumo -->
     <section class="no-print bg-white rounded-2xl shadow-sm border border-navy-100 p-4 mb-4">
       <div class="flex justify-between items-end mb-1.5">
         <div>
@@ -278,7 +274,7 @@
       </div>
     </section>
 
-    <!-- Barra de Busca e Filtros -->
+    <!-- Filtros -->
     <section class="no-print space-y-3 mb-5">
       <div class="relative">
         <input 
@@ -312,22 +308,18 @@
       <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- Lista de Itens -->
     <div id="items-container" class="space-y-6"></div>
 
-    <!-- Estado Vazio na Busca -->
     <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-navy-100">
       <svg class="w-12 h-12 text-navy-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
       <p class="text-navy-700 font-semibold">Nenhum item encontrado</p>
-      <p class="text-xs text-navy-400 mt-1">Tente limpar os filtros ou buscar por outro termo.</p>
       <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-navy-800 text-white text-xs font-bold rounded-xl">Mostrar Todos os Itens</button>
     </div>
-
   </main>
 
-  <!-- Barra Inferior Fixa -->
+  <!-- Rodapé -->
   <div class="no-print fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-navy-200 p-3 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
     <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
       <div class="text-xs text-navy-600 hidden sm:block">
@@ -346,18 +338,11 @@
     </div>
   </div>
 
-  <!-- Modal de Configuração do Google Drive -->
+  <!-- Modal Drive -->
   <div id="drive-modal" class="no-print fixed inset-0 bg-navy-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-extrabold text-navy-900">Integração Google Drive</h3>
-        </div>
+        <h3 class="text-lg font-extrabold text-navy-900">Integração Google Drive</h3>
         <button onclick="toggleDriveModal()" class="p-1.5 text-navy-400 hover:text-navy-700 rounded-lg">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -366,7 +351,7 @@
       </div>
 
       <p class="text-xs text-navy-600 mb-4 leading-relaxed">
-        Lembre-se de atualizar o <strong>Código.gs</strong> no Google Apps Script e criar uma <strong>Nova implantação</strong> com acesso para <strong>Qualquer pessoa</strong>.
+        No Apps Script, implante como <strong>App da Web</strong>, execute como <strong>Eu</strong> e deixe <strong>Quem pode acessar: Qualquer pessoa</strong>.
       </p>
 
       <div class="space-y-3">
@@ -381,7 +366,7 @@
         </div>
 
         <div class="flex gap-2">
-          <button onclick="saveDriveConfig()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow-xs">
+          <button onclick="saveDriveConfig()" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
             Salvar e Sincronizar
           </button>
           <button onclick="testDriveConnection()" id="test-drive-btn" class="py-2.5 px-4 bg-navy-100 hover:bg-navy-200 text-navy-800 font-bold rounded-xl text-xs transition">
@@ -398,7 +383,7 @@
     </div>
   </div>
 
-  <!-- Modal de Visualização de Foto Ampliada -->
+  <!-- Modal Foto -->
   <div id="photo-modal" class="no-print fixed inset-0 bg-black/90 z-50 hidden flex-col justify-between p-4">
     <div class="flex justify-between items-center text-white">
       <span id="modal-photo-title" class="text-sm font-semibold truncate pr-4">Foto do Item</span>
@@ -413,15 +398,12 @@
     </div>
     <div class="flex justify-center pb-2">
       <button id="modal-delete-photo-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-xl text-sm flex items-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-        </svg>
         Excluir esta Foto
       </button>
     </div>
   </div>
 
-  <!-- Modal de Ferramentas -->
+  <!-- Modal Opções -->
   <div id="tools-modal" class="no-print fixed inset-0 bg-navy-900/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl">
       <div class="flex justify-between items-center mb-4">
@@ -454,7 +436,7 @@
         </div>
 
         <div id="reset-confirm-box" class="hidden bg-red-50 border border-red-300 rounded-xl p-3 text-center">
-          <p class="text-xs font-bold text-red-800 mb-2">Tem certeza? Isso apagará os dados locais e sincronizará a limpeza.</p>
+          <p class="text-xs font-bold text-red-800 mb-2">Tem certeza? Isso apagará os dados locais e sincronizará.</p>
           <div class="flex gap-2">
             <button onclick="cancelResetConfirm()" class="flex-1 py-2 bg-white text-gray-700 font-bold rounded-lg text-xs border border-gray-300">Cancelar</button>
             <button onclick="executeClearAllData()" class="flex-1 py-2 bg-red-600 text-white font-bold rounded-lg text-xs">Sim, Apagar Tudo</button>
@@ -551,7 +533,7 @@
       toastTimeout = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 2800);
+      }, 3200);
     }
 
     function setCloudBadge(text, colorClass = 'text-navy-300') {
@@ -642,7 +624,7 @@
           photos: (rec.photos || []).map(p => ({
             id: p.id,
             timestamp: p.timestamp,
-            driveStatus: p.driveStatus || 'local',
+            driveStatus: (p.fileId || p.driveStatus === 'synced') ? 'synced' : (p.driveStatus || 'local'),
             fileId: p.fileId || '',
             thumbUrl: p.thumbUrl || (p.fileId ? `https://drive.google.com/thumbnail?id=${p.fileId}&sz=w1000` : '')
           }))
@@ -653,6 +635,24 @@
         updatedAt: appState.updatedAt || Date.now(),
         records: cleanRecords
       };
+    }
+
+    async function postToAppsScript(url, payloadObj) {
+      const response = await fetch(url, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payloadObj)
+      });
+
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return { status: 'error', message: 'Resposta não-JSON do Apps Script: ' + text.slice(0, 140) };
+      }
     }
 
     async function flushDriveStateNow(useBeacon = false) {
@@ -679,24 +679,31 @@
       }
 
       isSyncingCloud = true;
-      setCloudBadge('• Salvando no Drive...', 'text-amber-300');
+      setCloudBadge('• Salvando...', 'text-amber-300');
 
       try {
-        // Usa iframe/form ou fetch POST para o Apps Script
-        await fetch(scriptUrl, {
+        const res = await fetch(scriptUrl, {
           method: 'POST',
-          mode: 'no-cors',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: payload
         });
-        hasDirtyCloudChanges = false;
-        isSyncingCloud = false;
-        setCloudBadge('• Drive salvo', 'text-emerald-300');
-        return true;
+        const txt = await res.text();
+        let data = {};
+        try { data = JSON.parse(txt); } catch (e) {}
+
+        if (data && data.status === 'success') {
+          hasDirtyCloudChanges = false;
+          isSyncingCloud = false;
+          setCloudBadge('• Salvo no Drive', 'text-emerald-300');
+          return true;
+        } else {
+          throw new Error(data.message || 'Falha ao gravar estado');
+        }
       } catch (err) {
         isSyncingCloud = false;
-        setCloudBadge('• Pendente', 'text-amber-300');
-        console.warn('Erro ao salvar estado no Drive:', err);
+        setCloudBadge('• Falha ao salvar', 'text-red-300');
+        console.error('Erro ao salvar estado no Drive:', err);
         return false;
       }
     }
@@ -725,19 +732,10 @@
       if (!scriptUrl) return false;
       if (!forceApply && (hasDirtyCloudChanges || isSyncingCloud)) return false;
 
+      setCloudBadge('• Atualizando...', 'text-amber-300');
       try {
         const url = scriptUrl + (scriptUrl.includes('?') ? '&' : '?') + 'action=load_state&t=' + Date.now();
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 7000);
-
-        const res = await fetch(url, {
-          method: 'GET',
-          cache: 'no-store',
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-
-        if (!res.ok) return false;
+        const res = await fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' });
         const json = await res.json();
 
         if (json && json.status === 'ok' && json.state && typeof json.state === 'object') {
@@ -759,6 +757,7 @@
                   const thumb = rPhoto.thumbUrl || (rPhoto.fileId ? `https://drive.google.com/thumbnail?id=${rPhoto.fileId}&sz=w1000` : '');
                   return {
                     ...rPhoto,
+                    driveStatus: (rPhoto.fileId || rPhoto.driveStatus === 'synced') ? 'synced' : (rPhoto.driveStatus || 'local'),
                     thumbUrl: thumb || (matchLocal ? matchLocal.thumbUrl : ''),
                     dataUrl: (matchLocal && matchLocal.dataUrl) ? matchLocal.dataUrl : (rPhoto.dataUrl || '')
                   };
@@ -778,14 +777,14 @@
             return true;
           }
         }
+        setCloudBadge('• Conectado', 'text-emerald-300');
       } catch (err) {
-        console.warn('Falha ao ler do Drive:', err);
-        setCloudBadge('• Modo local', 'text-navy-300');
+        console.error('Erro ao carregar do Drive:', err);
+        setCloudBadge('• Erro Drive', 'text-red-300');
       }
       return false;
     }
 
-    // Botão de Sincronização / Recarregar no topo
     async function manualFullSync() {
       const btn = document.getElementById('manual-sync-btn');
       const icon = document.getElementById('sync-icon-svg');
@@ -793,17 +792,19 @@
       if (icon) icon.classList.add('animate-spin');
 
       try {
+        if (!getDriveScriptUrl()) {
+          toggleDriveModal();
+          return;
+        }
         if (hasDirtyCloudChanges) {
           await flushDriveStateNow(false);
         }
         await syncAllPendingPhotos();
         const ok = await loadStateFromDrive(true);
         if (ok) {
-          showToast('Sincronizado com o Google Drive!');
-        } else if (getDriveScriptUrl()) {
-          showToast('Verificação concluída.');
+          showToast('Tudo sincronizado com o Google Drive!');
         } else {
-          toggleDriveModal();
+          showToast('Sincronização executada.');
         }
       } finally {
         if (btn) btn.disabled = false;
@@ -876,27 +877,29 @@
       const btn = document.getElementById('test-drive-btn');
       btn.textContent = 'Testando...';
       btn.disabled = true;
-      debugResult.textContent = 'Testando leitura (GET load_state) e escrita (POST)...';
+      debugResult.textContent = 'Testando PING, POST e GET...';
 
       try {
-        await flushDriveStateNow(false);
-        const readUrl = url + (url.includes('?') ? '&' : '?') + 'action=load_state&t=' + Date.now();
-        const res = await fetch(readUrl, { method: 'GET', cache: 'no-store' });
-        const data = await res.json();
+        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&t=' + Date.now();
+        const pingRes = await fetch(pingUrl, { method: 'GET', cache: 'no-store', redirect: 'follow' });
+        const pingData = await pingRes.json();
+        if (!pingData || pingData.status !== 'ok') {
+          throw new Error('Ping falhou: ' + JSON.stringify(pingData));
+        }
+
+        const savedOk = await flushDriveStateNow(false);
+        if (!savedOk) {
+          throw new Error('Falha ao salvar estado via POST');
+        }
 
         const hora = new Date().toLocaleTimeString('pt-BR');
-        if (data && (data.status === 'ok' || data.status === 'empty')) {
-          debugResult.textContent = `✓ Leitura e escrita OK às ${hora}!`;
-          debugResult.className = 'text-emerald-700 font-bold';
-          showToast('Conexão com Google Drive funcionando!');
-        } else {
-          debugResult.textContent = `⚠ Resposta inesperada: ${JSON.stringify(data)}`;
-          debugResult.className = 'text-amber-700 font-bold';
-        }
+        debugResult.textContent = `✓ Pasta "${pingData.folder}" e estado gravados às ${hora}!`;
+        debugResult.className = 'text-emerald-700 font-bold';
+        showToast('Google Drive conectado e funcionando!');
       } catch (err) {
-        debugResult.textContent = `✕ Erro ao ler do Apps Script: ${err.message}. Verifique se implantou como "Qualquer pessoa".`;
+        debugResult.textContent = `✕ Erro: ${err.message}`;
         debugResult.className = 'text-red-600 font-bold';
-        showToast('Erro de conexão com o Apps Script.');
+        showToast('Erro: ' + err.message);
       } finally {
         btn.textContent = 'Testar Conexão';
         btn.disabled = false;
@@ -910,68 +913,6 @@
         .replace(/[^a-zA-Z0-9_-]/g, '_')
         .replace(/_+/g, '_')
         .substring(0, 40);
-    }
-
-    // Upload de foto usando iframe/form oculto para conseguir ler a resposta JSON (fileId + thumbUrl)
-    function postJsonViaHiddenForm(url, payloadObj) {
-      return new Promise((resolve, reject) => {
-        const frameName = 'drive_upload_frame_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        const iframe = document.createElement('iframe');
-        iframe.name = frameName;
-        iframe.style.display = 'none';
-        document.body.appendChild(iframe);
-
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = url;
-        form.target = frameName;
-        form.style.display = 'none';
-
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = 'payload';
-        input.value = JSON.stringify(payloadObj);
-        form.appendChild(input);
-
-        document.body.appendChild(form);
-
-        let settled = false;
-        const cleanup = () => {
-          setTimeout(() => {
-            if (form.parentNode) form.parentNode.removeChild(form);
-            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-          }, 500);
-        };
-
-        const timer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            cleanup();
-            reject(new Error('Tempo limite excedido no upload'));
-          }
-        }, 20000);
-
-        iframe.onload = () => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          try {
-            const doc = iframe.contentDocument || iframe.contentWindow.document;
-            const txt = (doc && doc.body) ? doc.body.innerText.trim() : '';
-            cleanup();
-            if (txt) {
-              resolve(JSON.parse(txt));
-            } else {
-              resolve({ status: 'ok' });
-            }
-          } catch (e) {
-            cleanup();
-            resolve({ status: 'ok' });
-          }
-        };
-
-        form.submit();
-      });
     }
 
     async function uploadPhotoToDrive(item, photoObj, photoIndex) {
@@ -1005,20 +946,20 @@
           timestamp: photoObj.timestamp
         };
 
-        const resp = await postJsonViaHiddenForm(scriptUrl, payload);
+        const resp = await postToAppsScript(scriptUrl, payload);
 
-        if (resp && resp.fileId) {
+        if (resp && resp.status === 'success' && resp.fileId) {
           photoObj.fileId = resp.fileId;
           photoObj.thumbUrl = resp.thumbUrl || `https://drive.google.com/thumbnail?id=${resp.fileId}&sz=w1000`;
+          photoObj.driveStatus = 'synced';
+          appState.updatedAt = Date.now();
+          persistLocalOnly();
+          updateStats();
+          renderItems();
+          return true;
+        } else {
+          throw new Error((resp && resp.message) || 'Upload não confirmado pelo Drive');
         }
-        photoObj.driveStatus = 'synced';
-
-        appState.updatedAt = Date.now();
-        persistLocalOnly();
-        await flushDriveStateNow(false);
-        updateStats();
-        renderItems();
-        return true;
       } catch (err) {
         console.error('Erro ao enviar foto para o Drive:', err);
         photoObj.driveStatus = 'error';
@@ -1026,6 +967,7 @@
         persistLocalOnly();
         updateStats();
         renderItems();
+        showToast('Erro no Drive: ' + err.message);
         return false;
       }
     }
@@ -1068,8 +1010,8 @@
         reader.onload = (event) => {
           const img = new Image();
           img.onload = () => {
-            const MAX_WIDTH = 1280;
-            const MAX_HEIGHT = 1280;
+            const MAX_WIDTH = 900;
+            const MAX_HEIGHT = 900;
             let width = img.width;
             let height = img.height;
 
@@ -1091,7 +1033,7 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
 
-            resolve(canvas.toDataURL('image/jpeg', 0.8));
+            resolve(canvas.toDataURL('image/jpeg', 0.65));
           };
           img.onerror = reject;
           img.src = event.target.result;
@@ -1147,8 +1089,6 @@
           }
           if (allOk) {
             showToast('Foto salva no Google Drive!');
-          } else {
-            showToast('Salva localmente (clique em Sincronizar para reenviar).');
           }
         } else {
           showToast('Foto salva no dispositivo!');
@@ -1468,7 +1408,7 @@
                       } else if (photo.driveStatus === 'uploading') {
                         statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-blue-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md animate-pulse">Enviando...</span>`;
                       } else if (photo.driveStatus === 'error') {
-                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-amber-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">Pendente</span>`;
+                        statusBadge = `<span class="no-print absolute top-1.5 right-1.5 bg-red-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">Erro Drive</span>`;
                       }
 
                       const imgSrc = getPhotoDisplaySrc(photo);
@@ -1657,7 +1597,6 @@
         renderItems();
       });
 
-      // Ao carregar ou recarregar, puxa a memória mais atual do Drive
       await loadStateFromDrive(false);
     });
   </script>
